@@ -1,18 +1,29 @@
 extends Node2D
 
 const DIALOGO_INICIAL: Array[String] = [
-	"¡Caramba! ¡Buenas tardes! Soy Sir Reginald.",
-	"Mi oveja redonda se ha escapado rodando por la campiña. ¡Es demasiado esférica!",
-	"¿Sería tan amable de patearla suavemente hasta el redil de madera? Le regalaré mi Bombín y unos Guantes Blancos."
+	"¡Caramba! ¡Buenas tardes! Soy Sir Reginald, guardián de la Hora del Té.",
+	"Me niego rotundamente a dejarle avanzar hasta que sean las 5 en punto... ¡pero el Reloj de la Torre se ha parado!",
+	"Por si fuera poco, la Tetera Real cayó por el pozo abierto hacia el Metro Subterráneo.",
+	"Recupere la Tetera Real del Metro, patee el mecanismo de la Torre del Reloj hasta las 5:00 y vuelva conmigo."
 ]
 
-const DIALOGO_ESPERANDO: Array[String] = [
-	"Mi oveja sigue rodando por ahí a la derecha. ¡Métala en el redil, por favor!"
+const DIALOGO_FALTA_TODO: Array[String] = [
+	"Necesito dos cosas para la Hora del Té: la Tetera Real del Metro Subterráneo (al oeste) y el Reloj de la Torre marcando las 5:00."
+]
+
+const DIALOGO_FALTA_RELOJ: Array[String] = [
+	"¡Maravilloso! ¡Ha recuperado la Tetera Real!",
+	"Solo falta subir a la Torre del Reloj y patear el mecanismo superior para ponerlo a las 5:00."
+]
+
+const DIALOGO_FALTA_TETERA: Array[String] = [
+	"¡Espléndido! ¡El Reloj ya marca las 5 en punto!",
+	"Ahora baje por el pozo abierto al oeste hacia el Metro Subterráneo y tráigame la Tetera Real."
 ]
 
 const DIALOGO_FINAL: Array[String] = [
-	"¡Espléndido! ¡Qué técnica de patada tan distinguida!",
-	"Aquí tiene su Bombín británico y sus Guantes Blancos para el Armario (pulse C o Tab)."
+	"¡Las 5 en punto y con la Tetera Real humeante! ¡Qué puntualidad tan británica!",
+	"Aquí tiene su Bombín y sus Guantes Blancos para el Armario (pulse C o Tab). ¡El viaje a Japón queda desbloqueado!"
 ]
 
 var _jugador_cerca: bool = false
@@ -53,14 +64,23 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _avanzar_dialogo() -> void:
 	if not bocadillo.visible:
+		var tiene_tetera := GameState.oveja_en_redil
+		var reloj_listo := GameState.has_meta("reloj_inglaterra_listo")
+
 		if GameState.ingles_completado:
 			_frases_actuales = ["¡Cheerio! El Bombín y los Guantes Blancos le sientan como a un auténtico lord."]
 			_tipo_dialogo = "completado"
-		elif GameState.oveja_en_redil:
+		elif tiene_tetera and reloj_listo:
 			_frases_actuales = DIALOGO_FINAL
 			_tipo_dialogo = "final"
+		elif tiene_tetera:
+			_frases_actuales = DIALOGO_FALTA_RELOJ
+			_tipo_dialogo = "esperando"
+		elif reloj_listo:
+			_frases_actuales = DIALOGO_FALTA_TETERA
+			_tipo_dialogo = "esperando"
 		elif GameState.hablo_con_ingles:
-			_frases_actuales = DIALOGO_ESPERANDO
+			_frases_actuales = DIALOGO_FALTA_TODO
 			_tipo_dialogo = "esperando"
 		else:
 			_frases_actuales = DIALOGO_INICIAL

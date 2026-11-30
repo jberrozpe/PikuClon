@@ -17,8 +17,8 @@ const DESTINOS := [
 		"nombre": "Casa de Don Quesito",
 		"escena": "res://escenas/nivel_2.tscn",
 		"punto": "PuntoDesdeNivel1",
-		"requisito": "mision_completada",
-		"pista": "consigue la Estrella del Pueblo",
+		"requisito": "estrella_recogida",
+		"pista": "consigue la Estrella en Zona de Pruebas",
 	},
 	{
 		"nombre": "Montañas Austríacas",
@@ -165,6 +165,8 @@ func _desbloqueado(destino: Dictionary) -> bool:
 	var clave: String = destino.get("requisito", "")
 	if clave.is_empty():
 		return true
+	if clave == "estrella_recogida":
+		return GameState.estrella_recogida or GameState.mision_completada
 	return bool(GameState.get(clave))
 
 

@@ -1,0 +1,291 @@
+[gd_scene load_steps=21 format=3]
+
+[ext_resource type="Script" path="res://scripts/jugador.gd" id="1_jugador"]
+[ext_resource type="Texture2D" path="res://recursos/sprites/jugador_cuerpo.svg" id="2_sprite_j"]
+[ext_resource type="AudioStream" path="res://recursos/sonidos/salto.wav" id="3_salto"]
+[ext_resource type="AudioStream" path="res://recursos/sonidos/patada.wav" id="4_patada"]
+[ext_resource type="Script" path="res://scripts/puerta_casa.gd" id="5_puerta_casa"]
+[ext_resource type="Script" path="res://scripts/misiones/npc_mision_modular.gd" id="6_npc_mod"]
+[ext_resource type="Script" path="res://scripts/dialogos/secuencia_dialogo_data.gd" id="7_seq"]
+[ext_resource type="Script" path="res://scripts/dialogos/linea_dialogo_data.gd" id="8_linea"]
+[ext_resource type="Texture2D" path="res://recursos/sprites/pelota_rayo.svg" id="9_pelota"]
+[ext_resource type="Texture2D" path="res://recursos/sprites/sello_dorado.svg" id="10_sello"]
+[ext_resource type="Script" path="res://scripts/prenda_recogible.gd" id="11_prenda"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_suelo"]
+size = Vector2(1152, 80)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pared"]
+size = Vector2(40, 700)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_techo"]
+size = Vector2(1152, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_repisa"]
+size = Vector2(210, 22)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_jugador"]
+radius = 22.0
+height = 76.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_patada"]
+size = Vector2(56, 64)
+
+[sub_resource type="Resource" id="Resource_l1"]
+script = ExtResource("8_linea")
+hablante = "Trofeo de Rayo"
+texto = "«Vitrina oficial de Rayo — Récord de velocidad: 0 metros en 4 horas.» Don Quesito está muy orgulloso igual."
+color_acento = Color(0.95, 0.72, 0.14, 1)
+velocidad_caracteres = 44.0
+pausa_automatica = 0.0
+zoom_camara = 1.08
+
+[sub_resource type="Resource" id="Resource_l2"]
+script = ExtResource("8_linea")
+hablante = "Trofeo de Rayo"
+texto = "Si subes por las repisas de queso encontrarás una Corbata Elegante. Y al salir, ayuda a Don Quesito con su caja para desbloquear Austria en el globo."
+color_acento = Color(0.95, 0.72, 0.14, 1)
+velocidad_caracteres = 44.0
+pausa_automatica = 0.0
+zoom_camara = 1.1
+
+[sub_resource type="Resource" id="Resource_seq"]
+script = ExtResource("7_seq")
+id = "casa_queso_vitrina"
+bloquear_jugador = true
+lineas = Array[ExtResource("8_linea")]([SubResource("Resource_l1"), SubResource("Resource_l2")])
+
+[node name="InteriorCasaQueso" type="Node2D"]
+
+[node name="Fondo" type="ColorRect" parent="."]
+offset_right = 1152.0
+offset_bottom = 648.0
+color = Color(0.968627, 0.85098, 0.541176, 1)
+
+[node name="Decoracion" type="Node2D" parent="."]
+
+[node name="Zocalo" type="ColorRect" parent="Decoracion"]
+offset_top = 468.0
+offset_right = 1152.0
+offset_bottom = 568.0
+color = Color(0.870588, 0.654902, 0.258824, 1)
+
+[node name="AgujeroQueso1" type="Polygon2D" parent="Decoracion"]
+position = Vector2(220, 175)
+color = Color(0.870588, 0.607843, 0.117647, 1)
+polygon = PackedVector2Array(-34, 0, -24, -24, 0, -34, 24, -24, 34, 0, 24, 24, 0, 34, -24, 24)
+
+[node name="AgujeroQueso2" type="Polygon2D" parent="Decoracion"]
+position = Vector2(840, 150)
+color = Color(0.870588, 0.607843, 0.117647, 1)
+polygon = PackedVector2Array(-26, 0, -18, -18, 0, -26, 18, -18, 26, 0, 18, 18, 0, 26, -18, 18)
+
+[node name="AgujeroQueso3" type="Polygon2D" parent="Decoracion"]
+position = Vector2(580, 270)
+color = Color(0.870588, 0.607843, 0.117647, 1)
+polygon = PackedVector2Array(-20, 0, -14, -14, 0, -20, 14, -14, 20, 0, 14, 14, 0, 20, -14, 14)
+
+[node name="VentanaMarco" type="ColorRect" parent="Decoracion"]
+offset_left = 410.0
+offset_top = 155.0
+offset_right = 540.0
+offset_bottom = 285.0
+color = Color(0.54902, 0.352941, 0.196078, 1)
+
+[node name="VentanaCielo" type="ColorRect" parent="Decoracion"]
+offset_left = 422.0
+offset_top = 167.0
+offset_right = 528.0
+offset_bottom = 273.0
+color = Color(0.596078, 0.756863, 0.85098, 1)
+
+[node name="Alfombra" type="ColorRect" parent="Decoracion"]
+offset_left = 260.0
+offset_top = 558.0
+offset_right = 820.0
+offset_bottom = 570.0
+color = Color(0.901961, 0.223529, 0.27451, 1)
+
+[node name="PedestalTrofeo" type="ColorRect" parent="Decoracion"]
+offset_left = 308.0
+offset_top = 516.0
+offset_right = 372.0
+offset_bottom = 568.0
+color = Color(0.54902, 0.352941, 0.196078, 1)
+
+[node name="FotoRayo" type="Sprite2D" parent="Decoracion"]
+position = Vector2(340, 496)
+scale = Vector2(1.05, 1.05)
+texture = ExtResource("9_pelota")
+
+[node name="Suelo" type="StaticBody2D" parent="."]
+position = Vector2(576, 608)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Suelo"]
+shape = SubResource("RectangleShape2D_suelo")
+
+[node name="Visual" type="ColorRect" parent="Suelo"]
+offset_left = -576.0
+offset_top = -40.0
+offset_right = 576.0
+offset_bottom = 40.0
+color = Color(0.54902, 0.352941, 0.196078, 1)
+
+[node name="ParedIzq" type="StaticBody2D" parent="."]
+position = Vector2(-20, 324)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ParedIzq"]
+shape = SubResource("RectangleShape2D_pared")
+
+[node name="ParedDer" type="StaticBody2D" parent="."]
+position = Vector2(1172, 324)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ParedDer"]
+shape = SubResource("RectangleShape2D_pared")
+
+[node name="Techo" type="StaticBody2D" parent="."]
+position = Vector2(576, -20)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Techo"]
+shape = SubResource("RectangleShape2D_techo")
+
+[node name="Repisa1" type="StaticBody2D" parent="."]
+position = Vector2(490, 460)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Repisa1"]
+shape = SubResource("RectangleShape2D_repisa")
+one_way_collision = true
+
+[node name="Visual" type="ColorRect" parent="Repisa1"]
+offset_left = -105.0
+offset_top = -11.0
+offset_right = 105.0
+offset_bottom = 11.0
+color = Color(0.870588, 0.607843, 0.117647, 1)
+
+[node name="Repisa2" type="StaticBody2D" parent="."]
+position = Vector2(730, 355)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Repisa2"]
+shape = SubResource("RectangleShape2D_repisa")
+one_way_collision = true
+
+[node name="Visual" type="ColorRect" parent="Repisa2"]
+offset_left = -105.0
+offset_top = -11.0
+offset_right = 105.0
+offset_bottom = 11.0
+color = Color(0.870588, 0.607843, 0.117647, 1)
+
+[node name="Repisa3" type="StaticBody2D" parent="."]
+position = Vector2(960, 255)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Repisa3"]
+shape = SubResource("RectangleShape2D_repisa")
+one_way_collision = true
+
+[node name="Visual" type="ColorRect" parent="Repisa3"]
+offset_left = -105.0
+offset_top = -11.0
+offset_right = 105.0
+offset_bottom = 11.0
+color = Color(0.870588, 0.607843, 0.117647, 1)
+
+[node name="PrendaCorbata" type="Area2D" parent="."]
+position = Vector2(960, 206)
+script = ExtResource("11_prenda")
+categoria = "corbata"
+item_id = "corbata"
+texto_aviso = "¡Corbata Elegante!"
+
+[node name="TrofeoRayo" type="Node2D" parent="."]
+position = Vector2(340, 568)
+script = ExtResource("6_npc_mod")
+secuencia_alternativa = SubResource("Resource_seq")
+texto_indicador = "[E] Leer vitrina"
+color_indicador = Color(0.95, 0.72, 0.14, 1)
+
+[node name="Visual" type="Sprite2D" parent="TrofeoRayo"]
+position = Vector2(0, -108)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("10_sello")
+
+[node name="PuertaSalida" type="Area2D" parent="."]
+position = Vector2(120, 568)
+script = ExtResource("5_puerta_casa")
+escena_destino = "res://escenas/nivel_2.tscn"
+punto_aparicion_destino = "PuntoSalidaCasaQueso"
+texto_indicador = "[E] Salir fuera"
+color_marco = Color(0.77, 0.54, 0.07, 1)
+color_hoja = Color(0.55, 0.35, 0.2, 1)
+es_salida = true
+
+[node name="PuntoEntradaCasaQueso" type="Marker2D" parent="."]
+position = Vector2(185, 520)
+
+[node name="Jugador" type="CharacterBody2D" parent="."]
+position = Vector2(185, 520)
+script = ExtResource("1_jugador")
+nombre_zona = "Casa de Don Quesito"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Jugador"]
+shape = SubResource("CapsuleShape2D_jugador")
+
+[node name="CuerpoVisual" type="Node2D" parent="Jugador"]
+
+[node name="PiernaIzq" type="Line2D" parent="Jugador/CuerpoVisual"]
+position = Vector2(-10, 12)
+points = PackedVector2Array(0, 0, -2, 13, 0, 26)
+width = 6.0
+default_color = Color(0.113725, 0.113725, 0.113725, 1)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="PiernaDer" type="Line2D" parent="Jugador/CuerpoVisual"]
+position = Vector2(10, 12)
+points = PackedVector2Array(0, 0, 2, 13, 0, 26)
+width = 6.0
+default_color = Color(0.113725, 0.113725, 0.113725, 1)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="Torso" type="Sprite2D" parent="Jugador/CuerpoVisual"]
+position = Vector2(0, -6)
+texture = ExtResource("2_sprite_j")
+
+[node name="Ojos" type="Node2D" parent="Jugador/CuerpoVisual"]
+position = Vector2(4, -12)
+
+[node name="OjoIzq" type="Polygon2D" parent="Jugador/CuerpoVisual/Ojos"]
+position = Vector2(-7, 0)
+color = Color(0.113725, 0.113725, 0.113725, 1)
+polygon = PackedVector2Array(-3, -3, 3, -3, 3, 3, -3, 3)
+
+[node name="OjoDer" type="Polygon2D" parent="Jugador/CuerpoVisual/Ojos"]
+position = Vector2(7, 0)
+color = Color(0.113725, 0.113725, 0.113725, 1)
+polygon = PackedVector2Array(-3, -3, 3, -3, 3, 3, -3, 3)
+
+[node name="ZonaPatada" type="Area2D" parent="Jugador"]
+position = Vector2(34, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Jugador/ZonaPatada"]
+shape = SubResource("RectangleShape2D_patada")
+
+[node name="EfectoPatada" type="Polygon2D" parent="Jugador/ZonaPatada"]
+color = Color(1, 0.85, 0.3, 0.85)
+polygon = PackedVector2Array(-6, -12, 16, -6, 6, 0, 18, 10, -4, 12)
+
+[node name="SonidoSalto" type="AudioStreamPlayer" parent="Jugador"]
+stream = ExtResource("3_salto")
+
+[node name="SonidoPatada" type="AudioStreamPlayer" parent="Jugador"]
+stream = ExtResource("4_patada")
+
+[node name="Camera2D" type="Camera2D" parent="Jugador"]
+limit_left = 0
+limit_top = 0
+limit_right = 1152
+limit_bottom = 648

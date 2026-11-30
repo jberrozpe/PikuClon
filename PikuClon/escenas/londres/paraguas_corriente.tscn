@@ -1,0 +1,50 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/londres/paraguas_corriente.gd" id="1_script"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_corriente"]
+size = Vector2(110, 280)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_viento"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(44, 10, 1)
+direction = Vector3(0, -1, 0)
+spread = 6.0
+initial_velocity_min = 240.0
+initial_velocity_max = 340.0
+gravity = Vector3(0, -40, 0)
+scale_min = 2.0
+scale_max = 4.0
+color = Color(0.84, 0.95, 1, 0.72)
+
+[node name="ParaguasCorriente" type="Area2D"]
+script = ExtResource("1_script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -140)
+shape = SubResource("RectangleShape2D_corriente")
+
+[node name="ParticulasViento" type="GPUParticles2D" parent="."]
+position = Vector2(0, -16)
+amount = 28
+lifetime = 0.95
+process_material = SubResource("ParticleProcessMaterial_viento")
+
+[node name="BaseParaguas" type="Node2D" parent="."]
+
+[node name="Rejilla" type="ColorRect" parent="BaseParaguas"]
+offset_left = -36.0
+offset_top = -10.0
+offset_right = 36.0
+color = Color(0.24, 0.28, 0.36, 1)
+
+[node name="Copa" type="Polygon2D" parent="BaseParaguas"]
+color = Color(0.84, 0.18, 0.24, 1)
+polygon = PackedVector2Array(-26, -14, 0, -30, 26, -14)
+
+[node name="Borde" type="Line2D" parent="BaseParaguas"]
+points = PackedVector2Array(-26, -14, 0, -30, 26, -14)
+closed = true
+width = 2.5
+default_color = Color(0.113725, 0.117647, 0.14902, 1)

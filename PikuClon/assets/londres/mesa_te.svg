@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="84" height="72" viewBox="0 0 84 72">
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <!-- Patas de mesa elegante -->
+    <rect x="16" y="34" width="8" height="36" rx="2" fill="#6E472B" stroke="#1D1E26" stroke-width="2.5"/>
+    <rect x="60" y="34" width="8" height="36" rx="2" fill="#6E472B" stroke="#1D1E26" stroke-width="2.5"/>
+    <!-- Mantel blanco y falda dorada -->
+    <path d="M6 26 H78 L74 44 Q64 38 54 44 Q42 38 30 44 Q20 38 10 44 Z" fill="#FFFDF7" stroke="#1D1E26" stroke-width="2.5"/>
+    <rect x="4" y="22" width="76" height="8" rx="4" fill="#F4C430" stroke="#1D1E26" stroke-width="2.5"/>
+    <!-- Tetera dorada -->
+    <ellipse cx="34" cy="15" rx="11" ry="9" fill="#F4C430" stroke="#1D1E26" stroke-width="2.3"/>
+    <path d="M23 14 C17 14 17 20 23 20" fill="none" stroke="#1D1E26" stroke-width="2.3"/>
+    <path d="M44 13 L51 8" fill="none" stroke="#F4C430" stroke-width="4.5"/>
+    <path d="M44 13 L51 8" fill="none" stroke="#1D1E26" stroke-width="2.3"/>
+    <circle cx="34" cy="5" r="3" fill="#D9253B" stroke="#1D1E26" stroke-width="2"/>
+    <!-- Taza y pastelito -->
+    <path d="M56 14 H70 L68 22 H58 Z" fill="#FFFFFF" stroke="#1D1E26" stroke-width="2"/>
+    <ellipse cx="63" cy="22" rx="9" ry="2" fill="#8ECAE6" stroke="#1D1E26" stroke-width="1.8"/>
+    <path d="M12 15 Q16 9 20 15 V22 H12 Z" fill="#F48FB1" stroke="#1D1E26" stroke-width="2"/>
+  </g>
+</svg>

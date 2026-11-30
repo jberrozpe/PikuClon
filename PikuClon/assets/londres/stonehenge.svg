@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="260" viewBox="0 0 560 260">
+  <defs>
+    <linearGradient id="piedraFrente" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#9BA4B3"/>
+      <stop offset="100%" stop-color="#6B7482"/>
+    </linearGradient>
+    <linearGradient id="piedraFondo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#76808F"/>
+      <stop offset="100%" stop-color="#515966"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Trilitón central alto (plano trasero) -->
+  <path d="M210 250 L216 96 Q226 88 242 94 L246 250 Z" fill="url(#piedraFondo)" stroke="#1D1E26" stroke-width="3.5"/>
+  <path d="M312 250 L318 92 Q334 86 346 96 L350 250 Z" fill="url(#piedraFondo)" stroke="#1D1E26" stroke-width="3.5"/>
+  <path d="M188 86 Q280 72 372 88 L366 112 Q280 104 194 112 Z" fill="url(#piedraFondo)" stroke="#1D1E26" stroke-width="3.5"/>
+
+  <!-- Trilitón izquierdo -->
+  <path d="M84 252 L90 144 Q102 136 118 142 L122 252 Z" fill="url(#piedraFrente)" stroke="#1D1E26" stroke-width="3.5"/>
+  <path d="M164 252 L170 140 Q184 134 196 142 L200 252 Z" fill="url(#piedraFrente)" stroke="#1D1E26" stroke-width="3.5"/>
+  <path d="M72 132 Q136 122 210 132 L206 154 Q136 148 76 154 Z" fill="url(#piedraFrente)" stroke="#1D1E26" stroke-width="3.5"/>
+
+  <!-- Trilitón derecho -->
+  <path d="M362 252 L366 144 Q380 136 394 142 L398 252 Z" fill="url(#piedraFrente)" stroke="#1D1E26" stroke-width="3.5"/>
+  <path d="M442 252 L446 142 Q460 136 472 144 L476 252 Z" fill="url(#piedraFrente)" stroke="#1D1E26" stroke-width="3.5"/>
+  <path d="M350 132 Q420 124 488 134 L484 154 Q420 148 354 154 Z" fill="url(#piedraFrente)" stroke="#1D1E26" stroke-width="3.5"/>
+
+  <!-- Menhires pequeños y piedra caída -->
+  <path d="M24 254 L28 196 Q38 188 50 198 L54 254 Z" fill="#7D8796" stroke="#1D1E26" stroke-width="3"/>
+  <path d="M506 254 L510 196 Q522 188 532 198 L536 254 Z" fill="#7D8796" stroke="#1D1E26" stroke-width="3"/>
+  <path d="M254 242 Q296 232 332 240 L328 256 L252 256 Z" fill="#8C96A6" stroke="#1D1E26" stroke-width="3"/>
+
+  <!-- Musgo verde y grietas -->
+  <g fill="#5B9E47" opacity="0.85">
+    <ellipse cx="106" cy="144" rx="14" ry="5"/>
+    <ellipse cx="280" cy="84" rx="22" ry="5"/>
+    <ellipse cx="422" cy="134" rx="18" ry="5"/>
+    <ellipse cx="102" cy="246" rx="16" ry="6"/>
+    <ellipse cx="458" cy="246" rx="16" ry="6"/>
+  </g>
+  <g stroke="#3E4552" stroke-width="2" fill="none">
+    <path d="M104 176 L112 196 L106 212"/>
+    <path d="M332 140 L324 166 L334 184"/>
+    <path d="M380 180 L388 202"/>
+  </g>
+</svg>

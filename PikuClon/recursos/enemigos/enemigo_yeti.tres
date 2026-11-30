@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="PerfilEnemigo" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ia/perfil_enemigo.gd" id="1_perfil"]
+
+[resource]
+script = ExtResource("1_perfil")
+nombre = "Yeti Modular"
+vida_maxima = 3
+color_cuerpo = Color(0.968627, 0.992157, 0.992157, 1)
+velocidad_patrulla = 64.0
+velocidad_persecucion = 115.0
+velocidad_embestida = 280.0
+rango_deteccion = 300.0
+rango_embestida = 140.0
+tiempo_aviso_embestida = 0.45
+duracion_embestida = 0.4
+duracion_aturdido = 1.4
+fuerza_empuje_jugador = 360.0
+quita_vida = false
+vulnerable_a_patada = true
+vulnerable_a_hielo = true
+clave_mision_derrota = "yeti"

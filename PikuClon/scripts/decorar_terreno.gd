@@ -35,7 +35,7 @@ func _elegir_paleta() -> Dictionary:
 		"piedra":
 			return {
 				"cuerpo": Color("6b647a"), "banda": Color("8c84a0"),
-				"sombra": Color("4e4859"), "borde": Color("1d1e26"),
+				"sombra": Color("4e4859"), "borde": Color("363142"),
 			}
 		_:
 			return {
@@ -45,13 +45,17 @@ func _elegir_paleta() -> Dictionary:
 
 
 func _vestir(cuerpo: StaticBody2D) -> void:
+	if cuerpo.is_in_group("destruible") or cuerpo.get_script() != null or "Sotano" in cuerpo.name:
+		return
+	var visual := cuerpo.get_node_or_null("Visual")
+	if visual is Sprite2D:
+		return
 	var colision := cuerpo.get_node_or_null("CollisionShape2D") as CollisionShape2D
 	if colision == null or not (colision.shape is RectangleShape2D):
 		return
 	var caja := (colision.shape as RectangleShape2D).size
 	if caja.y > caja.x * 1.5:
 		return
-	var visual := cuerpo.get_node_or_null("Visual")
 	if visual is CanvasItem:
 		(visual as CanvasItem).visible = false
 
@@ -145,6 +149,14 @@ func _suelo(capa: Node2D, tam: Vector2) -> void:
 	cuerpo.color = _paleta["cuerpo"]
 	capa.add_child(cuerpo)
 
+	var subsuelo := Polygon2D.new()
+	subsuelo.polygon = PackedVector2Array([
+		Vector2(-mitad, alto_mitad * 0.25), Vector2(mitad, alto_mitad * 0.25),
+		Vector2(mitad, alto_mitad), Vector2(-mitad, alto_mitad),
+	])
+	subsuelo.color = _paleta["sombra"]
+	capa.add_child(subsuelo)
+
 	var banda := Polygon2D.new()
 	var franja := PackedVector2Array(topes)
 	for i in range(topes.size() - 1, -1, -1):
@@ -158,6 +170,8 @@ func _suelo(capa: Node2D, tam: Vector2) -> void:
 	borde.width = 2.5
 	borde.default_color = _paleta["borde"]
 	borde.joint_mode = Line2D.LINE_JOINT_ROUND
+	borde.begin_cap_mode = Line2D.LINE_CAP_ROUND
+	borde.end_cap_mode = Line2D.LINE_CAP_ROUND
 	capa.add_child(borde)
 
 	if material == "nieve":

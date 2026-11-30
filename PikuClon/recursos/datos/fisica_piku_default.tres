@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="PerfilFisicaPiku" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/componentes/perfil_fisica_piku.gd" id="1_perfil"]
+
+[resource]
+script = ExtResource("1_perfil")
+jump_buffer_time = 0.12
+coyote_time = 0.11
+corte_salto_factor = 0.5
+gravedad_apice_umbral = 75.0
+gravedad_apice_multiplicador = 0.65
+aceleracion_rampa_bolita = 880.0
+velocidad_rebote_bolita_min = 340.0
+rebote_bolita_factor = 0.34
+rigidez_escala = 260.0
+amortiguacion_escala = 16.0
+squash_aterrizaje = Vector2(1.3, 0.72)
+stretch_salto = Vector2(0.76, 1.28)
+stretch_doble_salto = Vector2(0.7, 1.34)
+squash_patada = Vector2(1.18, 0.86)
+amplitud_ojos_x = 7.5
+amplitud_ojos_y = 3.5
+longitud_segmento_pierna = 15.0
+altura_suelo_pie = 26.0
+hitstop_normal = 0.038
+hitstop_voladora = 0.055
+hitstop_escala_tiempo = 0.06
+sacudida_patada_normal = 0.45
+sacudida_patada_voladora = 0.95
+impulso_patada_y_arco = -310.0
+torque_patada_rigido = 420.0
+multiplicador_patada_aerea = 1.15
+retroceso_normal = 78.0
+retroceso_voladora = 280.0
+impulso_vertical_voladora = -200.0

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="260" height="220" viewBox="0 0 260 220">
+  <defs>
+    <linearGradient id="maderaAlp" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#B8703D"/>
+      <stop offset="100%" stop-color="#7D4622"/>
+    </linearGradient>
+  </defs>
+  <rect x="184" y="24" width="26" height="56" rx="3" fill="#6E473B" stroke="#1D1E26" stroke-width="3"/>
+  <rect x="40" y="96" width="180" height="120" rx="6" fill="url(#maderaAlp)" stroke="#1D1E26" stroke-width="4"/>
+  <rect x="34" y="148" width="192" height="12" rx="4" fill="#5C3216" stroke="#1D1E26" stroke-width="3"/>
+  <polygon points="16,102 130,22 244,102" fill="#EBF6FF" stroke="#1D1E26" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M28 102 Q78 88 130 102 Q182 88 232 102" fill="none" stroke="#A6CCE8" stroke-width="5" stroke-linecap="round"/>
+  <rect x="66" y="114" width="40" height="26" rx="4" fill="#FFE699" stroke="#1D1E26" stroke-width="2.5"/>
+  <rect x="154" y="114" width="40" height="26" rx="4" fill="#FFE699" stroke="#1D1E26" stroke-width="2.5"/>
+  <rect x="108" y="168" width="44" height="48" rx="4" fill="#4D2912" stroke="#1D1E26" stroke-width="3"/>
+</svg>

@@ -11,7 +11,9 @@ const CATALOGO := [
 			{"id": "copa", "nombre": "Copa"},
 			{"id": "helice", "nombre": "Hélice"},
 			{"id": "corona", "nombre": "Corona"},
+			{"id": "corona_real", "nombre": "Corona Real"},
 			{"id": "tiroles", "nombre": "Tirolés"},
+			{"id": "sombrero_tiroles", "nombre": "Tirolés Bávaro"},
 			{"id": "bombin", "nombre": "Bombín"},
 			{"id": "ninja", "nombre": "Ninja"},
 		],
@@ -23,6 +25,7 @@ const CATALOGO := [
 		"items": [
 			{"id": "sol", "nombre": "Sol"},
 			{"id": "estrella", "nombre": "Estrella"},
+			{"id": "monoculo", "nombre": "Monóculo"},
 		],
 	},
 	{
@@ -80,6 +83,8 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if GameState.es_pantalla_menu():
+		return
 	if event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode == KEY_C or event.keycode == KEY_TAB:
 			_alternar_armario()

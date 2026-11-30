@@ -1,46 +1,59 @@
-[gd_scene load_steps=29 format=3]
+[gd_scene format=3]
 
+[ext_resource type="Script" path="res://scripts/constructor_tilemap.gd" id="1_constructor"]
+[ext_resource type="TileSet" path="res://recursos/tileset_piku.tres" id="2_tileset"]
+[ext_resource type="Script" path="res://scripts/jugador.gd" id="3_jugador"]
+[ext_resource type="Texture2D" path="res://recursos/sprites/jugador_cuerpo.svg" id="4_jugador_sprite"]
+[ext_resource type="AudioStream" path="res://recursos/sonidos/salto.wav" id="5_salto"]
+[ext_resource type="AudioStream" path="res://recursos/sonidos/patada.wav" id="6_patada"]
+[ext_resource type="PackedScene" path="res://escenas/globo_viaje.tscn" id="7_globo"]
+[ext_resource type="PackedScene" path="res://escenas/puerta_transicion.tscn" id="8_transicion"]
+[ext_resource type="PackedScene" path="res://escenas/seta_trampolin.tscn" id="9_seta"]
+[ext_resource type="Script" path="res://scripts/npc_enanito.gd" id="10_enanito_gd"]
+[ext_resource type="Texture2D" path="res://recursos/sprites/enanito.svg" id="11_enanito_sprite"]
+[ext_resource type="AudioStream" path="res://recursos/sonidos/npc_hablar.wav" id="12_hablar"]
+[ext_resource type="Script" path="res://scripts/pretzel_gigante.gd" id="13_pretzel_gd"]
+[ext_resource type="AudioStream" path="res://recursos/sonidos/estrella.wav" id="14_estrella"]
+[ext_resource type="Script" path="res://scripts/campana_reloj.gd" id="15_campana_gd"]
+[ext_resource type="AudioStream" path="res://recursos/sonidos/campana.wav" id="16_campana_wav"]
+[ext_resource type="Script" path="res://scripts/pieza_brillante.gd" id="17_pieza_gd"]
+[ext_resource type="Texture2D" path="res://recursos/sprites/pieza_brillante.svg" id="18_pieza_sprite"]
+[ext_resource type="PackedScene" path="res://escenas/obstaculos/zona_oscura.tscn" id="19_oscura"]
+[ext_resource type="PackedScene" path="res://escenas/obstaculos/zona_peligro_escudo.tscn" id="20_vapor"]
+[ext_resource type="PackedScene" path="res://escenas/obstaculos/enemigo_plataforma_hielo.tscn" id="21_enemigo_hielo"]
+[ext_resource type="PackedScene" path="res://escenas/obstaculos/bloque_super_patada.tscn" id="22_bloque_patada"]
+[ext_resource type="Script" path="res://scripts/fondo_colinas.gd" id="23_colinas"]
+[ext_resource type="Texture2D" path="res://assets/alemania/pino_selva.svg" id="24_arbol"]
+[ext_resource type="Texture2D" path="res://recursos/sprites/hierba.svg" id="25_hierba"]
+[ext_resource type="PackedScene" path="res://escenas/londres/terreno_curvo.tscn" id="26_terreno_curvo"]
+[ext_resource type="PackedScene" path="res://escenas/obstaculos/plataforma_madera.tscn" id="27_plat_madera"]
+[ext_resource type="Script" path="res://scripts/londres/ambiente_londres.gd" id="28_luces"]
+[ext_resource type="Texture2D" path="res://assets/alemania/casa_bavara.svg" id="29_casa_bavara"]
+[ext_resource type="Texture2D" path="res://assets/alemania/torre_cuco.svg" id="30_torre_cuco"]
+[ext_resource type="Texture2D" path="res://assets/alemania/castillo_fondo.svg" id="31_castillo_fondo"]
+[ext_resource type="Texture2D" path="res://assets/alemania/arco_cueva_roca.svg" id="32_arco_cueva"]
+[ext_resource type="Script" path="res://scripts/alemania/torre_cuco_anim.gd" id="33_torre_cuco_anim"]
+[ext_resource type="Script" path="res://scripts/alemania/npc_panadero.gd" id="34_npc_panadero"]
+[ext_resource type="Script" path="res://scripts/alemania/ingrediente_gigante.gd" id="35_ingrediente_gd"]
+[ext_resource type="Script" path="res://scripts/alemania/npc_relojero.gd" id="36_npc_relojero"]
+[ext_resource type="Script" path="res://scripts/obstaculos/zona_patada_proxy.gd" id="37_proxy_patada"]
+[ext_resource type="Texture2D" path="res://assets/alemania/panadero.svg" id="38_panadero_tex"]
+[ext_resource type="Texture2D" path="res://assets/alemania/relojero.svg" id="39_relojero_tex"]
+[ext_resource type="Texture2D" path="res://assets/alemania/ingrediente_sal.svg" id="40_sal_tex"]
+[ext_resource type="Texture2D" path="res://assets/alemania/ingrediente_masa.svg" id="41_masa_tex"]
+[ext_resource type="Texture2D" path="res://assets/alemania/ingrediente_mantequilla.svg" id="42_mantequilla_tex"]
 
-[ext_resource type="Script" path="res://scripts/jugador.gd" id="1_jugador"]
-[ext_resource type="PackedScene" path="res://escenas/puerta_transicion.tscn" id="2_transicion"]
-[ext_resource type="PackedScene" path="res://escenas/seta_trampolin.tscn" id="3_seta"]
-[ext_resource type="PackedScene" path="res://escenas/interruptor.tscn" id="4_interruptor"]
-[ext_resource type="PackedScene" path="res://escenas/puerta.tscn" id="5_puerta"]
-[ext_resource type="Script" path="res://scripts/npc_enanito.gd" id="6_enanito_gd"]
-[ext_resource type="Script" path="res://scripts/bellota_dorada.gd" id="7_bellota_gd"]
-[ext_resource type="Script" path="res://scripts/pieza_brillante.gd" id="8_pieza_gd"]
-[ext_resource type="Texture2D" path="res://recursos/sprites/jugador_cuerpo.svg" id="9_jugador_sprite"]
-[ext_resource type="Texture2D" path="res://recursos/sprites/arbol_oscuro.svg" id="10_arbol"]
-[ext_resource type="Texture2D" path="res://recursos/sprites/casita_bosque.svg" id="11_casita"]
-[ext_resource type="Texture2D" path="res://recursos/sprites/enanito.svg" id="12_enanito_sprite"]
-[ext_resource type="Texture2D" path="res://recursos/sprites/caja_madera.svg" id="13_caja_sprite"]
-[ext_resource type="Texture2D" path="res://recursos/sprites/pieza_brillante.svg" id="14_pieza_sprite"]
-[ext_resource type="Texture2D" path="res://recursos/sprites/hierba.svg" id="15_hierba"]
-[ext_resource type="AudioStream" path="res://recursos/sonidos/salto.wav" id="16_salto"]
-[ext_resource type="AudioStream" path="res://recursos/sonidos/patada.wav" id="17_patada"]
-[ext_resource type="AudioStream" path="res://recursos/sonidos/npc_hablar.wav" id="18_hablar"]
-[ext_resource type="AudioStream" path="res://recursos/sonidos/estrella.wav" id="19_estrella"]
-[ext_resource type="Script" path="res://scripts/fondo_colinas.gd" id="80_colinas"]
-[ext_resource type="Script" path="res://scripts/decorar_terreno.gd" id="81_terreno_colinas"]
+[sub_resource type="Curve2D" id="Curve2D_selva_oeste"]
+_data = {
+"points": PackedVector2Array(0, 0, 140, 0, 0, 0, -140, 0, 120, 0, 800, 0, -120, 0, 0, 0, 980, -128, 0, 0, 140, 0, 1340, -128, -160, 0, 160, 0, 1640, 128, -160, 0, 160, 0, 2500, 128, -140, 0, 0, 0, 2900, -128, 0, 0, 140, 0, 3960, -128, -140, 0, 120, 0, 4180, 0, -100, 0, 0, 0, 4544, 0)
+}
+point_count = 10
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_suelo"]
-size = Vector2(1800, 80)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_pared"]
-size = Vector2(40, 900)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_plat"]
-size = Vector2(220, 28)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_caja"]
-size = Vector2(56, 56)
-
-[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_caja"]
-friction = 0.6
-bounce = 0.1
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_pared_puerta"]
-size = Vector2(36, 578)
+[sub_resource type="Curve2D" id="Curve2D_selva_este"]
+_data = {
+"points": PackedVector2Array(0, 0, 140, 0, 0, 0, -140, 0, 140, 0, 1344, -48, -140, 0, 0, 0, 2688, 0)
+}
+point_count = 3
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_jugador"]
 radius = 22.0
@@ -53,195 +66,459 @@ size = Vector2(56, 64)
 size = Vector2(120, 110)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_coleccionable"]
-radius = 22.0
+radius = 24.0
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_campana"]
+size = Vector2(64, 64)
 
 [node name="NivelSelvaNegra" type="Node2D"]
 
 [node name="Fondo" type="ColorRect" parent="."]
-offset_top = -150.0
-offset_right = 1800.0
-offset_bottom = 648.0
+z_index = -10
+offset_top = -1500.0
+offset_right = 7424.0
+offset_bottom = 2048.0
 color = Color(0.243137, 0.376471, 0.356863, 1)
 
 [node name="Paisaje" type="Node2D" parent="."]
-script = ExtResource("80_colinas")
+z_index = -6
+position = Vector2(0, 420)
+script = ExtResource("23_colinas")
 estilo = "selva"
-ancho = 1800.0
+ancho = 8200.0
+alto = 1500.0
 
-[node name="Terreno" type="Node" parent="."]
-script = ExtResource("81_terreno_colinas")
-material = "selva"
+[node name="ParallaxFondoSelva" type="Node2D" parent="."]
+z_index = -4
+
+[node name="AlpesCastillo" type="Parallax2D" parent="ParallaxFondoSelva"]
+scroll_scale = Vector2(0.14, 0.9)
+repeat_size = Vector2(2200, 0)
+
+[node name="CastilloFondo" type="Sprite2D" parent="ParallaxFondoSelva/AlpesCastillo"]
+modulate = Color(1, 1, 1, 0.84)
+texture_filter = 2
+position = Vector2(1100, 620)
+scale = Vector2(1.3, 1.3)
+texture = ExtResource("31_castillo_fondo")
+
+[node name="PinosLejanos" type="Parallax2D" parent="ParallaxFondoSelva"]
+scroll_scale = Vector2(0.24, 0.85)
+repeat_size = Vector2(1800, 0)
+
+[node name="SiluetaBosque" type="Polygon2D" parent="ParallaxFondoSelva/PinosLejanos"]
+position = Vector2(0, 860)
+color = Color(0.14, 0.25, 0.2, 0.62)
+polygon = PackedVector2Array(0, 320, 0, -40, 120, -180, 240, -40, 360, -210, 480, -40, 620, -160, 760, -30, 920, -230, 1080, -40, 1240, -190, 1400, -40, 1580, -170, 1800, -40, 1800, 320)
 
 [node name="Decoracion" type="Node2D" parent="."]
+z_index = -1
+
+[node name="CasaBavara1" type="Sprite2D" parent="Decoracion"]
+texture_filter = 2
+position = Vector2(608, 778)
+texture = ExtResource("29_casa_bavara")
+
+[node name="CasaBavara2" type="Sprite2D" parent="Decoracion"]
+texture_filter = 2
+position = Vector2(1880, 906)
+texture = ExtResource("29_casa_bavara")
+
+[node name="CasaBavara3" type="Sprite2D" parent="Decoracion"]
+texture_filter = 2
+position = Vector2(2280, 906)
+texture = ExtResource("29_casa_bavara")
+
+[node name="TorreCuco" type="Sprite2D" parent="Decoracion"]
+texture_filter = 2
+position = Vector2(3360, 428)
+texture = ExtResource("30_torre_cuco")
+script = ExtResource("33_torre_cuco_anim")
+
+[node name="PenduloCuco" type="Node2D" parent="Decoracion/TorreCuco"]
+position = Vector2(0, 78)
+
+[node name="Barra" type="Polygon2D" parent="Decoracion/TorreCuco/PenduloCuco"]
+color = Color(0.84, 0.65, 0.25, 1)
+polygon = PackedVector2Array(-2, 0, 2, 0, 2, 42, -2, 42)
+
+[node name="Lenteja" type="Polygon2D" parent="Decoracion/TorreCuco/PenduloCuco"]
+position = Vector2(0, 46)
+color = Color(0.96, 0.78, 0.24, 1)
+polygon = PackedVector2Array(-9, -6, 0, -10, 9, -6, 11, 2, 0, 10, -11, 2)
+
+[node name="PajaritoCuco" type="Node2D" parent="Decoracion/TorreCuco"]
+position = Vector2(0, -132)
+
+[node name="Cuerpo" type="Polygon2D" parent="Decoracion/TorreCuco/PajaritoCuco"]
+color = Color(0.32, 0.72, 0.96, 1)
+polygon = PackedVector2Array(-10, -8, 10, -8, 12, 8, -12, 8)
+
+[node name="Pico" type="Polygon2D" parent="Decoracion/TorreCuco/PajaritoCuco"]
+color = Color(1, 0.72, 0.2, 1)
+polygon = PackedVector2Array(10, -3, 19, 0, 10, 3)
 
 [node name="Arbol1" type="Sprite2D" parent="Decoracion"]
-position = Vector2(180, 458)
-texture = ExtResource("10_arbol")
+texture_filter = 2
+position = Vector2(280, 786)
+texture = ExtResource("24_arbol")
 
 [node name="Arbol2" type="Sprite2D" parent="Decoracion"]
-position = Vector2(680, 442)
-scale = Vector2(1.15, 1.15)
-texture = ExtResource("10_arbol")
+texture_filter = 2
+position = Vector2(1010, 669)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("24_arbol")
 
 [node name="Arbol3" type="Sprite2D" parent="Decoracion"]
-position = Vector2(960, 458)
-texture = ExtResource("10_arbol")
+texture_filter = 2
+position = Vector2(1700, 898)
+scale = Vector2(1.15, 1.15)
+texture = ExtResource("24_arbol")
 
 [node name="Arbol4" type="Sprite2D" parent="Decoracion"]
-position = Vector2(1310, 448)
-scale = Vector2(1.1, 1.1)
-texture = ExtResource("10_arbol")
+texture_filter = 2
+position = Vector2(2100, 914)
+texture = ExtResource("24_arbol")
 
 [node name="Arbol5" type="Sprite2D" parent="Decoracion"]
-position = Vector2(1660, 458)
-texture = ExtResource("10_arbol")
+texture_filter = 2
+position = Vector2(3000, 658)
+texture = ExtResource("24_arbol")
 
-[node name="CasitaBosque" type="Sprite2D" parent="Decoracion"]
-scale = Vector2(1.8, 1.8)
-position = Vector2(450, 429)
-texture = ExtResource("11_casita")
+[node name="Arbol6" type="Sprite2D" parent="Decoracion"]
+texture_filter = 2
+position = Vector2(3820, 647)
+scale = Vector2(1.1, 1.1)
+texture = ExtResource("24_arbol")
+
+[node name="Arbol7" type="Sprite2D" parent="Decoracion"]
+texture_filter = 2
+position = Vector2(4360, 786)
+texture = ExtResource("24_arbol")
+
+[node name="Arbol8" type="Sprite2D" parent="Decoracion"]
+texture_filter = 2
+position = Vector2(5120, 769)
+scale = Vector2(1.1, 1.1)
+texture = ExtResource("24_arbol")
+
+[node name="ArcoCuevaEntrada" type="Sprite2D" parent="Decoracion"]
+z_index = 2
+texture_filter = 2
+position = Vector2(4640, 1212)
+texture = ExtResource("32_arco_cueva")
 
 [node name="Hierba1" type="Sprite2D" parent="Decoracion"]
-position = Vector2(240, 558)
-texture = ExtResource("15_hierba")
+position = Vector2(500, 887)
+texture = ExtResource("25_hierba")
 
 [node name="Hierba2" type="Sprite2D" parent="Decoracion"]
-position = Vector2(880, 558)
-texture = ExtResource("15_hierba")
+position = Vector2(1240, 759)
+texture = ExtResource("25_hierba")
 
 [node name="Hierba3" type="Sprite2D" parent="Decoracion"]
-position = Vector2(1500, 558)
-texture = ExtResource("15_hierba")
+position = Vector2(1770, 1015)
+texture = ExtResource("25_hierba")
 
-[node name="Suelo" type="StaticBody2D" parent="."]
-position = Vector2(900, 608)
+[node name="Hierba4" type="Sprite2D" parent="Decoracion"]
+position = Vector2(3760, 759)
+texture = ExtResource("25_hierba")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Suelo"]
-shape = SubResource("RectangleShape2D_suelo")
+[node name="CartelCueva" type="Label" parent="Decoracion"]
+offset_left = 4460.0
+offset_top = 804.0
+offset_right = 4820.0
+offset_bottom = 834.0
+theme_override_colors/font_color = Color(1, 0.95, 0.78, 1)
+theme_override_colors/font_outline_color = Color(0.113725, 0.117647, 0.14902, 1)
+theme_override_constants/outline_size = 4
+horizontal_alignment = 1
+text = "CUEVA SELVA NEGRA ↓"
 
-[node name="Visual" type="ColorRect" parent="Suelo"]
-offset_left = -900.0
-offset_top = -40.0
-offset_right = 900.0
-offset_bottom = 40.0
-color = Color(0.176471, 0.309804, 0.239216, 1)
+[node name="AmbienteSelva" type="Node2D" parent="."]
+script = ExtResource("28_luces")
 
-[node name="ParedIzquierda" type="StaticBody2D" parent="."]
-position = Vector2(-20, 250)
+[node name="LuzCasa1" type="PointLight2D" parent="AmbienteSelva"]
+position = Vector2(608, 790)
+color = Color(1, 0.85, 0.5, 1)
+energy = 0.8
+texture_scale = 2.0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="ParedIzquierda"]
-shape = SubResource("RectangleShape2D_pared")
+[node name="LuzBigCuco" type="PointLight2D" parent="AmbienteSelva"]
+position = Vector2(3360, 284)
+color = Color(1, 0.9, 0.6, 1)
+energy = 0.95
+texture_scale = 2.2
 
-[node name="ParedDerecha" type="StaticBody2D" parent="."]
-position = Vector2(1820, 250)
+[node name="LuzCueva1" type="PointLight2D" parent="AmbienteSelva"]
+position = Vector2(4640, 1340)
+color = Color(1, 0.82, 0.48, 1)
+energy = 1.0
+texture_scale = 2.2
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="ParedDerecha"]
-shape = SubResource("RectangleShape2D_pared")
+[node name="LuzCueva2" type="PointLight2D" parent="AmbienteSelva"]
+position = Vector2(6656, 1480)
+color = Color(1, 0.82, 0.48, 1)
+energy = 1.0
+texture_scale = 2.2
 
-[node name="PlataformaCaja" type="StaticBody2D" parent="."]
-position = Vector2(800, 390)
+[node name="TerrenoSelvaOeste" parent="." instance=ExtResource("26_terreno_curvo")]
+position = Vector2(0, 896)
+curve = SubResource("Curve2D_selva_oeste")
+estilo = "selva"
+profundidad = 420.0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="PlataformaCaja"]
-shape = SubResource("RectangleShape2D_plat")
+[node name="TerrenoSelvaEste" parent="." instance=ExtResource("26_terreno_curvo")]
+position = Vector2(4736, 896)
+curve = SubResource("Curve2D_selva_este")
+estilo = "selva"
+profundidad = 420.0
 
-[node name="Visual" type="ColorRect" parent="PlataformaCaja"]
-offset_left = -110.0
-offset_top = -14.0
-offset_right = 110.0
-offset_bottom = 14.0
-color = Color(0.388235, 0.266667, 0.184314, 1)
+[node name="ConstructorTilemap" type="Node2D" parent="."]
+script = ExtResource("1_constructor")
+mapa_ascii = "M..................................................................................................................M
+M..................................................................................................................M
+M..................................................................................................................M
+M..................................................................................................................M
+M..................................................................................................................M
+M..................................................................................................................M
+M..................................................................................................................M
+M..................................................................................................................M
+M..................................................................................................................M
+M..................................................................................................................M
+M..................................................................................................................M
+M..................................................................................................................M
+M..................................................................................................................M
+M..................................................................................................................M
+...................................................................................................................M
+...................................................................................................................M
+...................................................................................................................M
+...................................................................................................................M
+...................................................SSSSSSSSSSSSSSSSSSSS...SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS###M
+...................................................SCCCCCCCCCCCCCCCCCCC...CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCS###M
+###############SSSSSSSSSSSSSSSSSSSSSSS#############SCCCCCCCCCCCCCCCCCCC...CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCS###M
+###############SCCCCCCCCCCCCCCCCCCCCCS#############SCCCCCCCCCCCCCCCCCCC...CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCS###M
+###############SCCCCCCCCCCCCCCCCCCCCCS#############SCCCCCCCCCCCCCCCCCCC...CCCCCCCCCCCCCCCCCSCCCCCCSSSSSSSSCCCCCCCS###M
+###############SCCCCCCCCCCCCCCCCCCCCCSSSSSSSSSSSSSSSCCCCCCCCCCCCCCCCCCC...CCCCCCCCCCCCCCCCCSCCCCCCSSSSSSSSCCCCCCCS###M
+###############SCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC...CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCS###M
+###############SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS......SSSSSSSSSSSSSSSSSSSSSSSSSSSS###M
+##############################################################################......############################...#
+##############################################################################SSSSSS############################...#"
 
-[node name="PlataformaSecreta" type="StaticBody2D" parent="."]
-position = Vector2(1180, 260)
+[node name="CapaFondo" type="TileMapLayer" parent="ConstructorTilemap"]
+z_index = -2
+tile_set = ExtResource("2_tileset")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="PlataformaSecreta"]
-shape = SubResource("RectangleShape2D_plat")
+[node name="CapaTerreno" type="TileMapLayer" parent="ConstructorTilemap"]
+z_index = 0
+tile_set = ExtResource("2_tileset")
 
-[node name="Visual" type="ColorRect" parent="PlataformaSecreta"]
-offset_left = -110.0
-offset_top = -14.0
-offset_right = 110.0
-offset_bottom = 14.0
-color = Color(0.388235, 0.266667, 0.184314, 1)
+[node name="Plataformas" type="Node2D" parent="."]
 
-[node name="SetaTrampolin1" parent="." instance=ExtResource("3_seta")]
-position = Vector2(620, 568)
+[node name="PlatPozo1" parent="Plataformas" instance=ExtResource("27_plat_madera")]
+position = Vector2(4600, 1480)
 
-[node name="SetaTrampolin2" parent="." instance=ExtResource("3_seta")]
-position = Vector2(1180, 568)
+[node name="PlatPozo2" parent="Plataformas" instance=ExtResource("27_plat_madera")]
+position = Vector2(4680, 1360)
 
-[node name="CajaFisica" type="RigidBody2D" parent="."]
-position = Vector2(800, 345)
-mass = 1.4
-physics_material_override = SubResource("PhysicsMaterial_caja")
+[node name="PlatPozo3" parent="Plataformas" instance=ExtResource("27_plat_madera")]
+position = Vector2(4600, 1240)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="CajaFisica"]
-shape = SubResource("RectangleShape2D_caja")
+[node name="PlatPozo4" parent="Plataformas" instance=ExtResource("27_plat_madera")]
+position = Vector2(4680, 1120)
 
-[node name="Visual" type="Sprite2D" parent="CajaFisica"]
-texture = ExtResource("13_caja_sprite")
+[node name="PlatPozo5" parent="Plataformas" instance=ExtResource("27_plat_madera")]
+position = Vector2(4600, 1000)
 
-[node name="Interruptor" parent="." instance=ExtResource("4_interruptor")]
-position = Vector2(1010, 568)
+[node name="PlatTorre1" parent="Plataformas" instance=ExtResource("27_plat_madera")]
+position = Vector2(3260, 648)
 
-[node name="Puerta" parent="." instance=ExtResource("5_puerta")]
-position = Vector2(1420, 568)
+[node name="PlatTorre2" parent="Plataformas" instance=ExtResource("27_plat_madera")]
+position = Vector2(3460, 524)
 
-[node name="ParedEncimaPuerta" type="StaticBody2D" parent="."]
-position = Vector2(1420, 139)
+[node name="PlatTorre3" parent="Plataformas" instance=ExtResource("27_plat_madera")]
+position = Vector2(3260, 400)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="ParedEncimaPuerta"]
-shape = SubResource("RectangleShape2D_pared_puerta")
+[node name="PlatTorre4" parent="Plataformas" instance=ExtResource("27_plat_madera")]
+position = Vector2(3460, 276)
 
-[node name="Visual" type="ColorRect" parent="ParedEncimaPuerta"]
-offset_left = -18.0
-offset_top = -289.0
-offset_right = 18.0
-offset_bottom = 289.0
-color = Color(0.282353, 0.2, 0.145098, 1)
+[node name="PlatTorre5" parent="Plataformas" instance=ExtResource("27_plat_madera")]
+position = Vector2(3360, 152)
 
-[node name="BellotaDorada" type="Area2D" parent="."]
-position = Vector2(1180, 215)
-script = ExtResource("7_bellota_gd")
+[node name="PlatBalcon" parent="Plataformas" instance=ExtResource("27_plat_madera")]
+position = Vector2(3840, 512)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="BellotaDorada"]
+[node name="PlatCueva1" parent="Plataformas" instance=ExtResource("27_plat_madera")]
+position = Vector2(5120, 1400)
+
+[node name="ZonaOscuraCueva" parent="." instance=ExtResource("19_oscura")]
+position = Vector2(4064, 1440)
+tamano = Vector2(6080, 704)
+color_oscuro = Color(0.18, 0.18, 0.26, 1)
+
+[node name="ZonaVaporSecreto" parent="." instance=ExtResource("20_vapor")]
+position = Vector2(2880, 1568)
+tipo = "vapor"
+tamano = Vector2(512, 64)
+
+[node name="EnemigoTorreAtajo" parent="." instance=ExtResource("21_enemigo_hielo")]
+position = Vector2(3792, 480)
+distancia_patrulla = 48.0
+velocidad = 65.0
+
+[node name="EnemigoCueva1" parent="." instance=ExtResource("21_enemigo_hielo")]
+position = Vector2(3968, 1568)
+distancia_patrulla = 160.0
+velocidad = 85.0
+
+[node name="EnemigoCueva2" parent="." instance=ExtResource("21_enemigo_hielo")]
+position = Vector2(5536, 1568)
+distancia_patrulla = 110.0
+velocidad = 95.0
+
+[node name="BloqueSuperPatadaTorre" parent="." instance=ExtResource("22_bloque_patada")]
+position = Vector2(3904, 480)
+rompible_con_grito = true
+
+[node name="SetaPozo" parent="." instance=ExtResource("9_seta")]
+position = Vector2(4640, 1600)
+fuerza_rebote_jugador = -940.0
+
+[node name="SetaFosoCueva" parent="." instance=ExtResource("9_seta")]
+position = Vector2(5184, 1728)
+fuerza_rebote_jugador = -820.0
+
+[node name="CampanaReloj" type="StaticBody2D" parent="."]
+position = Vector2(3360, 116)
+script = ExtResource("15_campana_gd")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CampanaReloj"]
+shape = SubResource("RectangleShape2D_campana")
+
+[node name="CampanaVisual" type="Node2D" parent="CampanaReloj"]
+
+[node name="Cuerpo" type="Polygon2D" parent="CampanaReloj/CampanaVisual"]
+color = Color(1, 0.82, 0.25, 1)
+polygon = PackedVector2Array(-20, -24, 20, -24, 28, 16, -28, 16)
+
+[node name="Badajo" type="Polygon2D" parent="CampanaReloj/CampanaVisual"]
+color = Color(0.75, 0.48, 0.16, 1)
+polygon = PackedVector2Array(-6, 16, 6, 16, 4, 26, -4, 26)
+
+[node name="Borde" type="Line2D" parent="CampanaReloj/CampanaVisual"]
+points = PackedVector2Array(-20, -24, 20, -24, 28, 16, -28, 16)
+closed = true
+width = 3.0
+default_color = Color(0.113725, 0.117647, 0.14902, 1)
+joint_mode = 2
+
+[node name="Cuco" type="Node2D" parent="CampanaReloj"]
+visible = false
+position = Vector2(0, -44)
+
+[node name="Cuerpo" type="Polygon2D" parent="CampanaReloj/Cuco"]
+color = Color(0.36, 0.72, 0.96, 1)
+polygon = PackedVector2Array(-14, -10, 14, -10, 16, 10, -16, 10)
+
+[node name="Pico" type="Polygon2D" parent="CampanaReloj/Cuco"]
+color = Color(1, 0.68, 0.2, 1)
+polygon = PackedVector2Array(14, -4, 26, 0, 14, 4)
+
+[node name="Aviso" type="Label" parent="CampanaReloj"]
+visible = false
+z_index = 10
+offset_left = -160.0
+offset_top = -92.0
+offset_right = 160.0
+offset_bottom = -64.0
+theme_override_colors/font_color = Color(1, 0.96, 0.78, 1)
+theme_override_colors/font_outline_color = Color(0.113725, 0.117647, 0.14902, 1)
+theme_override_constants/outline_size = 4
+horizontal_alignment = 1
+text = "¡CU-CÚ!"
+
+[node name="SonidoCampana" type="AudioStreamPlayer2D" parent="CampanaReloj"]
+stream = ExtResource("16_campana_wav")
+
+[node name="PretzelGigante" type="Area2D" parent="."]
+position = Vector2(6656, 1552)
+script = ExtResource("13_pretzel_gd")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PretzelGigante"]
 shape = SubResource("CircleShape2D_coleccionable")
 
-[node name="Visual" type="Node2D" parent="BellotaDorada"]
+[node name="Visual" type="Node2D" parent="PretzelGigante"]
 
-[node name="Cuerpo" type="Polygon2D" parent="BellotaDorada/Visual"]
-color = Color(1, 0.819608, 0.25098, 1)
-polygon = PackedVector2Array(0, -10, 10, -2, 8, 10, 0, 14, -8, 10, -10, -2)
+[node name="Aro" type="Line2D" parent="PretzelGigante/Visual"]
+points = PackedVector2Array(-16, 8, -20, -8, -8, -18, 0, -6, 8, -18, 20, -8, 16, 8, 0, 16, -16, 8)
+width = 8.0
+default_color = Color(0.84, 0.54, 0.24, 1)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
 
-[node name="Casquillo" type="Polygon2D" parent="BellotaDorada/Visual"]
-color = Color(0.54902, 0.368627, 0.239216, 1)
-polygon = PackedVector2Array(-12, -2, 12, -2, 8, -12, -8, -12)
+[node name="Sal" type="Polygon2D" parent="PretzelGigante/Visual"]
+position = Vector2(-10, -8)
+color = Color(0.98, 0.96, 0.9, 1)
+polygon = PackedVector2Array(-2, -2, 2, -2, 2, 2, -2, 2)
 
-[node name="SonidoRecoger" type="AudioStreamPlayer" parent="BellotaDorada"]
-stream = ExtResource("19_estrella")
+[node name="Sal2" type="Polygon2D" parent="PretzelGigante/Visual"]
+position = Vector2(10, -8)
+color = Color(0.98, 0.96, 0.9, 1)
+polygon = PackedVector2Array(-2, -2, 2, -2, 2, 2, -2, 2)
+
+[node name="SonidoRecoger" type="AudioStreamPlayer" parent="PretzelGigante"]
+stream = ExtResource("14_estrella")
 
 [node name="PiezaBrillante2" type="Area2D" parent="."]
-position = Vector2(1580, 515)
-script = ExtResource("8_pieza_gd")
+position = Vector2(1664, 1552)
+script = ExtResource("17_pieza_gd")
 zona_pieza = "selva_negra"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PiezaBrillante2"]
 shape = SubResource("CircleShape2D_coleccionable")
 
 [node name="Visual" type="Sprite2D" parent="PiezaBrillante2"]
-texture = ExtResource("14_pieza_sprite")
+texture = ExtResource("18_pieza_sprite")
 
 [node name="SonidoRecoger" type="AudioStreamPlayer" parent="PiezaBrillante2"]
-stream = ExtResource("19_estrella")
+stream = ExtResource("14_estrella")
+
+[node name="PiezaSecreta1" type="Area2D" parent="."]
+position = Vector2(1920, 1552)
+script = ExtResource("17_pieza_gd")
+zona_pieza = "austria"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PiezaSecreta1"]
+shape = SubResource("CircleShape2D_coleccionable")
+
+[node name="Visual" type="Sprite2D" parent="PiezaSecreta1"]
+texture = ExtResource("18_pieza_sprite")
+
+[node name="SonidoRecoger" type="AudioStreamPlayer" parent="PiezaSecreta1"]
+stream = ExtResource("14_estrella")
+
+[node name="PiezaBonusTorre" type="Area2D" parent="."]
+position = Vector2(4000, 480)
+script = ExtResource("17_pieza_gd")
+zona_pieza = "inglaterra"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PiezaBonusTorre"]
+shape = SubResource("CircleShape2D_coleccionable")
+
+[node name="Visual" type="Sprite2D" parent="PiezaBonusTorre"]
+texture = ExtResource("18_pieza_sprite")
+
+[node name="SonidoRecoger" type="AudioStreamPlayer" parent="PiezaBonusTorre"]
+stream = ExtResource("14_estrella")
 
 [node name="Enanito" type="Node2D" parent="."]
-position = Vector2(300, 568)
-script = ExtResource("6_enanito_gd")
+position = Vector2(1152, 768)
+script = ExtResource("10_enanito_gd")
 
 [node name="Visual" type="Sprite2D" parent="Enanito"]
 position = Vector2(0, -37)
-texture = ExtResource("12_enanito_sprite")
+texture = ExtResource("11_enanito_sprite")
 
 [node name="ZonaInteraccion" type="Area2D" parent="Enanito"]
 position = Vector2(0, -50)
@@ -283,9 +560,9 @@ vertical_alignment = 1
 z_index = 10
 layout_mode = 3
 anchors_preset = 0
-offset_left = -140.0
-offset_top = -214.0
-offset_right = 140.0
+offset_left = -150.0
+offset_top = -224.0
+offset_right = 150.0
 offset_bottom = -96.0
 
 [node name="Borde" type="ColorRect" parent="Enanito/Bocadillo"]
@@ -327,18 +604,316 @@ vertical_alignment = 1
 autowrap_mode = 3
 
 [node name="SonidoHablar" type="AudioStreamPlayer2D" parent="Enanito"]
-stream = ExtResource("18_hablar")
+stream = ExtResource("12_hablar")
 
-[node name="PuertaRegresoPueblo" parent="." instance=ExtResource("2_transicion")]
-position = Vector2(36, 568)
+[node name="NPCPanadero" type="Node2D" parent="."]
+position = Vector2(1800, 1024)
+script = ExtResource("34_npc_panadero")
+
+[node name="Visual" type="Sprite2D" parent="NPCPanadero"]
+texture_filter = 2
+position = Vector2(0, -52)
+texture = ExtResource("38_panadero_tex")
+
+[node name="ZonaInteraccion" type="Area2D" parent="NPCPanadero"]
+position = Vector2(0, -50)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NPCPanadero/ZonaInteraccion"]
+shape = SubResource("RectangleShape2D_zona_npc")
+
+[node name="Indicador" type="Control" parent="NPCPanadero"]
+z_index = 10
+layout_mode = 3
+anchors_preset = 0
+offset_left = -46.0
+offset_top = -132.0
+offset_right = 46.0
+offset_bottom = -104.0
+
+[node name="Fondo" type="ColorRect" parent="NPCPanadero/Indicador"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.113725, 0.117647, 0.14902, 0.85)
+
+[node name="Texto" type="Label" parent="NPCPanadero/Indicador"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 13
+text = "[E] Hablar"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Bocadillo" type="Control" parent="NPCPanadero"]
+z_index = 10
+layout_mode = 3
+anchors_preset = 0
+offset_left = -150.0
+offset_top = -242.0
+offset_right = 150.0
+offset_bottom = -114.0
+
+[node name="Borde" type="ColorRect" parent="NPCPanadero/Bocadillo"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.113725, 0.117647, 0.14902, 1)
+
+[node name="Fondo" type="ColorRect" parent="NPCPanadero/Bocadillo"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = -3.0
+offset_bottom = -3.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Texto" type="Label" parent="NPCPanadero/Bocadillo"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 8.0
+offset_right = -10.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.113725, 0.117647, 0.14902, 1)
+theme_override_font_sizes/font_size = 13
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="SonidoHablar" type="AudioStreamPlayer2D" parent="NPCPanadero"]
+stream = ExtResource("12_hablar")
+
+[node name="IngredienteSal" type="Area2D" parent="."]
+position = Vector2(1310, 744)
+script = ExtResource("35_ingrediente_gd")
+indice_ingrediente = 0
+nombre_ingrediente = "Sal Gigante"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="IngredienteSal"]
+shape = SubResource("CircleShape2D_coleccionable")
+
+[node name="Visual" type="Sprite2D" parent="IngredienteSal"]
+texture_filter = 2
+texture = ExtResource("40_sal_tex")
+
+[node name="TextoFlotante" type="Label" parent="IngredienteSal"]
+visible = false
+z_index = 10
+offset_left = -95.0
+offset_top = -54.0
+offset_right = 95.0
+offset_bottom = -28.0
+theme_override_colors/font_color = Color(1, 0.95, 0.68, 1)
+theme_override_colors/font_outline_color = Color(0.113725, 0.117647, 0.14902, 1)
+theme_override_constants/outline_size = 4
+horizontal_alignment = 1
+text = "¡Sal Gigante!"
+
+[node name="SonidoRecoger" type="AudioStreamPlayer" parent="IngredienteSal"]
+stream = ExtResource("14_estrella")
+
+[node name="IngredienteMasa" type="Area2D" parent="."]
+position = Vector2(2460, 1000)
+script = ExtResource("35_ingrediente_gd")
+indice_ingrediente = 1
+nombre_ingrediente = "Masa Esponjosa"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="IngredienteMasa"]
+shape = SubResource("CircleShape2D_coleccionable")
+
+[node name="Visual" type="Sprite2D" parent="IngredienteMasa"]
+texture_filter = 2
+texture = ExtResource("41_masa_tex")
+
+[node name="TextoFlotante" type="Label" parent="IngredienteMasa"]
+visible = false
+z_index = 10
+offset_left = -95.0
+offset_top = -54.0
+offset_right = 95.0
+offset_bottom = -28.0
+theme_override_colors/font_color = Color(1, 0.95, 0.68, 1)
+theme_override_colors/font_outline_color = Color(0.113725, 0.117647, 0.14902, 1)
+theme_override_constants/outline_size = 4
+horizontal_alignment = 1
+text = "¡Masa Esponjosa!"
+
+[node name="SonidoRecoger" type="AudioStreamPlayer" parent="IngredienteMasa"]
+stream = ExtResource("14_estrella")
+
+[node name="IngredienteMantequilla" type="Area2D" parent="."]
+position = Vector2(3460, 500)
+script = ExtResource("35_ingrediente_gd")
+indice_ingrediente = 2
+nombre_ingrediente = "Mantequilla Dorada"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="IngredienteMantequilla"]
+shape = SubResource("CircleShape2D_coleccionable")
+
+[node name="Visual" type="Sprite2D" parent="IngredienteMantequilla"]
+texture_filter = 2
+texture = ExtResource("42_mantequilla_tex")
+
+[node name="TextoFlotante" type="Label" parent="IngredienteMantequilla"]
+visible = false
+z_index = 10
+offset_left = -105.0
+offset_top = -54.0
+offset_right = 105.0
+offset_bottom = -28.0
+theme_override_colors/font_color = Color(1, 0.95, 0.68, 1)
+theme_override_colors/font_outline_color = Color(0.113725, 0.117647, 0.14902, 1)
+theme_override_constants/outline_size = 4
+horizontal_alignment = 1
+text = "¡Mantequilla Dorada!"
+
+[node name="SonidoRecoger" type="AudioStreamPlayer" parent="IngredienteMantequilla"]
+stream = ExtResource("14_estrella")
+
+[node name="NPCRelojero" type="Node2D" parent="."]
+position = Vector2(3160, 768)
+script = ExtResource("36_npc_relojero")
+
+[node name="Visual" type="Sprite2D" parent="NPCRelojero"]
+texture_filter = 2
+position = Vector2(0, -52)
+texture = ExtResource("39_relojero_tex")
+
+[node name="ZonaInteraccion" type="Area2D" parent="NPCRelojero"]
+position = Vector2(0, -50)
+script = ExtResource("37_proxy_patada")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NPCRelojero/ZonaInteraccion"]
+shape = SubResource("RectangleShape2D_zona_npc")
+
+[node name="Indicador" type="Control" parent="NPCRelojero"]
+z_index = 10
+layout_mode = 3
+anchors_preset = 0
+offset_left = -46.0
+offset_top = -132.0
+offset_right = 46.0
+offset_bottom = -104.0
+
+[node name="Fondo" type="ColorRect" parent="NPCRelojero/Indicador"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.113725, 0.117647, 0.14902, 0.85)
+
+[node name="Texto" type="Label" parent="NPCRelojero/Indicador"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 13
+text = "[E] Hablar"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Bocadillo" type="Control" parent="NPCRelojero"]
+z_index = 10
+layout_mode = 3
+anchors_preset = 0
+offset_left = -150.0
+offset_top = -242.0
+offset_right = 150.0
+offset_bottom = -114.0
+
+[node name="Borde" type="ColorRect" parent="NPCRelojero/Bocadillo"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.113725, 0.117647, 0.14902, 1)
+
+[node name="Fondo" type="ColorRect" parent="NPCRelojero/Bocadillo"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = -3.0
+offset_bottom = -3.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Texto" type="Label" parent="NPCRelojero/Bocadillo"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 8.0
+offset_right = -10.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.113725, 0.117647, 0.14902, 1)
+theme_override_font_sizes/font_size = 13
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="TextoCuco" type="Label" parent="NPCRelojero"]
+visible = false
+z_index = 10
+offset_left = -140.0
+offset_top = -170.0
+offset_right = 140.0
+offset_bottom = -142.0
+theme_override_colors/font_color = Color(1, 0.94, 0.45, 1)
+theme_override_colors/font_outline_color = Color(0.113725, 0.117647, 0.14902, 1)
+theme_override_constants/outline_size = 4
+horizontal_alignment = 1
+text = "¡CU-CÚ! ¡CU-CÚ! ¡TODOS A LA VEZ!"
+
+[node name="SonidoHablar" type="AudioStreamPlayer2D" parent="NPCRelojero"]
+stream = ExtResource("12_hablar")
+
+[node name="SonidoCuco" type="AudioStreamPlayer2D" parent="NPCRelojero"]
+stream = ExtResource("16_campana_wav")
+
+[node name="GloboViaje" parent="." instance=ExtResource("7_globo")]
+position = Vector2(400, 896)
+
+[node name="PuertaRegresoPueblo" parent="." instance=ExtResource("8_transicion")]
+position = Vector2(96, 896)
 escena_destino = "res://escenas/pueblo.tscn"
 punto_aparicion_destino = "PuntoDesdeViaje"
 
 [node name="Jugador" type="CharacterBody2D" parent="."]
-position = Vector2(130, 520)
-script = ExtResource("1_jugador")
-camara_limite_superior = -120
-camara_limite_derecho = 1800
+position = Vector2(220, 858)
+script = ExtResource("3_jugador")
+camara_limite_superior = -1500
+camara_limite_derecho = 7424
+camara_limite_inferior = 2048
 nombre_zona = "Selva Negra"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Jugador"]
@@ -366,19 +941,19 @@ end_cap_mode = 2
 
 [node name="Torso" type="Sprite2D" parent="Jugador/CuerpoVisual"]
 position = Vector2(0, -6)
-texture = ExtResource("9_jugador_sprite")
+texture = ExtResource("4_jugador_sprite")
 
 [node name="Ojos" type="Node2D" parent="Jugador/CuerpoVisual"]
 position = Vector2(4, -12)
 
 [node name="OjoIzq" type="Polygon2D" parent="Jugador/CuerpoVisual/Ojos"]
 position = Vector2(-7, 0)
-color = Color(0.113725, 0.113725, 0.113725, 1)
+color = Color(0.113725, 0.117647, 0.14902, 1)
 polygon = PackedVector2Array(-3, -3, 3, -3, 3, 3, -3, 3)
 
 [node name="OjoDer" type="Polygon2D" parent="Jugador/CuerpoVisual/Ojos"]
 position = Vector2(7, 0)
-color = Color(0.113725, 0.113725, 0.113725, 1)
+color = Color(0.113725, 0.117647, 0.14902, 1)
 polygon = PackedVector2Array(-3, -3, 3, -3, 3, 3, -3, 3)
 
 [node name="ZonaPatada" type="Area2D" parent="Jugador"]
@@ -392,18 +967,16 @@ color = Color(1, 0.85, 0.3, 0.85)
 polygon = PackedVector2Array(-6, -12, 16, -6, 6, 0, 18, 10, -4, 12)
 
 [node name="SonidoSalto" type="AudioStreamPlayer" parent="Jugador"]
-stream = ExtResource("16_salto")
+stream = ExtResource("5_salto")
 
 [node name="SonidoPatada" type="AudioStreamPlayer" parent="Jugador"]
-stream = ExtResource("17_patada")
+stream = ExtResource("6_patada")
 
 [node name="Camera2D" type="Camera2D" parent="Jugador"]
+offset = Vector2(0, -180)
+zoom = Vector2(0.72, 0.72)
 limit_left = 0
-limit_top = -120
-limit_right = 1800
-limit_bottom = 648
-position_smoothing_enabled = true
-position_smoothing_speed = 7.0
-
-[connection signal="activado" from="Interruptor" to="Puerta" method="abrir"]
-[connection signal="desactivado" from="Interruptor" to="Puerta" method="cerrar"]
+limit_top = -1500
+limit_right = 7424
+limit_bottom = 2048
+position_smoothing_enabled = false

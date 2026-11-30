@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="48" viewBox="0 0 64 48">
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <!-- Colita simpática -->
+    <ellipse cx="10" cy="26" rx="6" ry="5" fill="#F4A261" stroke="#1D1E26" stroke-width="2.5"/>
+    <!-- Patitas cortas -->
+    <rect x="16" y="34" width="8" height="12" rx="4" fill="#FFFDF7" stroke="#1D1E26" stroke-width="2.5"/>
+    <rect x="38" y="34" width="8" height="12" rx="4" fill="#FFFDF7" stroke="#1D1E26" stroke-width="2.5"/>
+    <!-- Cuerpo gordito naranja y pecho blanco -->
+    <ellipse cx="31" cy="28" rx="19" ry="12" fill="#F4A261" stroke="#1D1E26" stroke-width="2.8"/>
+    <ellipse cx="42" cy="31" rx="8" ry="8" fill="#FFFDF7"/>
+    <!-- Orejas grandes -->
+    <polygon points="35,16 33,3 43,12" fill="#E76F51" stroke="#1D1E26" stroke-width="2.5"/>
+    <polygon points="48,15 54,2 56,16" fill="#E76F51" stroke="#1D1E26" stroke-width="2.5"/>
+    <polygon points="36,14 35,7 41,12" fill="#F9C5D1"/>
+    <polygon points="49,14 53,6 54,15" fill="#F9C5D1"/>
+    <!-- Cabeza y hocico -->
+    <circle cx="46" cy="21" r="12" fill="#F4A261" stroke="#1D1E26" stroke-width="2.8"/>
+    <ellipse cx="52" cy="24" rx="7" ry="6" fill="#FFFDF7"/>
+    <circle cx="44" cy="18" r="2.3" fill="#1D1E26"/>
+    <circle cx="52" cy="18" r="2.3" fill="#1D1E26"/>
+    <ellipse cx="56" cy="22" rx="2.8" ry="2.2" fill="#1D1E26"/>
+    <path d="M51 27 Q54 31 56 27" fill="#E63946" stroke="#1D1E26" stroke-width="1.5"/>
+    <!-- Collar real -->
+    <rect x="36" y="27" width="15" height="5" rx="2.5" fill="#D9253B" stroke="#1D1E26" stroke-width="1.8"/>
+    <circle cx="47" cy="33" r="2.5" fill="#F4C430" stroke="#1D1E26" stroke-width="1.5"/>
+  </g>
+</svg>

@@ -8,6 +8,7 @@ signal estado_cambiado(esta_activo: bool)
 @export var color_activo: Color = Color(0.25098, 0.819608, 0.45098, 1.0)
 @export var hundimiento: float = 7.0
 @export var velocidad_animacion: float = 14.0
+@export var solo_objetos_fisicos: bool = false
 
 var _cuerpos_encima: Array[Node2D] = []
 var _esta_activo: bool = false
@@ -47,6 +48,8 @@ func _on_body_exited(body: Node2D) -> void:
 
 
 func _es_cuerpo_valido(body: Node2D) -> bool:
+	if solo_objetos_fisicos:
+		return body is RigidBody2D
 	return body is CharacterBody2D or body is RigidBody2D
 
 

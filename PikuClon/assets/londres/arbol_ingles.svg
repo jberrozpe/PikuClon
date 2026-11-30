@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="220" viewBox="0 0 160 220">
+  <defs>
+    <linearGradient id="copaVerde" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#76C45A"/>
+      <stop offset="100%" stop-color="#3E8235"/>
+    </linearGradient>
+  </defs>
+  <rect x="68" y="132" width="24" height="84" rx="6" fill="#7A4E2D" stroke="#1D1E26" stroke-width="3.5"/>
+  <circle cx="52" cy="104" r="38" fill="#468C3B" stroke="#1D1E26" stroke-width="3.5"/>
+  <circle cx="108" cy="104" r="38" fill="#468C3B" stroke="#1D1E26" stroke-width="3.5"/>
+  <circle cx="80" cy="70" r="48" fill="url(#copaVerde)" stroke="#1D1E26" stroke-width="3.5"/>
+  <ellipse cx="66" cy="48" rx="18" ry="10" fill="#A6E38A" opacity="0.6"/>
+</svg>

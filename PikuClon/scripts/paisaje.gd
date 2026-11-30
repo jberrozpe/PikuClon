@@ -157,6 +157,15 @@ func _picos(color: Color, color_nieve: Color, base_y: float, fase: float,
 		cuerpo.color = color
 		_destino.add_child(cuerpo)
 
+		var ladera_sombra := Polygon2D.new()
+		ladera_sombra.polygon = PackedVector2Array([
+			Vector2(centro, base_y - altura),
+			Vector2(centro + ancho_pico * 0.5, base_y),
+			Vector2(centro + ancho_pico * 0.12, base_y),
+		])
+		ladera_sombra.color = color.darkened(0.12)
+		_destino.add_child(ladera_sombra)
+
 		var nieve := Polygon2D.new()
 		var h_nieve := altura * 0.38
 		var w_nieve := ancho_pico * 0.19
@@ -169,6 +178,16 @@ func _picos(color: Color, color_nieve: Color, base_y: float, fase: float,
 		])
 		nieve.color = color_nieve
 		_destino.add_child(nieve)
+
+		var nieve_sombra := Polygon2D.new()
+		nieve_sombra.polygon = PackedVector2Array([
+			Vector2(centro, base_y - altura),
+			Vector2(centro + w_nieve, base_y - altura + h_nieve),
+			Vector2(centro + w_nieve * 0.4, base_y - altura + h_nieve * 0.82),
+			Vector2(centro + w_nieve * 0.08, base_y - altura + h_nieve * 0.85),
+		])
+		nieve_sombra.color = color_nieve.darkened(0.10)
+		_destino.add_child(nieve_sombra)
 		x += ancho_pico * 0.68 + 30.0
 
 

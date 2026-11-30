@@ -1,0 +1,52 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/londres/cabina_ascensor.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/londres/cabina_telefono.svg" id="2_cabina"]
+[ext_resource type="AudioStream" path="res://recursos/sonidos/puerta.wav" id="3_puerta"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cabina"]
+size = Vector2(88, 160)
+
+[node name="CabinaAscensor" type="Area2D"]
+script = ExtResource("1_script")
+
+[node name="Visual" type="Sprite2D" parent="."]
+position = Vector2(0, -83)
+texture = ExtResource("2_cabina")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -80)
+shape = SubResource("RectangleShape2D_cabina")
+
+[node name="Indicador" type="Control" parent="."]
+z_index = 10
+layout_mode = 3
+anchors_preset = 0
+offset_left = -64.0
+offset_top = -208.0
+offset_right = 64.0
+offset_bottom = -180.0
+
+[node name="Fondo" type="ColorRect" parent="Indicador"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.113725, 0.117647, 0.14902, 0.85)
+
+[node name="Texto" type="Label" parent="Indicador"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 13
+text = "[E] Usar Cabina"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SonidoCabina" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_puerta")

@@ -1,5 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="50" height="18" viewBox="0 0 50 18">
-  <rect x="4" y="4" width="42" height="9" rx="3" fill="#1D1E26"/>
-  <rect x="14" y="5" width="22" height="7" rx="2" fill="#D90429"/>
-  <polygon points="44,6 50,2 48,14 43,11" fill="#D90429"/>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M40 7 L49 2 L47 9 Z" fill="#C1121F" stroke="#780010" stroke-width="1.8"/>
+    <path d="M41 9 L48 16 L40 13 Z" fill="#9E0B18" stroke="#780010" stroke-width="1.8"/>
+    <rect x="3" y="4" width="38" height="10" rx="4" fill="#2E3244" stroke="#1D1E26" stroke-width="2.0"/>
+    <rect x="5" y="5.5" width="34" height="3" rx="1.5" fill="#4B516B"/>
+    <rect x="13" y="5" width="21" height="8" rx="2.5" fill="#E63946" stroke="#8C1822" stroke-width="1.8"/>
+    <line x1="16" y1="7.5" x2="31" y2="7.5" stroke="#FF858D" stroke-width="1.8"/>
+    <circle cx="40" cy="9" r="3" fill="#E63946" stroke="#8C1822" stroke-width="1.8"/>
+  </g>
 </svg>

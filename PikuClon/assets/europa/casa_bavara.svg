@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+  <defs>
+    <linearGradient id="tejadoBav" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E35342"/>
+      <stop offset="100%" stop-color="#B02C20"/>
+    </linearGradient>
+    <linearGradient id="paredBav" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFDF5"/>
+      <stop offset="100%" stop-color="#EADEC5"/>
+    </linearGradient>
+  </defs>
+  <!-- Fachada con entramado bávaro -->
+  <rect x="34" y="102" width="172" height="134" rx="4" fill="url(#paredBav)" stroke="#1D1E26" stroke-width="4"/>
+  <!-- Vigas de madera -->
+  <g fill="#6E4327" stroke="#1D1E26" stroke-width="2">
+    <rect x="34" y="156" width="172" height="10"/>
+    <rect x="44" y="102" width="10" height="134"/>
+    <rect x="186" y="102" width="10" height="134"/>
+    <rect x="115" y="102" width="10" height="54"/>
+  </g>
+  <!-- Tejado bávaro inclinado -->
+  <polygon points="14,108 120,18 226,108" fill="url(#tejadoBav)" stroke="#1D1E26" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Ventanas iluminadas + jardineras -->
+  <g stroke="#1D1E26" stroke-width="2.5">
+    <rect x="64" y="114" width="38" height="32" rx="4" fill="#FFE699"/>
+    <rect x="138" y="114" width="38" height="32" rx="4" fill="#FFE699"/>
+    <rect x="62" y="144" width="42" height="9" rx="3" fill="#6E4327"/>
+    <rect x="136" y="144" width="42" height="9" rx="3" fill="#6E4327"/>
+    <rect x="98" y="178" width="44" height="58" rx="4" fill="#5C341B"/>
+  </g>
+  <g fill="#E63946">
+    <circle cx="72" cy="142" r="4"/><circle cx="84" cy="141" r="4"/><circle cx="94" cy="142" r="4"/>
+    <circle cx="146" cy="142" r="4"/><circle cx="158" cy="141" r="4"/><circle cx="168" cy="142" r="4"/>
+  </g>
+</svg>

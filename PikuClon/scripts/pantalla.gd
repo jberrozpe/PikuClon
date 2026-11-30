@@ -15,18 +15,26 @@ var pantalla_completa := true
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	if DisplayServer.get_name() == "headless":
+		return
 	_ir_a_pantalla_completa()
+	call_deferred("_ir_a_pantalla_completa")
 
 
 func _input(evento: InputEvent) -> void:
-	if evento is InputEventKey and evento.pressed and not evento.echo \
-			and evento.keycode == TECLA_ALTERNAR:
-		pantalla_completa = not pantalla_completa
-		if pantalla_completa:
-			_ir_a_pantalla_completa()
-		else:
-			_ir_a_ventana()
-		get_viewport().set_input_as_handled()
+	if DisplayServer.get_name() == "headless":
+		return
+	var tecla := evento as InputEventKey
+	if tecla != null and tecla.pressed and not tecla.echo:
+		var es_f11: bool = tecla.keycode == TECLA_ALTERNAR
+		var es_alt_enter: bool = tecla.keycode == KEY_ENTER and tecla.alt_pressed
+		if es_f11 or es_alt_enter:
+			pantalla_completa = not pantalla_completa
+			if pantalla_completa:
+				_ir_a_pantalla_completa()
+			else:
+				_ir_a_ventana()
+			get_viewport().set_input_as_handled()
 
 
 func _ir_a_pantalla_completa() -> void:

@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="PerfilEnemigo" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ia/perfil_enemigo.gd" id="1_perfil"]
+
+[resource]
+script = ExtResource("1_perfil")
+nombre = "Bicho Cueva"
+vida_maxima = 1
+color_cuerpo = Color(0.901961, 0.223529, 0.27451, 1)
+velocidad_patrulla = 95.0
+velocidad_persecucion = 165.0
+velocidad_embestida = 0.0
+rango_deteccion = 220.0
+rango_embestida = 0.0
+tiempo_aviso_embestida = 0.2
+duracion_embestida = 0.3
+duracion_aturdido = 0.8
+fuerza_empuje_jugador = 280.0
+quita_vida = true
+vulnerable_a_patada = true
+vulnerable_a_hielo = true
+clave_mision_derrota = "bicho_cueva"

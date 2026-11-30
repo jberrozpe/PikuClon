@@ -1,5 +1,4 @@
-[gd_scene load_steps=27 format=3]
-
+[gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/jugador.gd" id="1_jugador"]
 [ext_resource type="PackedScene" path="res://escenas/nube_plataforma.tscn" id="2_nube_plat"]
@@ -9,7 +8,7 @@
 [ext_resource type="Script" path="res://scripts/pieza_brillante.gd" id="6_pieza"]
 [ext_resource type="Texture2D" path="res://recursos/sprites/jugador_cuerpo.svg" id="7_jugador_sprite"]
 [ext_resource type="Texture2D" path="res://recursos/sprites/montanas_alpes.svg" id="8_montanas"]
-[ext_resource type="Texture2D" path="res://recursos/sprites/cabana_alpina.svg" id="9_cabana"]
+[ext_resource type="Texture2D" path="res://assets/europa/cabana_alpina_hd.svg" id="9_cabana"]
 [ext_resource type="Texture2D" path="res://recursos/sprites/edelweiss.svg" id="10_edelweiss"]
 [ext_resource type="Texture2D" path="res://recursos/sprites/vaca_alpina.svg" id="11_vaca"]
 [ext_resource type="PackedScene" path="res://escenas/npc_pastor.tscn" id="41_pastor"]
@@ -20,19 +19,19 @@
 [ext_resource type="AudioStream" path="res://recursos/sonidos/npc_hablar.wav" id="16_hablar"]
 [ext_resource type="AudioStream" path="res://recursos/sonidos/estrella.wav" id="17_estrella"]
 [ext_resource type="Script" path="res://scripts/fondo_colinas.gd" id="80_colinas"]
-[ext_resource type="Script" path="res://scripts/decorar_terreno.gd" id="81_terreno_colinas"]
+[ext_resource type="PackedScene" path="res://escenas/londres/terreno_curvo.tscn" id="82_terreno_curvo"]
+[ext_resource type="PackedScene" path="res://escenas/obstaculos/plataforma_nieve.tscn" id="83_plat_nieve"]
+[ext_resource type="PackedScene" path="res://escenas/globo_viaje.tscn" id="84_globo"]
+[ext_resource type="Script" path="res://scripts/londres/ambiente_londres.gd" id="85_luces"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_suelo"]
-size = Vector2(2400, 80)
+[sub_resource type="Curve2D" id="Curve2D_austria"]
+_data = {
+"points": PackedVector2Array(0, 0, 140, 0, 0, 0, -140, 0, 120, 0, 780, 0, -140, 0, 0, 0, 1020, -128, 0, 0, 160, 0, 1520, -128, -180, 0, 180, 0, 2120, 72, -140, 0, 140, 0, 2600, 72, -120, 0, 0, 0, 3200, 0)
+}
+point_count = 7
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pared"]
-size = Vector2(40, 1700)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_plat_med"]
-size = Vector2(220, 28)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_plat_cima"]
-size = Vector2(360, 32)
+size = Vector2(40, 2400)
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_jugador"]
 radius = 22.0
@@ -47,184 +46,140 @@ size = Vector2(130, 110)
 [sub_resource type="CircleShape2D" id="CircleShape2D_coleccionable"]
 radius = 22.0
 
-
-[sub_resource type="RectangleShape2D" id="shape_austria_1"]
-size = Vector2(220, 34)
-
-[sub_resource type="RectangleShape2D" id="shape_austria_2"]
-size = Vector2(180, 34)
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_nieve"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(1100, 20, 1)
+direction = Vector3(-0.2, 1, 0)
+spread = 10.0
+initial_velocity_min = 90.0
+initial_velocity_max = 160.0
+gravity = Vector3(0, 30, 0)
+scale_min = 2.5
+scale_max = 5.0
+color = Color(1, 1, 1, 0.78)
 
 [node name="NivelAustria" type="Node2D"]
 
 [node name="FondoCielo" type="ColorRect" parent="."]
-offset_top = -1000.0
-offset_right = 2400.0
-offset_bottom = 648.0
+z_index = -10
+offset_top = -1800.0
+offset_right = 3200.0
+offset_bottom = 1200.0
 color = Color(0.768627, 0.901961, 0.988235, 1)
 
 [node name="Paisaje" type="Node2D" parent="."]
+z_index = -6
+position = Vector2(0, 120)
 script = ExtResource("80_colinas")
 estilo = "austria"
-ancho = 2400.0
+ancho = 3800.0
+alto = 1400.0
 
-[node name="Terreno" type="Node" parent="."]
-script = ExtResource("81_terreno_colinas")
-material = "nieve"
+[node name="ParallaxAlpes" type="Node2D" parent="."]
+z_index = -4
+
+[node name="PicosAlpes" type="Parallax2D" parent="ParallaxAlpes"]
+scroll_scale = Vector2(0.25, 0.85)
+repeat_size = Vector2(1600, 0)
+
+[node name="Montanas" type="Sprite2D" parent="ParallaxAlpes/PicosAlpes"]
+position = Vector2(800, 420)
+scale = Vector2(1.4, 1.4)
+texture = ExtResource("8_montanas")
 
 [node name="Decoracion" type="Node2D" parent="."]
-[node name="Edelweiss4" type="Sprite2D" parent="Decoracion"]
-position = Vector2(1450, 552)
-texture = ExtResource("10_edelweiss")
-
-[node name="Edelweiss5" type="Sprite2D" parent="Decoracion"]
-position = Vector2(1780, 552)
-scale = Vector2(1.1, 1.1)
-texture = ExtResource("10_edelweiss")
-
-[node name="Edelweiss6" type="Sprite2D" parent="Decoracion"]
-position = Vector2(2300, 552)
-texture = ExtResource("10_edelweiss")
-
-[node name="Vaca2" type="Sprite2D" parent="Decoracion"]
-position = Vector2(2120, 545)
-texture = ExtResource("11_vaca")
-
-
-
+z_index = -1
 
 [node name="NubeFondo1" type="Sprite2D" parent="Decoracion"]
-position = Vector2(260, -180)
+position = Vector2(360, 180)
 texture = ExtResource("13_nube")
 
 [node name="NubeFondo2" type="Sprite2D" parent="Decoracion"]
-position = Vector2(1080, -420)
-scale = Vector2(1.2, 1.2)
+position = Vector2(1180, 110)
+scale = Vector2(1.15, 1.15)
 texture = ExtResource("13_nube")
 
 [node name="NubeFondo3" type="Sprite2D" parent="Decoracion"]
-position = Vector2(320, -680)
-scale = Vector2(0.9, 0.9)
+position = Vector2(2240, 140)
 texture = ExtResource("13_nube")
 
 [node name="CabanaAlpina" type="Sprite2D" parent="Decoracion"]
-scale = Vector2(1.8, 1.8)
-position = Vector2(330, 424)
+position = Vector2(1280, 330)
 texture = ExtResource("9_cabana")
 
+[node name="Vaca2" type="Sprite2D" parent="Decoracion"]
+position = Vector2(1500, 405)
+scale = Vector2(-0.85, 0.85)
+texture = ExtResource("11_vaca")
+
 [node name="Edelweiss1" type="Sprite2D" parent="Decoracion"]
-position = Vector2(190, 552)
+position = Vector2(460, 554)
 texture = ExtResource("10_edelweiss")
 
 [node name="Edelweiss2" type="Sprite2D" parent="Decoracion"]
-position = Vector2(610, 552)
+position = Vector2(1100, 426)
+texture = ExtResource("10_edelweiss")
+
+[node name="Edelweiss3" type="Sprite2D" parent="Decoracion"]
+position = Vector2(2360, 626)
 texture = ExtResource("10_edelweiss")
 
 [node name="EdelweissCima" type="Sprite2D" parent="Decoracion"]
-position = Vector2(580, -712)
+position = Vector2(780, -692)
 texture = ExtResource("10_edelweiss")
 
-[node name="PlataformaCopa" type="StaticBody2D" parent="."]
-position = Vector2(1650, 470)
+[node name="AmbienteAustria" type="Node2D" parent="."]
+script = ExtResource("85_luces")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="PlataformaCopa"]
-shape = SubResource("shape_austria_1")
+[node name="LuzCabana" type="PointLight2D" parent="AmbienteAustria"]
+position = Vector2(1280, 340)
+color = Color(1, 0.86, 0.52, 1)
+energy = 0.85
+texture_scale = 2.0
 
-[node name="Visual" type="ColorRect" parent="PlataformaCopa"]
-offset_left = -110.0
-offset_top = -17.0
-offset_right = 110.0
-offset_bottom = 17.0
-color = Color(0.8, 0.87, 0.93, 1)
+[node name="LuzCima" type="PointLight2D" parent="AmbienteAustria"]
+position = Vector2(700, -720)
+color = Color(0.85, 0.95, 1, 1)
+energy = 0.75
+texture_scale = 2.2
 
-[node name="PlataformaCopa2" type="StaticBody2D" parent="."]
-position = Vector2(1980, 380)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="PlataformaCopa2"]
-shape = SubResource("shape_austria_2")
-
-[node name="Visual" type="ColorRect" parent="PlataformaCopa2"]
-offset_left = -90.0
-offset_top = -17.0
-offset_right = 90.0
-offset_bottom = 17.0
-color = Color(0.8, 0.87, 0.93, 1)
-
-[node name="PlataformaCopa3" type="StaticBody2D" parent="."]
-position = Vector2(2250, 300)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="PlataformaCopa3"]
-shape = SubResource("shape_austria_2")
-
-[node name="Visual" type="ColorRect" parent="PlataformaCopa3"]
-offset_left = -90.0
-offset_top = -17.0
-offset_right = 90.0
-offset_bottom = 17.0
-color = Color(0.8, 0.87, 0.93, 1)
-
-[node name="Suelo" type="StaticBody2D" parent="."]
-position = Vector2(1200, 608)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Suelo"]
-shape = SubResource("RectangleShape2D_suelo")
-
-[node name="Visual" type="ColorRect" parent="Suelo"]
-offset_left = -1200.0
-offset_top = -40.0
-offset_right = 1200.0
-offset_bottom = 40.0
-color = Color(0.411765, 0.678431, 0.431373, 1)
+[node name="TerrenoAlpino" parent="." instance=ExtResource("82_terreno_curvo")]
+position = Vector2(0, 568)
+curve = SubResource("Curve2D_austria")
+estilo = "nieve"
+profundidad = 520.0
 
 [node name="ParedIzquierda" type="StaticBody2D" parent="."]
-position = Vector2(-20, -150)
+position = Vector2(-20, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ParedIzquierda"]
 shape = SubResource("RectangleShape2D_pared")
 
 [node name="ParedDerecha" type="StaticBody2D" parent="."]
-position = Vector2(1420, -150)
+position = Vector2(3220, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ParedDerecha"]
 shape = SubResource("RectangleShape2D_pared")
 
-[node name="PlataformaBase" type="StaticBody2D" parent="."]
-position = Vector2(760, 470)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="PlataformaBase"]
-shape = SubResource("RectangleShape2D_plat_med")
-
-[node name="Visual" type="ColorRect" parent="PlataformaBase"]
-offset_left = -110.0
-offset_top = -14.0
-offset_right = 110.0
-offset_bottom = 14.0
-color = Color(0.54902, 0.419608, 0.321569, 1)
+[node name="PlataformaBase" parent="." instance=ExtResource("83_plat_nieve")]
+position = Vector2(1040, 320)
 
 [node name="Nube1" parent="." instance=ExtResource("2_nube_plat")]
-position = Vector2(980, 390)
+position = Vector2(920, 220)
 desplazamiento = Vector2(0, -60)
 velocidad = 1.6
 
 [node name="Nube2" parent="." instance=ExtResource("2_nube_plat")]
-position = Vector2(720, 260)
-desplazamiento = Vector2(-140, 0)
+position = Vector2(680, 140)
+desplazamiento = Vector2(-120, 0)
 velocidad = 1.4
 
-[node name="PlataformaMedia" type="StaticBody2D" parent="."]
-position = Vector2(420, 170)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="PlataformaMedia"]
-shape = SubResource("RectangleShape2D_plat_med")
-
-[node name="Visual" type="ColorRect" parent="PlataformaMedia"]
-offset_left = -110.0
-offset_top = -14.0
-offset_right = 110.0
-offset_bottom = 14.0
-color = Color(0.54902, 0.419608, 0.321569, 1)
+[node name="PlataformaMedia" parent="." instance=ExtResource("83_plat_nieve")]
+position = Vector2(420, 150)
 
 [node name="FlorVaca" type="Area2D" parent="."]
-position = Vector2(380, 130)
+position = Vector2(420, 114)
 script = ExtResource("5_flor_vaca")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="FlorVaca"]
@@ -239,27 +194,17 @@ texture = ExtResource("10_edelweiss")
 stream = ExtResource("17_estrella")
 
 [node name="Nube3" parent="." instance=ExtResource("2_nube_plat")]
-position = Vector2(620, 80)
+position = Vector2(620, 40)
 desplazamiento = Vector2(0, -75)
 velocidad = 1.6
 
 [node name="Nube4" parent="." instance=ExtResource("2_nube_plat")]
-position = Vector2(860, -70)
+position = Vector2(860, -80)
 desplazamiento = Vector2(140, 0)
 velocidad = 1.4
 
-[node name="PlataformaAlta" type="StaticBody2D" parent="."]
+[node name="PlataformaAlta" parent="." instance=ExtResource("83_plat_nieve")]
 position = Vector2(1140, -170)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="PlataformaAlta"]
-shape = SubResource("RectangleShape2D_plat_med")
-
-[node name="Visual" type="ColorRect" parent="PlataformaAlta"]
-offset_left = -110.0
-offset_top = -14.0
-offset_right = 110.0
-offset_bottom = 14.0
-color = Color(0.54902, 0.419608, 0.321569, 1)
 
 [node name="Nube5" parent="." instance=ExtResource("2_nube_plat")]
 position = Vector2(940, -280)
@@ -272,22 +217,15 @@ desplazamiento = Vector2(-130, 0)
 velocidad = 1.4
 
 [node name="Nube7" parent="." instance=ExtResource("2_nube_plat")]
-position = Vector2(450, -550)
+position = Vector2(450, -525)
 desplazamiento = Vector2(0, -70)
 velocidad = 1.6
 
-[node name="PlataformaCima" type="StaticBody2D" parent="."]
-position = Vector2(700, -680)
+[node name="PlataformaCima1" parent="." instance=ExtResource("83_plat_nieve")]
+position = Vector2(640, -680)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="PlataformaCima"]
-shape = SubResource("RectangleShape2D_plat_cima")
-
-[node name="Visual" type="ColorRect" parent="PlataformaCima"]
-offset_left = -180.0
-offset_top = -16.0
-offset_right = 180.0
-offset_bottom = 16.0
-color = Color(0.941176, 0.972549, 1, 1)
+[node name="PlataformaCima2" parent="." instance=ExtResource("83_plat_nieve")]
+position = Vector2(780, -680)
 
 [node name="PiezaBrillante1" type="Area2D" parent="."]
 position = Vector2(700, -735)
@@ -303,15 +241,12 @@ texture = ExtResource("12_pieza_sprite")
 stream = ExtResource("17_estrella")
 
 [node name="VacaAlpina" type="Node2D" parent="."]
-position = Vector2(520, 568)
+position = Vector2(540, 568)
 script = ExtResource("4_npc_vaca")
 
 [node name="Visual" type="Sprite2D" parent="VacaAlpina"]
 position = Vector2(0, -35)
 texture = ExtResource("11_vaca")
-
-[node name="Pastor" parent="." instance=ExtResource("41_pastor")]
-position = Vector2(680, 568)
 
 [node name="ZonaInteraccion" type="Area2D" parent="VacaAlpina"]
 position = Vector2(0, -48)
@@ -354,9 +289,9 @@ z_index = 10
 layout_mode = 3
 anchors_preset = 0
 offset_left = -140.0
-offset_top = -212.0
+offset_top = -214.0
 offset_right = 140.0
-offset_bottom = -94.0
+offset_bottom = -96.0
 
 [node name="Borde" type="ColorRect" parent="VacaAlpina/Bocadillo"]
 layout_mode = 1
@@ -399,16 +334,23 @@ autowrap_mode = 3
 [node name="SonidoHablar" type="AudioStreamPlayer2D" parent="VacaAlpina"]
 stream = ExtResource("16_hablar")
 
+[node name="Pastor" parent="." instance=ExtResource("41_pastor")]
+position = Vector2(700, 568)
+
+[node name="GloboViaje" parent="." instance=ExtResource("84_globo")]
+position = Vector2(340, 568)
+
 [node name="PuertaRegresoPueblo" parent="." instance=ExtResource("3_transicion")]
-position = Vector2(36, 568)
+position = Vector2(84, 568)
 escena_destino = "res://escenas/pueblo.tscn"
 punto_aparicion_destino = "PuntoDesdeViaje"
 
 [node name="Jugador" type="CharacterBody2D" parent="."]
-position = Vector2(130, 520)
+position = Vector2(190, 528)
 script = ExtResource("1_jugador")
-camara_limite_superior = -952
-camara_limite_derecho = 2400
+camara_limite_superior = -1800
+camara_limite_derecho = 3200
+camara_limite_inferior = 1200
 nombre_zona = "Austria"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Jugador"]
@@ -467,10 +409,19 @@ stream = ExtResource("14_salto")
 [node name="SonidoPatada" type="AudioStreamPlayer" parent="Jugador"]
 stream = ExtResource("15_patada")
 
+[node name="Nieve" type="GPUParticles2D" parent="Jugador"]
+z_index = 5
+position = Vector2(0, -560)
+amount = 90
+lifetime = 3.2
+visibility_rect = Rect2(-1200, 0, 2400, 1200)
+process_material = SubResource("ParticleProcessMaterial_nieve")
+
 [node name="Camera2D" type="Camera2D" parent="Jugador"]
+offset = Vector2(0, -180)
+zoom = Vector2(0.72, 0.72)
 limit_left = 0
-limit_top = -952
-limit_right = 1400
-limit_bottom = 648
-position_smoothing_enabled = true
-position_smoothing_speed = 7.0
+limit_top = -1800
+limit_right = 3200
+limit_bottom = 1200
+position_smoothing_enabled = false

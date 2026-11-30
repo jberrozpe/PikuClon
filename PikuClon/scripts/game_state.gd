@@ -38,6 +38,14 @@ var pieza_inglaterra_recogida: bool = false
 var hablo_con_ingles: bool = false
 var oveja_en_redil: bool = false
 var ingles_completado: bool = false
+var corgis_rescatados: int = 0
+var mision_reina_completada: bool = false
+var patata_dorada_recogida: bool = false
+var mision_cocinero_completada: bool = false
+var guardia_reido: bool = false
+var ingredientes_panadero: int = 0
+var mision_panadero_completada: bool = false
+var relojero_despertado: bool = false
 var pieza_japon_recogida: bool = false
 var hablo_con_mono: bool = false
 var onigiri_recogido: bool = false
@@ -66,6 +74,7 @@ var sellos_completados: bool = false
 var deseos_recogidos: int = 0
 var genio_completado: bool = false
 var lampara_obtenida: bool = false
+var objeto_mano_sacado: bool = true
 var talisman_obtenido: bool = false
 var boss_derrotado: bool = false
 var juego_completado: bool = false
@@ -94,6 +103,11 @@ var vestuario_equipado: Dictionary = {
 
 const RUTA_GUARDADO := "user://partida.cfg"
 
+const ESCENAS_MENU := [
+	"res://escenas/pantalla_inicio.tscn",
+	"res://escenas/creditos.tscn",
+]
+
 ## Variables que no se guardan (estado momentáneo de la sesión).
 const NO_GUARDAR := [
 	"dialogo_abierto", "punto_aparicion", "zona_actual", "vestuario_equipado",
@@ -110,6 +124,7 @@ var _temporizador: Timer
 
 
 func _ready() -> void:
+	AtmosferaBioma.asegurar(get_tree())
 	if DESBLOQUEAR_TODO:
 		cueva_abierta = true
 	cargar_partida()
@@ -127,13 +142,55 @@ func _ready() -> void:
 
 	while get_tree().current_scene == null:
 		await get_tree().process_frame
-	if not escena_guardada.is_empty() and escena_guardada != "res://escenas/pueblo.tscn" \
+	var escena_inicial := get_tree().current_scene
+	if escena_inicial != null and escena_inicial.scene_file_path == "res://escenas/pueblo.tscn" \
+			and not escena_guardada.is_empty() and escena_guardada != escena_inicial.scene_file_path \
+			and not (escena_guardada in ESCENAS_MENU) \
 			and ResourceLoader.exists(escena_guardada):
-		get_tree().change_scene_to_file(escena_guardada)
+		get_tree().call_deferred("change_scene_to_file", escena_guardada)
 		await get_tree().process_frame
-	await _aplicar_pos_guardada()
+		await get_tree().process_frame
+	if not es_pantalla_menu():
+		await _aplicar_pos_guardada()
 	await get_tree().create_timer(0.2).timeout
 	_iniciando = false
+
+
+func es_pantalla_menu() -> bool:
+	var arbol := get_tree()
+	if arbol == null or arbol.current_scene == null:
+		return false
+	return arbol.current_scene.scene_file_path in ESCENAS_MENU
+
+
+func hay_partida_guardada() -> bool:
+	if not FileAccess.file_exists(RUTA_GUARDADO):
+		return false
+	return escena_guardada.is_empty() or not (escena_guardada in ESCENAS_MENU)
+
+
+func ir_a_menu(ruta_menu: String) -> void:
+	get_tree().paused = false
+	dialogo_abierto = false
+	get_tree().call_deferred("change_scene_to_file", ruta_menu)
+
+
+func continuar_partida() -> void:
+	get_tree().paused = false
+	dialogo_abierto = false
+	var destino := escena_guardada if (not escena_guardada.is_empty() and not (escena_guardada in ESCENAS_MENU) and ResourceLoader.exists(escena_guardada)) else "res://escenas/pueblo.tscn"
+	get_tree().call_deferred("change_scene_to_file", destino)
+	await get_tree().process_frame
+	await get_tree().process_frame
+	await _aplicar_pos_guardada()
+
+
+func nueva_partida() -> void:
+	get_tree().paused = false
+	dialogo_abierto = false
+	borrar_guardado()
+	reiniciar_estado()
+	ir_a_escena("res://escenas/pueblo.tscn", "")
 
 
 func _aplicar_pos_guardada() -> void:
@@ -152,7 +209,7 @@ func _aplicar_pos_guardada() -> void:
 
 
 func _autoguardar() -> void:
-	if get_tree().paused:
+	if get_tree().paused or es_pantalla_menu():
 		return
 	var escena := get_tree().current_scene
 	if escena == null:
@@ -163,7 +220,7 @@ func _autoguardar() -> void:
 
 
 func _notification(que: int) -> void:
-	if que == NOTIFICATION_WM_CLOSE_REQUEST and is_inside_tree():
+	if que == NOTIFICATION_WM_CLOSE_REQUEST and is_inside_tree() and not es_pantalla_menu():
 		guardar_partida()
 
 
@@ -171,8 +228,12 @@ func guardar_partida() -> void:
 	if _iniciando:
 		return
 	if not _en_transicion:
+		if es_pantalla_menu():
+			return
 		var escena := get_tree().current_scene
 		if escena != null and not escena.scene_file_path.is_empty():
+			if escena.scene_file_path in ESCENAS_MENU:
+				return
 			escena_guardada = escena.scene_file_path
 			var jugador := escena.get_node_or_null("Jugador")
 			if jugador != null:
@@ -191,6 +252,8 @@ func guardar_partida() -> void:
 	cfg.set_value("progreso", "__pos_x", pos_guardada.x)
 	cfg.set_value("progreso", "__pos_y", pos_guardada.y)
 	cfg.set_value("progreso", "__hay_pos", hay_pos_guardada)
+	cfg.set_value("vestuario", "desbloqueado", vestuario_desbloqueado.duplicate(true))
+	cfg.set_value("vestuario", "equipado", vestuario_equipado.duplicate(true))
 	cfg.save(RUTA_GUARDADO)
 	partida_guardada.emit()
 
@@ -207,6 +270,17 @@ func cargar_partida() -> bool:
 	pos_guardada = Vector2(cfg.get_value("progreso", "__pos_x", 0.0),
 			cfg.get_value("progreso", "__pos_y", 0.0))
 	hay_pos_guardada = cfg.get_value("progreso", "__hay_pos", false)
+	if cfg.has_section("vestuario"):
+		var desb = cfg.get_value("vestuario", "desbloqueado", {})
+		if desb is Dictionary:
+			for cat in vestuario_desbloqueado.keys():
+				if desb.has(cat) and desb[cat] is Array:
+					vestuario_desbloqueado[cat] = desb[cat].duplicate()
+		var equip = cfg.get_value("vestuario", "equipado", {})
+		if equip is Dictionary:
+			for cat in vestuario_equipado.keys():
+				if equip.has(cat):
+					vestuario_equipado[cat] = str(equip[cat])
 	return true
 
 
@@ -267,6 +341,9 @@ func borrar_guardado() -> void:
 
 
 func ir_a_escena(ruta_escena: String, id_punto_aparicion: String = "") -> void:
+	if ruta_escena in ESCENAS_MENU:
+		ir_a_menu(ruta_escena)
+		return
 	punto_aparicion = id_punto_aparicion
 	_en_transicion = true
 	escena_guardada = ruta_escena
@@ -323,6 +400,7 @@ func desbloquear_prenda(categoria: String, id_item: String) -> void:
 	if not lista.has(id_item):
 		lista.append(id_item)
 		vestuario_cambiado.emit()
+		guardar_partida()
 
 
 func desbloquear_accesorio(categoria: String, id_item: String) -> void:
@@ -344,7 +422,17 @@ func equipar_accesorio(categoria: String, id_item: String) -> void:
 		vestuario_equipado[categoria] = ""
 	else:
 		vestuario_equipado[categoria] = id_item
+		if categoria == "lampara":
+			objeto_mano_sacado = true
 	vestuario_cambiado.emit()
+
+
+func alternar_objeto_mano() -> bool:
+	if obtener_equipado("lampara").is_empty():
+		return false
+	objeto_mano_sacado = not objeto_mano_sacado
+	vestuario_cambiado.emit()
+	return objeto_mano_sacado
 
 
 func obtener_equipado(categoria: String) -> String:
@@ -458,6 +546,62 @@ func completar_ingles() -> void:
 		ingles_completado = true
 		desbloquear_prenda("sombrero", "bombin")
 		desbloquear_prenda("guantes", "blancos")
+		mision_actualizada.emit()
+
+
+func registrar_corgi_rescatado() -> void:
+	if corgis_rescatados < 3:
+		corgis_rescatados += 1
+		mision_actualizada.emit()
+
+
+func completar_mision_reina() -> void:
+	if not mision_reina_completada:
+		mision_reina_completada = true
+		piezas_brillantes += 2
+		desbloquear_prenda("sombrero", "corona_real")
+		mision_actualizada.emit()
+
+
+func recoger_patata_dorada() -> void:
+	if not patata_dorada_recogida:
+		patata_dorada_recogida = true
+		mision_actualizada.emit()
+
+
+func completar_mision_cocinero() -> void:
+	if not mision_cocinero_completada:
+		mision_cocinero_completada = true
+		piezas_brillantes += 2
+		desbloquear_prenda("gafas", "monoculo")
+		mision_actualizada.emit()
+
+
+func registrar_risa_guardia() -> void:
+	if not guardia_reido:
+		guardia_reido = true
+		piezas_brillantes += 3
+		mision_actualizada.emit()
+
+
+func recoger_ingrediente_panadero() -> void:
+	if ingredientes_panadero < 3:
+		ingredientes_panadero += 1
+		mision_actualizada.emit()
+
+
+func completar_mision_panadero() -> void:
+	if not mision_panadero_completada:
+		mision_panadero_completada = true
+		piezas_brillantes += 2
+		desbloquear_prenda("sombrero", "sombrero_tiroles")
+		mision_actualizada.emit()
+
+
+func registrar_relojero_despertado() -> void:
+	if not relojero_despertado:
+		relojero_despertado = true
+		piezas_brillantes += 3
 		mision_actualizada.emit()
 
 
@@ -634,6 +778,14 @@ func reiniciar_estado() -> void:
 	hablo_con_ingles = false
 	oveja_en_redil = false
 	ingles_completado = false
+	corgis_rescatados = 0
+	mision_reina_completada = false
+	patata_dorada_recogida = false
+	mision_cocinero_completada = false
+	guardia_reido = false
+	ingredientes_panadero = 0
+	mision_panadero_completada = false
+	relojero_despertado = false
 	pieza_japon_recogida = false
 	hablo_con_mono = false
 	onigiri_recogido = false
@@ -663,9 +815,15 @@ func reiniciar_estado() -> void:
 	vidas = 3
 	genio_completado = false
 	lampara_obtenida = false
+	objeto_mano_sacado = true
 	boss_derrotado = false
 	juego_completado = false
 	dialogo_abierto = false
+	for cat in vestuario_desbloqueado.keys():
+		vestuario_desbloqueado[cat] = []
+	for cat in vestuario_equipado.keys():
+		vestuario_equipado[cat] = ""
 	if DESBLOQUEAR_TODO:
 		cueva_abierta = true
+	vestuario_cambiado.emit()
 	mision_actualizada.emit()

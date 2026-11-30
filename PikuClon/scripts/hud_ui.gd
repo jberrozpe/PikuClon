@@ -17,7 +17,7 @@ func _ready() -> void:
 	TemaUI.aplicar(contenedor)
 	TemaUI.vistir_panel(caja_piezas, TemaUI.AMARILLO)
 	TemaUI.vistir_panel(caja_atajos, TemaUI.ROSA)
-	caja_atajos.offset_left = -560.0
+	caja_atajos.offset_left = -640.0
 	etiqueta_atajos.add_theme_font_size_override("font_size", 13)
 	etiqueta_atajos.add_theme_color_override("font_color", Color.WHITE)
 	etiqueta_atajos.add_theme_color_override("font_outline_color", TemaUI.TINTA)
@@ -27,10 +27,19 @@ func _ready() -> void:
 	_crear_caja_leccion()
 	_crear_aviso_guardado()
 	GameState.mision_actualizada.connect(_actualizar_hud)
+	GameState.vestuario_cambiado.connect(_actualizar_atajos)
 	GameState.partida_guardada.connect(_avisar_guardado)
 	GameState.vidas_cambiadas.connect(_actualizar_vidas)
+	_conectar_gestor_misiones()
 	_crear_vidas()
 	_actualizar_hud()
+	visible = not GameState.es_pantalla_menu()
+
+
+func _process(_delta: float) -> void:
+	var debe_verse := not GameState.es_pantalla_menu()
+	if visible != debe_verse:
+		visible = debe_verse
 
 
 func _crear_caja_leccion() -> void:
@@ -119,6 +128,8 @@ func _actualizar_atajos() -> void:
 		partes.append("[F] Hielo")
 	if GameState.talisman_obtenido:
 		partes.append("[T] Escudo")
+	if not GameState.obtener_equipado("lampara").is_empty():
+		partes.append("[L] Guardar luz" if GameState.objeto_mano_sacado else "[L] Sacar luz")
 	partes.append("[Esc] Menú")
 	etiqueta_atajos.text = "  ·  ".join(partes)
 
@@ -148,11 +159,61 @@ func _actualizar_leccion() -> void:
 		_mostrar_leccion("Lección: dianas aéreas  %d/%d" % [
 			GameState.dianas_golpeadas, GameState.DIANAS_MISION])
 		return
+	var gestor := GestorMisiones.obtener(get_tree())
+	if gestor != null:
+		var resumen := gestor.obtener_resumen_activa()
+		if not resumen.is_empty():
+			_mostrar_leccion(resumen)
+			return
 	_caja_leccion.visible = false
 
 
 func _mostrar_leccion(texto: String) -> void:
 	_caja_leccion.visible = true
 	_etiqueta_leccion.text = texto
+
+
+func _conectar_gestor_misiones() -> void:
+	var gestor := GestorMisiones.obtener(get_tree())
+	if gestor == null:
+		return
+	gestor.mision_iniciada.connect(_on_mision_modular_iniciada)
+	gestor.objetivo_actualizado.connect(_on_objetivo_modular_actualizado)
+	gestor.mision_lista_para_entregar.connect(_on_mision_modular_lista)
+	gestor.mision_completada.connect(_on_mision_modular_completada)
+
+
+func _on_mision_modular_iniciada(mision: MisionData) -> void:
+	_actualizar_leccion()
+	_mostrar_aviso_mision("Nueva misión: %s" % mision.titulo, TemaUI.AMARILLO)
+
+
+func _on_objetivo_modular_actualizado(_mision: MisionData, _obj: String, _act: int, _req: int) -> void:
+	_actualizar_leccion()
+
+
+func _on_mision_modular_lista(_mision: MisionData) -> void:
+	_actualizar_leccion()
+
+
+func _on_mision_modular_completada(mision: MisionData) -> void:
+	_actualizar_leccion()
+	_mostrar_aviso_mision("¡Misión completada: %s!" % mision.titulo, TemaUI.VERDE)
+
+
+func _mostrar_aviso_mision(texto: String, color: Color) -> void:
+	if aviso_guardado == null:
+		return
+	aviso_guardado.text = texto
+	aviso_guardado.add_theme_color_override("font_color", color)
+	aviso_guardado.modulate.a = 1.0
+	var tw := create_tween()
+	tw.tween_interval(1.4)
+	tw.tween_property(aviso_guardado, "modulate:a", 0.0, 0.5)
+	tw.tween_callback(func() -> void:
+		if is_instance_valid(aviso_guardado):
+			aviso_guardado.text = "PARTIDA GUARDADA"
+			aviso_guardado.add_theme_color_override("font_color", Color.WHITE)
+	)
 
 

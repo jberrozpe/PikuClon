@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="360" viewBox="0 0 520 360">
+  <defs>
+    <linearGradient id="alpeMont" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8FA9AD"/>
+      <stop offset="100%" stop-color="#536E73"/>
+    </linearGradient>
+    <linearGradient id="castilloMuro" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F5EFE6"/>
+      <stop offset="100%" stop-color="#D7D0C5"/>
+    </linearGradient>
+  </defs>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <!-- Alpes bávaros lejanos con nieves pastel -->
+    <polygon points="0,360 95,120 195,250 315,75 435,230 520,150 520,360" fill="url(#alpeMont)" opacity="0.72"/>
+    <polygon points="75,172 95,120 124,162 104,158" fill="#F8FBFC" opacity="0.82"/>
+    <polygon points="274,142 315,75 352,132 326,124 302,134" fill="#F8FBFC" opacity="0.88"/>
+    <!-- Castillo tipo Neuschwanstein sobre peña -->
+    <polygon points="150,360 175,245 355,245 380,360" fill="#4E6466" opacity="0.9"/>
+    <rect x="195" y="190" width="130" height="62" fill="url(#castilloMuro)" stroke="#485963" stroke-width="2.5"/>
+    <rect x="218" y="156" width="84" height="44" fill="url(#castilloMuro)" stroke="#485963" stroke-width="2.5"/>
+    <!-- Torres puntiagudas -->
+    <rect x="180" y="148" width="22" height="104" fill="url(#castilloMuro)" stroke="#485963" stroke-width="2.5"/>
+    <polygon points="175,148 191,100 207,148" fill="#467599" stroke="#2D4A61" stroke-width="2.5"/>
+    <rect x="256" y="110" width="24" height="90" fill="url(#castilloMuro)" stroke="#485963" stroke-width="2.5"/>
+    <polygon points="250,110 268,54 286,110" fill="#467599" stroke="#2D4A61" stroke-width="2.5"/>
+    <rect x="318" y="160" width="20" height="92" fill="url(#castilloMuro)" stroke="#485963" stroke-width="2.5"/>
+    <polygon points="313,160 328,118 343,160" fill="#A64444" stroke="#5E2424" stroke-width="2.5"/>
+    <!-- Ventanas del castillo -->
+    <rect x="230" y="170" width="8" height="14" rx="4" fill="#637E8E"/>
+    <rect x="246" y="170" width="8" height="14" rx="4" fill="#637E8E"/>
+    <rect x="278" y="170" width="8" height="14" rx="4" fill="#637E8E"/>
+    <rect x="212" y="212" width="10" height="16" rx="5" fill="#637E8E"/>
+    <rect x="234" y="212" width="10" height="16" rx="5" fill="#637E8E"/>
+    <rect x="284" y="212" width="10" height="16" rx="5" fill="#637E8E"/>
+  </g>
+</svg>

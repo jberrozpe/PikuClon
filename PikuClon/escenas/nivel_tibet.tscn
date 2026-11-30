@@ -21,6 +21,27 @@
 [ext_resource type="AudioStream" path="res://recursos/sonidos/salto.wav" id="14_salto"]
 [ext_resource type="AudioStream" path="res://recursos/sonidos/patada.wav" id="15_patada"]
 [ext_resource type="Script" path="res://scripts/decorar_terreno.gd" id="33_decorarterre"]
+[ext_resource type="PackedScene" path="res://escenas/londres/terreno_curvo.tscn" id="34_terreno_curvo"]
+[ext_resource type="Script" path="res://scripts/londres/ambiente_londres.gd" id="35_luces"]
+
+[sub_resource type="Curve2D" id="Curve2D_tibet"]
+_data = {
+"points": PackedVector2Array(0, 0, 140, 0, 0, 0, -140, 0, 140, 0, 2800, 0, -140, 0, 0, 0, 5600, 0)
+}
+point_count = 3
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_nieve_tibet"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(1100, 20, 1)
+direction = Vector3(-0.2, 1, 0)
+spread = 12.0
+initial_velocity_min = 90.0
+initial_velocity_max = 160.0
+gravity = Vector3(0, 30, 0)
+scale_min = 2.5
+scale_max = 5.0
+color = Color(1, 1, 1, 0.78)
 
 [sub_resource type="RectangleShape2D" id="shape_2"]
 size = Vector2(900, 40)
@@ -66,19 +87,33 @@ size = Vector2(56, 64)
 [node name="NivelTibet" type="Node2D"]
 
 [node name="Fondo" type="ColorRect" parent="."]
+z_index = -10
 offset_left = -200.0
-offset_top = -800.0
+offset_top = -1500.0
 offset_right = 5800.0
-offset_bottom = 700.0
+offset_bottom = 900.0
 color = Color(0.75, 0.87, 0.98, 1)
 
 [node name="Paisaje" type="Node2D" parent="."]
+z_index = -6
 script = ExtResource("1_paisajegd")
 estilo = "tibet"
 ancho = 5600.0
 sol_x = 1500.0
 sol_y = 175.0
 sol_radio = 84.0
+
+[node name="ParallaxTibet" type="Node2D" parent="."]
+z_index = -4
+
+[node name="PicosHimalaya" type="Parallax2D" parent="ParallaxTibet"]
+scroll_scale = Vector2(0.22, 0.85)
+repeat_size = Vector2(2000, 0)
+
+[node name="Silueta" type="Polygon2D" parent="ParallaxTibet/PicosHimalaya"]
+position = Vector2(0, 560)
+color = Color(0.62, 0.76, 0.88, 0.55)
+polygon = PackedVector2Array(0, 280, 0, -40, 320, -210, 680, -60, 1080, -260, 1480, -80, 1800, -190, 2000, -40, 2000, 280)
 
 [node name="Decoracion" type="Node2D" parent="."]
 
@@ -212,6 +247,27 @@ position = Vector2(3850, 515.5)
 texture = ExtResource("11_rocanievesvg")
 scale = Vector2(1.05, 1.05)
 
+[node name="TerrenoTibet" parent="." instance=ExtResource("34_terreno_curvo")]
+position = Vector2(0, 568)
+curve = SubResource("Curve2D_tibet")
+estilo = "nieve"
+profundidad = 240.0
+
+[node name="AmbienteTibet" type="Node2D" parent="."]
+script = ExtResource("35_luces")
+
+[node name="LuzTemplo" type="PointLight2D" parent="AmbienteTibet"]
+position = Vector2(3200, 380)
+color = Color(1, 0.88, 0.58, 1)
+energy = 0.85
+texture_scale = 2.4
+
+[node name="LuzPagoda" type="PointLight2D" parent="AmbienteTibet"]
+position = Vector2(3950, 340)
+color = Color(1, 0.88, 0.58, 1)
+energy = 0.8
+texture_scale = 2.0
+
 [node name="Suelo" type="StaticBody2D" parent="."]
 position = Vector2(2800, 608)
 
@@ -219,6 +275,7 @@ position = Vector2(2800, 608)
 shape = SubResource("shape_13")
 
 [node name="Visual" type="ColorRect" parent="Suelo"]
+visible = false
 offset_left = -2800
 offset_top = -40
 offset_right = 2800
@@ -306,7 +363,7 @@ color = Color(0.95, 0.98, 1, 1)
 position = Vector2(3040, 480)
 
 [node name="Roca1" type="StaticBody2D" parent="."]
-position = Vector2(2450, 568.0)
+position = Vector2(2360, 568.0)
 script = ExtResource("22_destruiblegr")
 color_trozos = Color(0.55,0.58,0.65,1)
 cuenta_roca = true
@@ -326,7 +383,7 @@ texture = ExtResource("11_rocanievesvg")
 stream = ExtResource("23_piedrawav")
 
 [node name="Roca2" type="StaticBody2D" parent="."]
-position = Vector2(2680, 568.0)
+position = Vector2(2520, 568.0)
 script = ExtResource("22_destruiblegr")
 color_trozos = Color(0.55,0.58,0.65,1)
 cuenta_roca = true
@@ -346,7 +403,7 @@ texture = ExtResource("11_rocanievesvg")
 stream = ExtResource("23_piedrawav")
 
 [node name="Roca3" type="StaticBody2D" parent="."]
-position = Vector2(2910, 568.0)
+position = Vector2(2680, 568.0)
 script = ExtResource("22_destruiblegr")
 color_trozos = Color(0.55,0.58,0.65,1)
 cuenta_roca = true
@@ -408,7 +465,7 @@ polygon = PackedVector2Array(-34, -110, 34, -110, 38, -6, -38, -6)
 color = Color(0.6, 0.88, 1, 0.45)
 
 [node name="Yeti3" type="CharacterBody2D" parent="."]
-position = Vector2(3550, 568.0)
+position = Vector2(4320, 568.0)
 script = ExtResource("28_enemigogd")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Yeti3"]
@@ -436,9 +493,9 @@ punto_aparicion_destino = "PuntoDesdeViaje"
 [node name="Jugador" type="CharacterBody2D" parent="."]
 position = Vector2(220, 520)
 script = ExtResource("1_jugador")
-camara_limite_inferior = 648
+camara_limite_inferior = 800
 camara_limite_izquierdo = 0
-camara_limite_superior = -700
+camara_limite_superior = -1500
 camara_limite_derecho = 5600
 nombre_zona = "Tíbet"
 
@@ -498,13 +555,22 @@ stream = ExtResource("14_salto")
 [node name="SonidoPatada" type="AudioStreamPlayer" parent="Jugador"]
 stream = ExtResource("15_patada")
 
+[node name="Nieve" type="GPUParticles2D" parent="Jugador"]
+z_index = 5
+position = Vector2(0, -560)
+amount = 85
+lifetime = 3.2
+visibility_rect = Rect2(-1200, 0, 2400, 1200)
+process_material = SubResource("ParticleProcessMaterial_nieve_tibet")
+
 [node name="Camera2D" type="Camera2D" parent="Jugador"]
+offset = Vector2(0, -180)
+zoom = Vector2(0.72, 0.72)
 limit_left = 0
-limit_top = -700
+limit_top = -1500
 limit_right = 5600
-limit_bottom = 648
-position_smoothing_enabled = true
-position_smoothing_speed = 7.0
+limit_bottom = 800
+position_smoothing_enabled = false
 
 [node name="Terreno" type="Node" parent="."]
 script = ExtResource("33_decorarterre")

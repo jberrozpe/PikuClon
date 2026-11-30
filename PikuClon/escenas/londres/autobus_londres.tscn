@@ -1,0 +1,33 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/londres/autobus_londres.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/londres/autobus_londres.svg" id="2_bus"]
+[ext_resource type="AudioStream" path="res://recursos/sonidos/salto.wav" id="3_salto"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cuerpo"]
+size = Vector2(216, 132)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_techo"]
+size = Vector2(200, 18)
+
+[node name="AutobusLondres" type="StaticBody2D"]
+script = ExtResource("1_script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -80)
+shape = SubResource("RectangleShape2D_cuerpo")
+
+[node name="Visual" type="Node2D" parent="."]
+
+[node name="Sprite" type="Sprite2D" parent="Visual"]
+position = Vector2(0, -83)
+texture = ExtResource("2_bus")
+
+[node name="ZonaTecho" type="Area2D" parent="."]
+position = Vector2(0, -156)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ZonaTecho"]
+shape = SubResource("RectangleShape2D_techo")
+
+[node name="SonidoRebote" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_salto")

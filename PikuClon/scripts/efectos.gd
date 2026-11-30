@@ -201,3 +201,32 @@ static func corte(
 static func onda(pos: Vector2, color: Color, radio: float = 170.0, dur: float = 0.6) -> void:
 	anillo(pos, color, radio, 9.0, dur)
 	anillo(pos, Color(color.r, color.g, color.b, 0.65), radio * 0.62, 5.0, dur * 0.7)
+
+
+## Flash de impacto vía ShaderMaterial (intensidad_flash) con respaldo en modulate.
+static func flash_impacto(
+		nodo: CanvasItem,
+		color: Color = Color.WHITE,
+		duracion: float = 0.16
+) -> void:
+	if nodo == null or not is_instance_valid(nodo):
+		return
+	var mat := nodo.material as ShaderMaterial
+	if mat != null and mat.shader != null:
+		mat.set_shader_parameter("color_flash", color)
+		mat.set_shader_parameter("intensidad_flash", 1.0)
+		var tw_shader := nodo.create_tween()
+		tw_shader.tween_method(
+			func(valor: float) -> void:
+				if is_instance_valid(nodo) and nodo.material is ShaderMaterial:
+					(nodo.material as ShaderMaterial).set_shader_parameter("intensidad_flash", valor),
+			1.0,
+			0.0,
+			duracion
+		).set_ease(Tween.EASE_OUT)
+		return
+
+	var color_original := nodo.modulate
+	nodo.modulate = color
+	var tw := nodo.create_tween()
+	tw.tween_property(nodo, "modulate", color_original, duracion).set_ease(Tween.EASE_OUT)

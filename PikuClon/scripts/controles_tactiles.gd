@@ -31,6 +31,14 @@ func _ready() -> void:
 	_crear_pad()
 
 
+func _process(_delta: float) -> void:
+	if not _activo:
+		return
+	var debe_verse := not GameState.es_pantalla_menu()
+	if visible != debe_verse:
+		visible = debe_verse
+
+
 func _asegurar_acciones() -> void:
 	for accion in ACCIONES.values():
 		if not InputMap.has_action(accion):
@@ -67,7 +75,7 @@ func _registrar(nombre: String, texto: String, centro: Vector2, radio: float,
 
 
 func _input(event: InputEvent) -> void:
-	if not _activo:
+	if not _activo or GameState.es_pantalla_menu():
 		return
 	if event is InputEventScreenTouch:
 		if event.pressed:

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="BiomaVisualData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/visual/bioma_visual_data.gd" id="1_bioma"]
+
+[resource]
+script = ExtResource("1_bioma")
+nombre_bioma = "Tíbet"
+tinte_ambiente = Color(0.92, 0.97, 1, 1)
+usar_glow = true
+intensidad_glow = 0.3
+umbral_glow = 1.08
+saturacion = 1.04
+contraste = 1.04
+tipo_particulas = "nieve"
+color_particulas = Color(0.98, 1, 1, 0.92)
+cantidad_particulas = 180
+velocidad_viento = Vector2(-42, 32)

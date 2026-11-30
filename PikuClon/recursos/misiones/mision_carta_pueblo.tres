@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="MisionData" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/misiones/mision_data.gd" id="1_mision"]
+[ext_resource type="Script" path="res://scripts/misiones/objetivo_data.gd" id="2_obj"]
+[ext_resource type="Resource" path="res://recursos/dialogos/ejemplo_alcalde_inicio.tres" id="3_ini"]
+[ext_resource type="Resource" path="res://recursos/dialogos/ejemplo_alcalde_progreso.tres" id="4_prog"]
+[ext_resource type="Resource" path="res://recursos/dialogos/ejemplo_alcalde_completar.tres" id="5_comp"]
+
+[sub_resource type="Resource" id="Resource_obj1"]
+script = ExtResource("2_obj")
+id = "recoger_carta"
+descripcion = "Recoge la carta de los tejados"
+tipo = "recoger"
+objetivo_clave = "carta_tejados"
+cantidad_requerida = 1
+
+[resource]
+script = ExtResource("1_mision")
+id = "mision_carta_pueblo"
+titulo = "La carta perdida"
+descripcion = "Encuentra la carta del Alcalde en lo alto de los tejados del pueblo."
+zona = "Pueblo"
+objetivos = Array[ExtResource("2_obj")]([SubResource("Resource_obj1")])
+categoria_vestuario = "sombrero"
+item_vestuario = "copa"
+flag_gamestate_completada = ""
+dialogo_inicio = ExtResource("3_ini")
+dialogo_en_progreso = ExtResource("4_prog")
+dialogo_completar = ExtResource("5_comp")

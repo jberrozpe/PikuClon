@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="SecuenciaDialogoData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogos/secuencia_dialogo_data.gd" id="1_seq"]
+[ext_resource type="Script" path="res://scripts/dialogos/linea_dialogo_data.gd" id="2_linea"]
+
+[sub_resource type="Resource" id="Resource_l1"]
+script = ExtResource("2_linea")
+hablante = "Alcalde"
+texto = "¿Aún no encuentras la carta? Prueba a rebotar por las nubes sobre las casas."
+color_acento = Color(0.243137, 0.552941, 0.890196, 1)
+velocidad_caracteres = 46.0
+pausa_automatica = 0.0
+zoom_camara = 1.06
+
+[resource]
+script = ExtResource("1_seq")
+id = "alcalde_progreso"
+bloquear_jugador = true
+lineas = Array[ExtResource("2_linea")]([SubResource("Resource_l1")])

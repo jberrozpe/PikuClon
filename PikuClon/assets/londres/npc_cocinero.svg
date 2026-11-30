@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="96" viewBox="0 0 72 96">
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <!-- Piernas -->
+    <rect x="24" y="76" width="8" height="18" rx="3" fill="#2B2D42" stroke="#1D1E26" stroke-width="2.5"/>
+    <rect x="40" y="76" width="8" height="18" rx="3" fill="#2B2D42" stroke="#1D1E26" stroke-width="2.5"/>
+    <!-- Cuerpo y delantal -->
+    <rect x="16" y="44" width="40" height="36" rx="12" fill="#3A86FF" stroke="#1D1E26" stroke-width="2.8"/>
+    <rect x="22" y="48" width="28" height="32" rx="6" fill="#FFFDF7" stroke="#1D1E26" stroke-width="2.2"/>
+    <line x1="22" y1="58" x2="50" y2="58" stroke="#E63946" stroke-width="2.5"/>
+    <!-- Cabeza -->
+    <circle cx="36" cy="36" r="16" fill="#FFD6A5" stroke="#1D1E26" stroke-width="2.8"/>
+    <!-- Ojos asustados/desesperados y bigote -->
+    <circle cx="30" cy="34" r="2.6" fill="#1D1E26"/>
+    <circle cx="42" cy="34" r="2.6" fill="#1D1E26"/>
+    <line x1="26" y1="29" x2="33" y2="31" stroke="#1D1E26" stroke-width="2.2"/>
+    <line x1="46" y1="29" x2="39" y2="31" stroke="#1D1E26" stroke-width="2.2"/>
+    <path d="M27 40 Q36 37 45 40" fill="none" stroke="#5C3A21" stroke-width="3.5"/>
+    <ellipse cx="36" cy="44" rx="4" ry="3" fill="#D9253B" stroke="#1D1E26" stroke-width="1.5"/>
+    <!-- Gorro de chef -->
+    <path d="M21 24 H51 V17 C58 14 55 4 46 6 C43 1 29 1 26 6 C17 4 14 14 21 17 Z" fill="#FFFFFF" stroke="#1D1E26" stroke-width="2.6"/>
+  </g>
+</svg>

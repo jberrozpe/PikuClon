@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="236" viewBox="0 0 240 236">
+  <defs>
+    <linearGradient id="paredCrema" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFDF5"/>
+      <stop offset="100%" stop-color="#EFE4CE"/>
+    </linearGradient>
+    <linearGradient id="tejadoRojo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D9433B"/>
+      <stop offset="100%" stop-color="#962420"/>
+    </linearGradient>
+  </defs>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <!-- Cuerpo casa con zócalo de piedra -->
+    <rect x="26" y="102" width="188" height="134" fill="url(#paredCrema)" stroke="#1D1E26" stroke-width="4"/>
+    <rect x="26" y="210" width="188" height="26" fill="#7D858C" stroke="#1D1E26" stroke-width="3.5"/>
+    <!-- Entramado de madera oscuro -->
+    <rect x="26" y="154" width="188" height="10" fill="#6B442A" stroke="#1D1E26" stroke-width="2.5"/>
+    <line x1="66" y1="102" x2="66" y2="210" stroke="#6B442A" stroke-width="7"/>
+    <line x1="174" y1="102" x2="174" y2="210" stroke="#6B442A" stroke-width="7"/>
+    <line x1="26" y1="154" x2="66" y2="104" stroke="#6B442A" stroke-width="5"/>
+    <line x1="214" y1="154" x2="174" y2="104" stroke="#6B442A" stroke-width="5"/>
+    <!-- Puerta de madera redondeada -->
+    <path d="M98 236 V182 C98 168 142 168 142 182 V236 Z" fill="#8B5A3C" stroke="#1D1E26" stroke-width="3.5"/>
+    <circle cx="132" cy="206" r="3" fill="#F4C430"/>
+    <!-- Ventanas iluminadas con jardineras -->
+    <rect x="40" y="170" width="22" height="26" rx="3" fill="#FFE082" stroke="#1D1E26" stroke-width="2.8"/>
+    <rect x="178" y="170" width="22" height="26" rx="3" fill="#FFE082" stroke="#1D1E26" stroke-width="2.8"/>
+    <rect x="92" y="114" width="56" height="30" rx="4" fill="#FFE082" stroke="#1D1E26" stroke-width="3"/>
+    <line x1="120" y1="114" x2="120" y2="144" stroke="#1D1E26" stroke-width="2.5"/>
+    <rect x="86" y="142" width="68" height="10" rx="3" fill="#6B442A" stroke="#1D1E26" stroke-width="2"/>
+    <circle cx="98" cy="141" r="4" fill="#E63946"/>
+    <circle cx="120" cy="140" r="4" fill="#F4C430"/>
+    <circle cx="142" cy="141" r="4" fill="#E63946"/>
+    <!-- Tejado a dos aguas bávaro + chimenea -->
+    <rect x="160" y="34" width="22" height="44" fill="#7D858C" stroke="#1D1E26" stroke-width="3"/>
+    <polygon points="8,108 120,22 232,108" fill="url(#tejadoRojo)" stroke="#1D1E26" stroke-width="4.5"/>
+    <polygon points="56,104 120,44 184,104" fill="#FFFDF5" opacity="0.22"/>
+  </g>
+</svg>

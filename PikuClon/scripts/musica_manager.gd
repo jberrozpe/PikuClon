@@ -1,23 +1,33 @@
 extends Node
 
 const TEMAS := {
+	"titulo_inicio": "res://recursos/musica/titulo_inicio.mp3",
+	"creditos": "res://recursos/musica/creditos.mp3",
 	"pueblo": "res://recursos/musica/pueblo.mp3",
 	"prueba": "res://recursos/musica/prueba.mp3",
 	"austria": "res://recursos/musica/austria.wav",
 	"selva_negra": "res://recursos/musica/selva_negra.mp3",
 	"inglaterra": "res://recursos/musica/inglaterra.mp3",
+	"desierto": "res://recursos/musica/desierto.mp3",
+	"cuevas": "res://recursos/musica/cuevas.mp3",
 	"japon": "res://recursos/musica/japon.mp3",
 	"espana_boss": "res://recursos/musica/espana_boss.mp3",
 	"fiesta_final": "res://recursos/musica/fiesta_final.mp3",
 }
 
 const MAPA_ESCENAS := {
+	"res://escenas/pantalla_inicio.tscn": "titulo_inicio",
+	"res://escenas/creditos.tscn": "creditos",
 	"res://escenas/pueblo.tscn": "pueblo",
 	"res://escenas/nivel_prueba.tscn": "prueba",
 	"res://escenas/nivel_2.tscn": "prueba",
+	"res://escenas/interior_casa_queso.tscn": "prueba",
 	"res://escenas/nivel_austria.tscn": "austria",
 	"res://escenas/nivel_selva_negra.tscn": "selva_negra",
 	"res://escenas/nivel_inglaterra.tscn": "inglaterra",
+	"res://escenas/nivel_arabia.tscn": "desierto",
+	"res://escenas/cueva_ali.tscn": "cuevas",
+	"res://escenas/interior_volcan.tscn": "cuevas",
 	"res://escenas/nivel_japon.tscn": "japon",
 	"res://escenas/nivel_espana.tscn": "espana_boss",
 	"res://escenas/nivel_espana_boss.tscn": "espana_boss",

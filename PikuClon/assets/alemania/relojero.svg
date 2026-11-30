@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="76" height="104" viewBox="0 0 76 104">
+  <defs>
+    <linearGradient id="chalecoRel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3E7C59"/>
+      <stop offset="100%" stop-color="#254E37"/>
+    </linearGradient>
+  </defs>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <!-- Piernas -->
+    <rect x="24" y="80" width="9" height="22" rx="4" fill="#2B2D42" stroke="#1D1E26" stroke-width="2.6"/>
+    <rect x="43" y="80" width="9" height="22" rx="4" fill="#2B2D42" stroke="#1D1E26" stroke-width="2.6"/>
+    <!-- Chaleco de relojero bávaro -->
+    <rect x="16" y="46" width="44" height="38" rx="14" fill="url(#chalecoRel)" stroke="#1D1E26" stroke-width="3"/>
+    <polygon points="32,48 44,48 38,60" fill="#FFFDF5" stroke="#1D1E26" stroke-width="2"/>
+    <circle cx="38" cy="68" r="2.5" fill="#F4C430"/>
+    <circle cx="38" cy="76" r="2.5" fill="#F4C430"/>
+    <!-- Reloj de bolsillo colgando -->
+    <circle cx="50" cy="72" r="6" fill="#F4C430" stroke="#1D1E26" stroke-width="2"/>
+    <!-- Cabeza, pelo alborotado y lupa de relojero -->
+    <circle cx="38" cy="36" r="17" fill="#FFD6A5" stroke="#1D1E26" stroke-width="3"/>
+    <path d="M21 31 C19 16 31 12 38 14 C46 12 57 16 55 31 C50 22 43 21 38 22 C33 21 26 22 21 31 Z" fill="#D9D9DE" stroke="#1D1E26" stroke-width="2.6"/>
+    <circle cx="32" cy="35" r="5" fill="#BEE9E8" stroke="#1D1E26" stroke-width="2.2"/>
+    <circle cx="32" cy="35" r="2" fill="#1D1E26"/>
+    <circle cx="46" cy="34" r="7" fill="#8ECAE6" stroke="#F4C430" stroke-width="2.8"/>
+    <circle cx="46" cy="34" r="3" fill="#1D1E26"/>
+    <path d="M31 44 Q38 41 45 44" fill="none" stroke="#8C9299" stroke-width="3.2"/>
+  </g>
+</svg>

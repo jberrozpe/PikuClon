@@ -1,18 +1,25 @@
 extends Node2D
 
 const DIALOGO_INICIAL: Array[String] = [
-	"¡Alto ahí! Soy Barnabás, el enanito guardián de la Selva Negra.",
-	"Un pájaro bromista se llevó mi Bellota Dorada hasta esa plataforma alta sobre la seta saltarina.",
-	"Si me la traes, ¡te regalo mi Camisa a Rayas favorita!"
+	"¡Alto ahí! Soy Barnabás, relojero oficial de la Selva Negra.",
+	"¡Catástrofe! El Reloj Cuco gigante se ha parado porque el pájaro cuco se ha quedado dormido dentro.",
+	"Solo despierta con el olor de mi Pretzel Gigante... ¡pero rodó hasta el fondo de la Cueva de la Selva Negra!",
+	"Baja por el pozo al este de la Torre del Reloj, recupera el Pretzel y luego sube a patear la Campana."
 ]
 
-const DIALOGO_ESPERANDO: Array[String] = [
-	"Usa la seta roja como trampolín para subir a la plataforma alta y coger mi Bellota Dorada."
+const DIALOGO_ESPERANDO_PRETZEL: Array[String] = [
+	"El Pretzel Gigante rodó hasta el fondo de la Cueva de la Selva Negra, bajando por el pozo al este.",
+	"¡Ten cuidado con el foso subterráneo y vuelve cuando lo tengas!"
 ]
 
-const DIALOGO_FINAL: Array[String] = [
-	"¡Mi Bellota Dorada! ¡Eres más ágil que una ardilla!",
-	"Toma la Camisa a Rayas y un Sombrero de Copa para tu Armario (pulsa C o Tab)."
+const DIALOGO_SUBIR_TORRE: Array[String] = [
+	"¡Ese aroma inconfundible a sal y mantequilla! ¡Has encontrado el Pretzel Gigante!",
+	"Ahora sube a lo alto de la Torre del Reloj Cuco y dale una buena patada (E) a la Campana para despertar al cuco."
+]
+
+const DIALOGO_COMPLETADO: Array[String] = [
+	"¡CU-CÚ! ¡El reloj vuelve a funcionar y tú estás radiante con esa Camisa a Rayas y el Sombrero de Copa!",
+	"Ya puedes usar el Globo de Viaje para volar rumbo a la Campiña Inglesa."
 ]
 
 var _jugador_cerca: bool = false
@@ -54,13 +61,13 @@ func _unhandled_input(event: InputEvent) -> void:
 func _avanzar_dialogo() -> void:
 	if not bocadillo.visible:
 		if GameState.enanito_completado:
-			_frases_actuales = ["¡Qué estilo tan elegante con esa Camisa a Rayas!"]
+			_frases_actuales = DIALOGO_COMPLETADO
 			_tipo_dialogo = "completado"
 		elif GameState.bellota_recogida:
-			_frases_actuales = DIALOGO_FINAL
-			_tipo_dialogo = "final"
+			_frases_actuales = DIALOGO_SUBIR_TORRE
+			_tipo_dialogo = "subir_torre"
 		elif GameState.hablo_con_enanito:
-			_frases_actuales = DIALOGO_ESPERANDO
+			_frases_actuales = DIALOGO_ESPERANDO_PRETZEL
 			_tipo_dialogo = "esperando"
 		else:
 			_frases_actuales = DIALOGO_INICIAL
@@ -84,8 +91,6 @@ func _avanzar_dialogo() -> void:
 		indicador.visible = true
 		if _tipo_dialogo == "inicial":
 			GameState.registrar_charla_enanito()
-		elif _tipo_dialogo == "final":
-			GameState.completar_enanito()
 
 
 func _on_body_entered(body: Node2D) -> void:

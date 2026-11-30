@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="260" viewBox="0 0 320 260">
+  <defs>
+    <linearGradient id="fondoTunel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#151B28"/>
+      <stop offset="100%" stop-color="#232D42"/>
+    </linearGradient>
+    <linearGradient id="arcoLadrillo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3C4A66"/>
+      <stop offset="100%" stop-color="#232B3D"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Fondo abovedado -->
+  <rect x="6" y="6" width="308" height="250" rx="12" fill="url(#fondoTunel)" stroke="#1D1E26" stroke-width="4"/>
+  <!-- Arco interior con perspectiva -->
+  <path d="M26 254 L26 116 Q160 12 294 116 L294 254" fill="none" stroke="url(#arcoLadrillo)" stroke-width="26"/>
+  <path d="M26 254 L26 116 Q160 12 294 116 L294 254" fill="none" stroke="#1D1E26" stroke-width="3"/>
+
+  <!-- Azulejos inferiores y franja -->
+  <rect x="38" y="168" width="244" height="84" fill="#CBD7E4" opacity="0.22"/>
+  <rect x="38" y="168" width="244" height="10" fill="#1D4E89" opacity="0.6"/>
+
+  <!-- Mapa de líneas de metro en la pared -->
+  <rect x="74" y="92" width="112" height="68" rx="4" fill="#F4F6FA" stroke="#1D1E26" stroke-width="3"/>
+  <polyline points="86,110 116,110 134,128 174,128" fill="none" stroke="#E63946" stroke-width="4" stroke-linecap="round"/>
+  <polyline points="86,142 124,142 146,116 174,116" fill="none" stroke="#1D4E89" stroke-width="4" stroke-linecap="round"/>
+  <polyline points="118,98 118,152" fill="none" stroke="#2A9D8F" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="118" cy="110" r="4" fill="#FFFFFF" stroke="#1D1E26" stroke-width="2"/>
+  <circle cx="134" cy="128" r="4" fill="#FFFFFF" stroke="#1D1E26" stroke-width="2"/>
+
+  <!-- Banco vintage de madera -->
+  <g stroke="#1D1E26" stroke-width="2.5">
+    <rect x="196" y="196" width="74" height="22" rx="3" fill="#8C5A32"/>
+    <rect x="192" y="218" width="82" height="10" rx="2" fill="#A66D3F"/>
+    <rect x="200" y="228" width="8" height="24" fill="#242834"/>
+    <rect x="258" y="228" width="8" height="24" fill="#242834"/>
+  </g>
+</svg>

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="BiomaVisualData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/visual/bioma_visual_data.gd" id="1_bioma"]
+
+[resource]
+script = ExtResource("1_bioma")
+nombre_bioma = "Pueblo"
+tinte_ambiente = Color(1, 0.99, 0.96, 1)
+usar_glow = true
+intensidad_glow = 0.25
+umbral_glow = 1.1
+saturacion = 1.06
+contraste = 1.02
+tipo_particulas = "polen"
+color_particulas = Color(1, 0.96, 0.78, 0.85)
+cantidad_particulas = 34
+velocidad_viento = Vector2(18, 6)

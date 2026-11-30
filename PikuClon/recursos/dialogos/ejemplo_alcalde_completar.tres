@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="SecuenciaDialogoData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogos/secuencia_dialogo_data.gd" id="1_seq"]
+[ext_resource type="Script" path="res://scripts/dialogos/linea_dialogo_data.gd" id="2_linea"]
+
+[sub_resource type="Resource" id="Resource_l1"]
+script = ExtResource("2_linea")
+hablante = "Alcalde"
+texto = "¡Increíble! ¡La carta está a salvo y sin ni una arruga!"
+color_acento = Color(0.262745, 0.772549, 0.619608, 1)
+velocidad_caracteres = 44.0
+pausa_automatica = 0.0
+zoom_camara = 1.12
+
+[sub_resource type="Resource" id="Resource_l2"]
+script = ExtResource("2_linea")
+hablante = "Alcalde"
+texto = "Toma este sombrero elegante como recompensa oficial del pueblo."
+color_acento = Color(1, 0.819608, 0.247059, 1)
+velocidad_caracteres = 44.0
+pausa_automatica = 0.0
+zoom_camara = 1.06
+
+[resource]
+script = ExtResource("1_seq")
+id = "alcalde_completar"
+bloquear_jugador = true
+lineas = Array[ExtResource("2_linea")]([SubResource("Resource_l1"), SubResource("Resource_l2")])

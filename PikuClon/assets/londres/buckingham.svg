@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="440" viewBox="0 0 920 440">
+  <defs>
+    <linearGradient id="caliza" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F7F2E7"/>
+      <stop offset="100%" stop-color="#DED5C1"/>
+    </linearGradient>
+    <linearGradient id="ventanaReal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#87B8D9"/>
+      <stop offset="100%" stop-color="#456A87"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Cuerpo principal simétrico -->
+  <rect x="24" y="116" width="872" height="320" rx="4" fill="url(#caliza)" stroke="#1D1E26" stroke-width="4"/>
+  <!-- Pabellones laterales y central -->
+  <rect x="24" y="100" width="176" height="336" fill="url(#caliza)" stroke="#1D1E26" stroke-width="4"/>
+  <rect x="720" y="100" width="176" height="336" fill="url(#caliza)" stroke="#1D1E26" stroke-width="4"/>
+  <rect x="310" y="96" width="300" height="340" fill="#EFE8D8" stroke="#1D1E26" stroke-width="4"/>
+
+  <!-- Tejado y frontón triangular central con escudo dorado -->
+  <rect x="20" y="92" width="880" height="16" rx="3" fill="#C9BEA8" stroke="#1D1E26" stroke-width="3"/>
+  <polygon points="300,96 460,24 620,96" fill="#E6DEC8" stroke="#1D1E26" stroke-width="4"/>
+  <circle cx="460" cy="68" r="16" fill="#FFD166" stroke="#1D1E26" stroke-width="3"/>
+
+  <!-- Columnas clásicas -->
+  <g fill="#FAF6ED" stroke="#1D1E26" stroke-width="3">
+    <rect x="330" y="112" width="22" height="210"/>
+    <rect x="386" y="112" width="22" height="210"/>
+    <rect x="512" y="112" width="22" height="210"/>
+    <rect x="568" y="112" width="22" height="210"/>
+  </g>
+
+  <!-- Hileras de ventanas con reflejo azulado -->
+  <g fill="url(#ventanaReal)" stroke="#1D1E26" stroke-width="2.5">
+    <rect x="64" y="142" width="36" height="54" rx="18"/>
+    <rect x="124" y="142" width="36" height="54" rx="18"/>
+    <rect x="228" y="142" width="36" height="54" rx="18"/>
+    <rect x="656" y="142" width="36" height="54" rx="18"/>
+    <rect x="760" y="142" width="36" height="54" rx="18"/>
+    <rect x="820" y="142" width="36" height="54" rx="18"/>
+
+    <rect x="64" y="232" width="36" height="62" rx="4"/>
+    <rect x="124" y="232" width="36" height="62" rx="4"/>
+    <rect x="228" y="232" width="36" height="62" rx="4"/>
+    <rect x="656" y="232" width="36" height="62" rx="4"/>
+    <rect x="760" y="232" width="36" height="62" rx="4"/>
+    <rect x="820" y="232" width="36" height="62" rx="4"/>
+  </g>
+
+  <!-- Balcón real con cortinas rojas -->
+  <rect x="422" y="148" width="76" height="92" rx="4" fill="#2A1D24" stroke="#1D1E26" stroke-width="3"/>
+  <path d="M422 148 Q444 184 426 240 L422 240 Z" fill="#D62839"/>
+  <path d="M498 148 Q476 184 494 240 L498 240 Z" fill="#D62839"/>
+  <rect x="374" y="236" width="172" height="18" rx="3" fill="#FFD166" stroke="#1D1E26" stroke-width="3"/>
+
+  <!-- Entrada principal -->
+  <path d="M412 436 L412 344 Q460 308 508 344 L508 436 Z" fill="#6E141D" stroke="#1D1E26" stroke-width="3.5"/>
+
+  <!-- Verja negra con puntas de lanza doradas -->
+  <g stroke="#1D1E26" stroke-width="3">
+    <line x1="20" y1="366" x2="392" y2="366" stroke-width="5"/>
+    <line x1="528" y1="366" x2="900" y2="366" stroke-width="5"/>
+  </g>
+  <g fill="#1D1E26">
+    <rect x="44" y="346" width="6" height="90"/><polygon points="47,334 53,348 41,348" fill="#FFD166"/>
+    <rect x="88" y="346" width="6" height="90"/><polygon points="91,334 97,348 85,348" fill="#FFD166"/>
+    <rect x="132" y="346" width="6" height="90"/><polygon points="135,334 141,348 129,348" fill="#FFD166"/>
+    <rect x="176" y="346" width="6" height="90"/><polygon points="179,334 185,348 173,348" fill="#FFD166"/>
+    <rect x="220" y="346" width="6" height="90"/><polygon points="223,334 229,348 217,348" fill="#FFD166"/>
+    <rect x="264" y="346" width="6" height="90"/><polygon points="267,334 273,348 261,348" fill="#FFD166"/>
+    <rect x="308" y="346" width="6" height="90"/><polygon points="311,334 317,348 305,348" fill="#FFD166"/>
+    <rect x="352" y="346" width="6" height="90"/><polygon points="355,334 361,348 349,348" fill="#FFD166"/>
+    <rect x="562" y="346" width="6" height="90"/><polygon points="565,334 571,348 559,348" fill="#FFD166"/>
+    <rect x="606" y="346" width="6" height="90"/><polygon points="609,334 615,348 603,348" fill="#FFD166"/>
+    <rect x="650" y="346" width="6" height="90"/><polygon points="653,334 659,348 647,348" fill="#FFD166"/>
+    <rect x="694" y="346" width="6" height="90"/><polygon points="697,334 703,348 691,348" fill="#FFD166"/>
+    <rect x="738" y="346" width="6" height="90"/><polygon points="741,334 747,348 735,348" fill="#FFD166"/>
+    <rect x="782" y="346" width="6" height="90"/><polygon points="785,334 791,348 779,348" fill="#FFD166"/>
+    <rect x="826" y="346" width="6" height="90"/><polygon points="829,334 835,348 823,348" fill="#FFD166"/>
+    <rect x="870" y="346" width="6" height="90"/><polygon points="873,334 879,348 867,348" fill="#FFD166"/>
+  </g>
+</svg>

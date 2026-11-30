@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="40" viewBox="0 0 160 40">
+  <defs>
+    <linearGradient id="troncoMad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#B87D4B"/>
+      <stop offset="55%" stop-color="#8B5A3C"/>
+      <stop offset="100%" stop-color="#5E3A24"/>
+    </linearGradient>
+  </defs>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <rect x="4" y="6" width="152" height="28" rx="14" fill="url(#troncoMad)" stroke="#1D1E26" stroke-width="3.5"/>
+    <ellipse cx="18" cy="20" rx="8" ry="11" fill="#D4A373" stroke="#1D1E26" stroke-width="2.5"/>
+    <ellipse cx="18" cy="20" rx="3.5" ry="5.5" fill="none" stroke="#8B5A3C" stroke-width="1.8"/>
+    <path d="M40 16 H112" stroke="#D4A373" stroke-width="2.5" opacity="0.6"/>
+    <path d="M56 24 H132" stroke="#4D2E1B" stroke-width="2.5" opacity="0.6"/>
+    <path d="M98 7 Q114 2 132 8 Q120 13 102 10 Z" fill="#40916C" stroke="#1D1E26" stroke-width="2"/>
+  </g>
+</svg>

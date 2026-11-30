@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="36" viewBox="0 0 160 36">
+  <defs>
+    <linearGradient id="hieloBase" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#B5D8F2"/>
+      <stop offset="100%" stop-color="#6A92B5"/>
+    </linearGradient>
+  </defs>
+  <rect x="6" y="18" width="148" height="12" rx="6" fill="#2A3E52" opacity="0.28"/>
+  <rect x="4" y="6" width="152" height="20" rx="10" fill="url(#hieloBase)" stroke="#263B52" stroke-width="3"/>
+  <path d="M8 10 Q42 2 80 10 Q118 2 152 10 L152 15 Q118 22 80 15 Q42 22 8 15 Z" fill="#FFFFFF"/>
+</svg>

@@ -1,4 +1,4 @@
-[gd_scene load_steps=26 format=3]
+[gd_scene load_steps=29 format=3]
 
 
 [ext_resource type="Script" path="res://scripts/jugador.gd" id="1_jugador"]
@@ -16,6 +16,8 @@
 [ext_resource type="AudioStream" path="res://recursos/sonidos/estrella.wav" id="13_derrota"]
 [ext_resource type="Script" path="res://scripts/fondo_colinas.gd" id="80_colinas"]
 [ext_resource type="Script" path="res://scripts/decorar_terreno.gd" id="81_terreno_colinas"]
+[ext_resource type="PackedScene" path="res://escenas/londres/terreno_curvo.tscn" id="82_terreno_curvo"]
+[ext_resource type="Script" path="res://scripts/londres/ambiente_londres.gd" id="83_luces"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_suelo"]
 size = Vector2(1280, 80)
@@ -49,18 +51,36 @@ height = 76.0
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_patada"]
 size = Vector2(56, 64)
 
+[sub_resource type="Curve2D" id="Curve2D_espana"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -240, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 640, 0, 0, 0, 0, 0, 1280, 0, 0, 0, 0, 0, 1520, 4)
+}
+point_count = 5
+
 
 [node name="NivelEspana" type="Node2D"]
 
 [node name="Fondo" type="ColorRect" parent="."]
-offset_right = 1280.0
-offset_bottom = 648.0
+z_index = -10
+offset_left = -400.0
+offset_top = -800.0
+offset_right = 1680.0
+offset_bottom = 900.0
 color = Color(0.113725, 0.176471, 0.266667, 1)
 
+[node name="ParallaxEspana" type="Parallax2D" parent="."]
+z_index = -7
+scroll_scale = Vector2(0.32, 1)
+
+[node name="SierraEspana" type="Polygon2D" parent="ParallaxEspana"]
+color = Color(0.16, 0.22, 0.34, 0.72)
+polygon = PackedVector2Array(-400, 650, -400, 410, -80, 355, 260, 420, 620, 340, 980, 405, 1340, 350, 1680, 415, 1680, 650)
+
 [node name="Paisaje" type="Node2D" parent="."]
+z_index = -6
 script = ExtResource("80_colinas")
 estilo = "espana"
-ancho = 1280.0
+ancho = 1800.0
 
 [node name="Terreno" type="Node" parent="."]
 script = ExtResource("81_terreno_colinas")
@@ -95,11 +115,34 @@ position = Vector2(640, 608)
 shape = SubResource("RectangleShape2D_suelo")
 
 [node name="Visual" type="ColorRect" parent="Suelo"]
+visible = false
 offset_left = -640.0
 offset_top = -40.0
 offset_right = 640.0
 offset_bottom = 40.0
 color = Color(0.698039, 0.45098, 0.301961, 1)
+
+[node name="TerrenoEspana" parent="." instance=ExtResource("82_terreno_curvo")]
+position = Vector2(0, 568)
+curve = SubResource("Curve2D_espana")
+estilo = "espana"
+profundidad = 420.0
+generar_colision = false
+
+[node name="AmbienteEspana" type="Node2D" parent="."]
+script = ExtResource("83_luces")
+
+[node name="LuzFeria1" type="PointLight2D" parent="AmbienteEspana"]
+position = Vector2(360, 260)
+color = Color(1, 0.82, 0.52, 1)
+energy = 0.65
+texture_scale = 3.2
+
+[node name="LuzFeria2" type="PointLight2D" parent="AmbienteEspana"]
+position = Vector2(920, 260)
+color = Color(1, 0.78, 0.48, 1)
+energy = 0.65
+texture_scale = 3.2
 
 [node name="ParedIzquierda" type="StaticBody2D" parent="."]
 position = Vector2(-20, 324)
@@ -228,6 +271,7 @@ punto_aparicion_destino = "PuntoDesdeViaje"
 [node name="Jugador" type="CharacterBody2D" parent="."]
 position = Vector2(140, 520)
 script = ExtResource("1_jugador")
+camara_limite_superior = -800
 camara_limite_derecho = 1280
 nombre_zona = "España"
 
@@ -288,9 +332,11 @@ stream = ExtResource("10_salto")
 stream = ExtResource("11_patada")
 
 [node name="Camera2D" type="Camera2D" parent="Jugador"]
+offset = Vector2(0, -110)
+zoom = Vector2(0.78, 0.78)
 limit_left = 0
-limit_top = 0
+limit_top = -800
 limit_right = 1280
 limit_bottom = 648
-position_smoothing_enabled = true
+position_smoothing_enabled = false
 position_smoothing_speed = 7.0

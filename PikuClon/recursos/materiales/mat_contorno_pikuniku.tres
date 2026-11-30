@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+[ext_resource type="Shader" path="res://recursos/shaders/contorno_pikuniku.gdshader" id="1_shader"]
+
+[resource]
+shader = ExtResource("1_shader")
+shader_parameter/color_contorno = Color(0.114, 0.118, 0.149, 1)
+shader_parameter/grosor_contorno = 2.0
+shader_parameter/amplitud_wobble = 0.0025
+shader_parameter/fps_wobble = 6.0
+shader_parameter/intensidad_flash = 0.0
+shader_parameter/color_flash = Color(1, 1, 1, 1)

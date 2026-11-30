@@ -42,7 +42,7 @@ func _process(delta: float) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode == KEY_ENTER or event.keycode == KEY_E:
-			GameState.ir_a_escena("res://escenas/pueblo.tscn", "")
+			GameState.ir_a_menu("res://escenas/creditos.tscn")
 
 
 func _lanzar_fuego() -> void:

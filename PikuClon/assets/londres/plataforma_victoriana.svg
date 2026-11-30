@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="36" viewBox="0 0 160 36">
+  <defs>
+    <linearGradient id="vigaVic" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6B7E9E"/>
+      <stop offset="50%" stop-color="#3C475C"/>
+      <stop offset="100%" stop-color="#222938"/>
+    </linearGradient>
+  </defs>
+  <!-- Filigrana inferior -->
+  <path d="M18 22 Q44 35 80 22 Q116 35 142 22" fill="none" stroke="#283042" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="46" cy="27" r="3" fill="#7D91B3"/>
+  <circle cx="114" cy="27" r="3" fill="#7D91B3"/>
+  <!-- Viga principal redondeada -->
+  <rect x="4" y="3" width="152" height="20" rx="10" fill="url(#vigaVic)" stroke="#181A24" stroke-width="3"/>
+  <rect x="12" y="6" width="136" height="4" rx="2" fill="#9CB0CF" opacity="0.7"/>
+  <!-- Remaches -->
+  <g fill="#C4D4EB" stroke="#181A24" stroke-width="1.2">
+    <circle cx="18" cy="13" r="3"/><circle cx="58" cy="13" r="3"/>
+    <circle cx="102" cy="13" r="3"/><circle cx="142" cy="13" r="3"/>
+  </g>
+</svg>

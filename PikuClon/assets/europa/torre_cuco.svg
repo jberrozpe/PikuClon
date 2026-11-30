@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="340" height="680" viewBox="0 0 340 680">
+  <defs>
+    <linearGradient id="maderaCuco" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#B86F3B"/>
+      <stop offset="55%" stop-color="#9B582B"/>
+      <stop offset="100%" stop-color="#6E3B1B"/>
+    </linearGradient>
+    <linearGradient id="tejadoCuco" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3E6E46"/>
+      <stop offset="100%" stop-color="#224228"/>
+    </linearGradient>
+  </defs>
+  <!-- Torre principal de madera -->
+  <rect x="76" y="160" width="188" height="516" rx="6" fill="url(#maderaCuco)" stroke="#1D1E26" stroke-width="4"/>
+  <!-- Tallados y franjas -->
+  <rect x="66" y="340" width="208" height="14" rx="4" fill="#5E3317" stroke="#1D1E26" stroke-width="3"/>
+  <rect x="66" y="510" width="208" height="14" rx="4" fill="#5E3317" stroke="#1D1E26" stroke-width="3"/>
+  <!-- Péndulo y pesas decorativas -->
+  <line x1="170" y1="360" x2="170" y2="570" stroke="#FFD166" stroke-width="5"/>
+  <circle cx="170" cy="576" r="22" fill="#FFD166" stroke="#1D1E26" stroke-width="3.5"/>
+  <!-- Casita superior y tejado puntiagudo -->
+  <rect x="58" y="130" width="224" height="120" rx="6" fill="#C97E46" stroke="#1D1E26" stroke-width="4"/>
+  <polygon points="34,136 170,18 306,136" fill="url(#tejadoCuco)" stroke="#1D1E26" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Ventanita del cuco y esfera dorada -->
+  <circle cx="170" cy="196" r="48" fill="#6E3B1B" stroke="#1D1E26" stroke-width="3.5"/>
+  <circle cx="170" cy="196" r="38" fill="#FFF7D9" stroke="#1D1E26" stroke-width="3"/>
+  <rect x="150" y="74" width="40" height="44" rx="20" fill="#2A1C14" stroke="#1D1E26" stroke-width="3"/>
+  <circle cx="170" cy="196" r="4" fill="#1D1E26"/>
+</svg>

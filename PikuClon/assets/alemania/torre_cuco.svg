@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="680" viewBox="0 0 220 680">
+  <defs>
+    <linearGradient id="maderaCuco" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#8B5A3C"/>
+      <stop offset="50%" stop-color="#A66E4E"/>
+      <stop offset="100%" stop-color="#6E452C"/>
+    </linearGradient>
+    <linearGradient id="tejadoCuco" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#C93B3B"/>
+      <stop offset="100%" stop-color="#8F2222"/>
+    </linearGradient>
+    <linearGradient id="piedraBase" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7B848C"/>
+      <stop offset="100%" stop-color="#4E565E"/>
+    </linearGradient>
+  </defs>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <!-- Base de piedra sólida -->
+    <rect x="24" y="560" width="172" height="120" rx="8" fill="url(#piedraBase)" stroke="#1D1E26" stroke-width="4"/>
+    <path d="M84 680 V606 C84 584 136 584 136 606 V680 Z" fill="#3D2618" stroke="#1D1E26" stroke-width="3.5"/>
+    <!-- Cuerpo principal de madera tallada -->
+    <rect x="34" y="180" width="152" height="384" rx="6" fill="url(#maderaCuco)" stroke="#1D1E26" stroke-width="4"/>
+    <!-- Vetas y entramado bávaro -->
+    <line x1="34" y1="310" x2="186" y2="310" stroke="#52321E" stroke-width="5"/>
+    <line x1="34" y1="440" x2="186" y2="440" stroke="#52321E" stroke-width="5"/>
+    <rect x="46" y="196" width="128" height="100" rx="6" fill="#5D3A24" stroke="#1D1E26" stroke-width="2.5"/>
+    <!-- Hornacina del cuco y piñas decorativas -->
+    <path d="M90 198 C90 176 130 176 130 198 V228 H90 Z" fill="#1D1E26" stroke="#F4C430" stroke-width="3"/>
+    <!-- Esfera del reloj tallado -->
+    <circle cx="110" cy="374" r="52" fill="#FFFDF5" stroke="#1D1E26" stroke-width="4"/>
+    <circle cx="110" cy="374" r="42" fill="none" stroke="#8B5A3C" stroke-width="2.5"/>
+    <line x1="110" y1="336" x2="110" y2="344" stroke="#1D1E26" stroke-width="3.5"/>
+    <line x1="110" y1="404" x2="110" y2="412" stroke="#1D1E26" stroke-width="3.5"/>
+    <line x1="72" y1="374" x2="80" y2="374" stroke="#1D1E26" stroke-width="3.5"/>
+    <line x1="140" y1="374" x2="148" y2="374" stroke="#1D1E26" stroke-width="3.5"/>
+    <line x1="110" y1="374" x2="110" y2="346" stroke="#1D1E26" stroke-width="4"/>
+    <line x1="110" y1="374" x2="132" y2="386" stroke="#D9253B" stroke-width="3.5"/>
+    <circle cx="110" cy="374" r="5" fill="#F4C430" stroke="#1D1E26" stroke-width="2"/>
+    <!-- Ventanilla cálida inferior -->
+    <rect x="86" y="468" width="48" height="58" rx="6" fill="#FFE082" stroke="#1D1E26" stroke-width="3.5"/>
+    <line x1="110" y1="468" x2="110" y2="526" stroke="#1D1E26" stroke-width="3"/>
+    <line x1="86" y1="497" x2="134" y2="497" stroke="#1D1E26" stroke-width="3"/>
+    <!-- Balcón tallado -->
+    <rect x="22" y="298" width="176" height="16" rx="4" fill="#6E452C" stroke="#1D1E26" stroke-width="3.5"/>
+    <!-- Tejado a dos aguas bávaro -->
+    <polygon points="10,188 110,34 210,188" fill="url(#tejadoCuco)" stroke="#1D1E26" stroke-width="4.5"/>
+    <polygon points="36,182 110,64 184,182" fill="#A66E4E" opacity="0.28"/>
+    <!-- Veleta superior -->
+    <line x1="110" y1="34" x2="110" y2="10" stroke="#1D1E26" stroke-width="3.5"/>
+    <circle cx="110" cy="10" r="6" fill="#F4C430" stroke="#1D1E26" stroke-width="2.5"/>
+  </g>
+</svg>

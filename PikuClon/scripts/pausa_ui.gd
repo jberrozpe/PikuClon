@@ -22,6 +22,8 @@ func _ready() -> void:
 
 
 func _unhandled_input(evento: InputEvent) -> void:
+	if GameState.es_pantalla_menu():
+		return
 	if not (evento is InputEventKey and evento.pressed and not evento.echo):
 		return
 	if evento.keycode != KEY_ESCAPE:
@@ -52,24 +54,30 @@ func cerrar() -> void:
 
 
 func _construir_botones() -> void:
+	lista.add_theme_constant_override("separation", 10)
 	var opciones := [
 		{"texto": "Continuar", "accion": cerrar},
 		{"texto": "Nueva partida", "accion": _nueva_partida},
 		{"texto": "Reiniciar escena", "accion": _reiniciar_escena},
+		{"texto": "Menú principal", "accion": _ir_menu_principal},
 		{"texto": "Salir del juego", "accion": _salir_del_juego},
 	]
 	for opcion in opciones:
 		var boton := Button.new()
 		boton.text = opcion["texto"]
-		boton.custom_minimum_size = Vector2(0, 52)
+		boton.custom_minimum_size = Vector2(0, 44)
 		boton.focus_mode = Control.FOCUS_ALL
 		boton.pressed.connect(opcion["accion"])
 		lista.add_child(boton)
 
-		if opcion["texto"] == "Salir del juego":
-			boton.add_theme_stylebox_override("normal", TemaUI.caja(COLOR_SALIR, Color("b52b36"), 12, 2, 12, 8))
-			boton.add_theme_stylebox_override("hover", TemaUI.caja(Color("f0525f"), Color("b52b36"), 12, 2, 12, 8))
-			boton.add_theme_stylebox_override("pressed", TemaUI.caja(Color("b52b36"), Color("8f1f29"), 12, 2, 12, 8))
+		if opcion["texto"] == "Menú principal":
+			boton.add_theme_stylebox_override("normal", TemaUI.caja(TemaUI.AZUL, Color("296ab8"), 12, 2, 12, 6))
+			boton.add_theme_stylebox_override("hover", TemaUI.caja(Color("5aa3f2"), Color("296ab8"), 12, 2, 12, 6))
+			boton.add_theme_stylebox_override("pressed", TemaUI.caja(Color("296ab8"), Color("1e518f"), 12, 2, 12, 6))
+		elif opcion["texto"] == "Salir del juego":
+			boton.add_theme_stylebox_override("normal", TemaUI.caja(COLOR_SALIR, Color("b52b36"), 12, 2, 12, 6))
+			boton.add_theme_stylebox_override("hover", TemaUI.caja(Color("f0525f"), Color("b52b36"), 12, 2, 12, 6))
+			boton.add_theme_stylebox_override("pressed", TemaUI.caja(Color("b52b36"), Color("8f1f29"), 12, 2, 12, 6))
 
 
 func _construir_controles() -> void:
@@ -82,7 +90,7 @@ func _construir_controles() -> void:
 	var rejilla := GridContainer.new()
 	rejilla.columns = 2
 	rejilla.add_theme_constant_override("h_separation", 10)
-	rejilla.add_theme_constant_override("v_separation", 5)
+	rejilla.add_theme_constant_override("v_separation", 4)
 	controles.add_child(rejilla)
 
 	var filas := [
@@ -93,6 +101,7 @@ func _construir_controles() -> void:
 		["Q", "Grito"],
 		["F", "Magia de hielo"],
 		["T", "Talismán"],
+		["L", "Sacar / guardar luz"],
 		["M", "Mapa"],
 		["C", "Armario"],
 		["ESC", "Pausa"],
@@ -130,6 +139,12 @@ func _nueva_partida() -> void:
 func _reiniciar_escena() -> void:
 	cerrar()
 	get_tree().reload_current_scene()
+
+
+func _ir_menu_principal() -> void:
+	cerrar()
+	GameState.guardar_partida()
+	GameState.ir_a_menu("res://escenas/pantalla_inicio.tscn")
 
 
 func _salir_del_juego() -> void:

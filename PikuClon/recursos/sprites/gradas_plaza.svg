@@ -1,25 +1,36 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="220" viewBox="0 0 1280 220">
-  <rect x="0" y="60" width="1280" height="160" fill="#D64933" stroke="#1D1E26" stroke-width="3"/>
-  <rect x="0" y="100" width="1280" height="22" fill="#A63423"/>
-  <rect x="0" y="145" width="1280" height="22" fill="#8C2A1C"/>
-  <!-- Cheerful crowd dots -->
-  <circle cx="90" cy="82" r="14" fill="#FFD166"/>
-  <circle cx="160" cy="84" r="14" fill="#3F88C5"/>
-  <circle cx="240" cy="80" r="14" fill="#2EC4B6"/>
-  <circle cx="330" cy="83" r="14" fill="#F15BB5"/>
-  <circle cx="420" cy="81" r="14" fill="#9B5DE5"/>
-  <circle cx="520" cy="84" r="14" fill="#FFD166"/>
-  <circle cx="620" cy="80" r="14" fill="#00BBF9"/>
-  <circle cx="720" cy="83" r="14" fill="#FF8FA3"/>
-  <circle cx="820" cy="81" r="14" fill="#2EC4B6"/>
-  <circle cx="920" cy="84" r="14" fill="#FFD166"/>
-  <circle cx="1020" cy="80" r="14" fill="#3F88C5"/>
-  <circle cx="1120" cy="83" r="14" fill="#9B5DE5"/>
-  <circle cx="1200" cy="81" r="14" fill="#F15BB5"/>
-  <circle cx="130" cy="128" r="13" fill="#2EC4B6"/>
-  <circle cx="290" cy="128" r="13" fill="#FFD166"/>
-  <circle cx="470" cy="128" r="13" fill="#FF8FA3"/>
-  <circle cx="670" cy="128" r="13" fill="#3F88C5"/>
-  <circle cx="870" cy="128" r="13" fill="#FFD166"/>
-  <circle cx="1070" cy="128" r="13" fill="#2EC4B6"/>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <rect x="2" y="60" width="1276" height="158" rx="4" fill="#D64933" stroke="#7A1F12" stroke-width="2.4"/>
+    <rect x="4" y="100" width="1272" height="24" fill="#A63423"/>
+    <rect x="4" y="146" width="1272" height="24" fill="#8C2A1C"/>
+    <line x1="8" y1="65" x2="1272" y2="65" stroke="#F07865" stroke-width="2.4"/>
+    <rect x="2" y="60" width="1276" height="158" rx="4" fill="none" stroke="#7A1F12" stroke-width="2.4"/>
+    <circle cx="90" cy="82" r="14" fill="#FFD166" stroke="#8C5A14" stroke-width="2.0"/>
+    <circle cx="85" cy="80" r="2.2" fill="#2B2D42"/><circle cx="95" cy="80" r="2.2" fill="#2B2D42"/>
+    <circle cx="160" cy="84" r="14" fill="#3F88C5" stroke="#1E4F78" stroke-width="2.0"/>
+    <circle cx="155" cy="82" r="2.2" fill="#2B2D42"/><circle cx="165" cy="82" r="2.2" fill="#2B2D42"/>
+    <circle cx="240" cy="80" r="14" fill="#2EC4B6" stroke="#167067" stroke-width="2.0"/>
+    <circle cx="235" cy="78" r="2.2" fill="#2B2D42"/><circle cx="245" cy="78" r="2.2" fill="#2B2D42"/>
+    <circle cx="330" cy="83" r="14" fill="#F15BB5" stroke="#96246A" stroke-width="2.0"/>
+    <circle cx="420" cy="81" r="14" fill="#9B5DE5" stroke="#562891" stroke-width="2.0"/>
+    <circle cx="415" cy="79" r="2.2" fill="#2B2D42"/><circle cx="425" cy="79" r="2.2" fill="#2B2D42"/>
+    <circle cx="520" cy="84" r="14" fill="#FFD166" stroke="#8C5A14" stroke-width="2.0"/>
+    <circle cx="620" cy="80" r="14" fill="#3F88C5" stroke="#1E4F78" stroke-width="2.0"/>
+    <circle cx="615" cy="78" r="2.2" fill="#2B2D42"/><circle cx="625" cy="78" r="2.2" fill="#2B2D42"/>
+    <circle cx="720" cy="83" r="14" fill="#FF8FA3" stroke="#A63A52" stroke-width="2.0"/>
+    <circle cx="820" cy="81" r="14" fill="#2EC4B6" stroke="#167067" stroke-width="2.0"/>
+    <circle cx="815" cy="79" r="2.2" fill="#2B2D42"/><circle cx="825" cy="79" r="2.2" fill="#2B2D42"/>
+    <circle cx="920" cy="84" r="14" fill="#FFD166" stroke="#8C5A14" stroke-width="2.0"/>
+    <circle cx="1020" cy="80" r="14" fill="#3F88C5" stroke="#1E4F78" stroke-width="2.0"/>
+    <circle cx="1015" cy="78" r="2.2" fill="#2B2D42"/><circle cx="1025" cy="78" r="2.2" fill="#2B2D42"/>
+    <circle cx="1120" cy="83" r="14" fill="#9B5DE5" stroke="#562891" stroke-width="2.0"/>
+    <circle cx="1200" cy="81" r="14" fill="#F15BB5" stroke="#96246A" stroke-width="2.0"/>
+    <circle cx="1195" cy="79" r="2.2" fill="#2B2D42"/><circle cx="1205" cy="79" r="2.2" fill="#2B2D42"/>
+    <circle cx="130" cy="128" r="13" fill="#2EC4B6" stroke="#167067" stroke-width="2.0"/>
+    <circle cx="290" cy="128" r="13" fill="#FFD166" stroke="#8C5A14" stroke-width="2.0"/>
+    <circle cx="470" cy="128" r="13" fill="#FF8FA3" stroke="#A63A52" stroke-width="2.0"/>
+    <circle cx="670" cy="128" r="13" fill="#3F88C5" stroke="#1E4F78" stroke-width="2.0"/>
+    <circle cx="870" cy="128" r="13" fill="#FFD166" stroke="#8C5A14" stroke-width="2.0"/>
+    <circle cx="1070" cy="128" r="13" fill="#2EC4B6" stroke="#167067" stroke-width="2.0"/>
+  </g>
 </svg>

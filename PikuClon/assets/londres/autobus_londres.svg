@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="166" viewBox="0 0 240 166">
+  <defs>
+    <linearGradient id="busRojo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F03A47"/>
+      <stop offset="100%" stop-color="#B81624"/>
+    </linearGradient>
+    <linearGradient id="busVentana" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E8F6FF"/>
+      <stop offset="100%" stop-color="#8AC6E8"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Techo elástico dorado -->
+  <rect x="18" y="4" width="196" height="10" rx="5" fill="#FFD166" stroke="#1D1E26" stroke-width="3"/>
+  <!-- Carrocería -->
+  <path d="M12 140 L12 22 Q12 12 24 12 L214 12 Q228 12 228 28 L228 140 Z" fill="url(#busRojo)" stroke="#1D1E26" stroke-width="4"/>
+  <!-- Franja crema y cartel frontal -->
+  <rect x="14" y="76" width="212" height="12" fill="#FFF4D9"/>
+  <rect x="182" y="72" width="38" height="16" rx="4" fill="#1D1E26"/>
+  <rect x="186" y="76" width="30" height="8" rx="2" fill="#FFD166"/>
+
+  <!-- Ventanas superiores e inferiores -->
+  <g fill="url(#busVentana)" stroke="#1D1E26" stroke-width="2.5">
+    <rect x="26" y="26" width="38" height="38" rx="6"/>
+    <rect x="74" y="26" width="38" height="38" rx="6"/>
+    <rect x="122" y="26" width="38" height="38" rx="6"/>
+    <rect x="170" y="26" width="44" height="38" rx="6"/>
+    <rect x="26" y="96" width="44" height="32" rx="5"/>
+    <rect x="82" y="96" width="44" height="32" rx="5"/>
+    <rect x="138" y="96" width="44" height="32" rx="5"/>
+  </g>
+  <!-- Faros -->
+  <circle cx="222" cy="122" r="7" fill="#FFF3B0" stroke="#1D1E26" stroke-width="2"/>
+  <!-- Ruedas -->
+  <g stroke="#1D1E26" stroke-width="3.5">
+    <circle cx="62" cy="144" r="19" fill="#202430"/>
+    <circle cx="62" cy="144" r="8" fill="#DCE4EE"/>
+    <circle cx="178" cy="144" r="19" fill="#202430"/>
+    <circle cx="178" cy="144" r="8" fill="#DCE4EE"/>
+  </g>
+</svg>

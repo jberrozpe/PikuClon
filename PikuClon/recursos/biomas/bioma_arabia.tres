@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="BiomaVisualData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/visual/bioma_visual_data.gd" id="1_bioma"]
+
+[resource]
+script = ExtResource("1_bioma")
+nombre_bioma = "Arabia"
+tinte_ambiente = Color(1, 0.95, 0.86, 1)
+usar_glow = true
+intensidad_glow = 0.32
+umbral_glow = 1.08
+saturacion = 1.12
+contraste = 1.04
+tipo_particulas = "arena"
+color_particulas = Color(0.980392, 0.760784, 0.384314, 0.78)
+cantidad_particulas = 160
+velocidad_viento = Vector2(68, 8)

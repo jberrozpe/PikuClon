@@ -1,4 +1,4 @@
-[gd_scene load_steps=32 format=3]
+[gd_scene load_steps=45 format=3]
 
 
 [ext_resource type="Script" path="res://scripts/jugador.gd" id="1_jugador"]
@@ -28,12 +28,51 @@
 [ext_resource type="Texture2D" path="res://recursos/sprites/mono_termal.svg" id="25_mono"]
 [ext_resource type="Script" path="res://scripts/fondo_colinas.gd" id="80_colinas"]
 [ext_resource type="Script" path="res://scripts/decorar_terreno.gd" id="81_terreno_colinas"]
+[ext_resource type="Script" path="res://scripts/puerta_casa.gd" id="82_puerta_casa"]
+[ext_resource type="Script" path="res://scripts/trampilla_suelo.gd" id="83_trampilla"]
+[ext_resource type="PackedScene" path="res://escenas/interruptor.tscn" id="84_interruptor"]
+[ext_resource type="Texture2D" path="res://recursos/sprites/caja_madera.svg" id="85_caja_tex"]
+[ext_resource type="Script" path="res://scripts/prenda_recogible.gd" id="86_prenda"]
+[ext_resource type="PackedScene" path="res://escenas/londres/terreno_curvo.tscn" id="87_terreno_curvo"]
+[ext_resource type="Texture2D" path="res://assets/londres/arbol_ingles.svg" id="88_arbol"]
+[ext_resource type="Script" path="res://scripts/londres/ambiente_londres.gd" id="89_luces"]
+
+[sub_resource type="Curve2D" id="Curve2D_pueblo_izq"]
+_data = {
+"points": PackedVector2Array(0, 0, 120, 0, 0, 0, -120, 0, 120, 0, 1240, 0, -120, 0, 0, 0, 2480, 0)
+}
+point_count = 3
+
+[sub_resource type="Curve2D" id="Curve2D_pueblo_der"]
+_data = {
+"points": PackedVector2Array(0, 0, 120, 0, 0, 0, -120, 0, 0, 0, 640, 0)
+}
+point_count = 2
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_suelo"]
-size = Vector2(2400, 80)
+size = Vector2(2480, 80)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_suelo_der"]
+size = Vector2(640, 80)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sotano_suelo"]
+size = Vector2(560, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sotano_muro"]
+size = Vector2(40, 220)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_plat_pueblo"]
+size = Vector2(210, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_caja_pueblo"]
+size = Vector2(56, 56)
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_caja_pueblo"]
+friction = 0.55
+bounce = 0.1
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pared"]
-size = Vector2(40, 648)
+size = Vector2(40, 1240)
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_jugador"]
 radius = 22.0
@@ -52,20 +91,64 @@ size = Vector2(36, 28)
 [node name="Pueblo" type="Node2D"]
 
 [node name="Fondo" type="ColorRect" parent="."]
-offset_right = 2400.0
+z_index = -10
+offset_top = -1200.0
+offset_right = 3340.0
 offset_bottom = 648.0
 color = Color(0.858824, 0.945098, 0.992157, 1)
 
+[node name="SubterraneoFondo" type="ColorRect" parent="."]
+offset_left = -200.0
+offset_top = 648.0
+offset_right = 3340.0
+offset_bottom = 920.0
+color = Color(0.22, 0.16, 0.13, 1)
+
 [node name="Paisaje" type="Node2D" parent="."]
+z_index = -6
 script = ExtResource("80_colinas")
 estilo = "pueblo"
-ancho = 2400.0
+ancho = 3600.0
+alto = 1200.0
+
+[node name="ParallaxPueblo" type="Node2D" parent="."]
+z_index = -4
+
+[node name="ColinasPastel" type="Parallax2D" parent="ParallaxPueblo"]
+scroll_scale = Vector2(0.22, 0.85)
+repeat_size = Vector2(1800, 0)
+
+[node name="Silueta" type="Polygon2D" parent="ParallaxPueblo/ColinasPastel"]
+position = Vector2(0, 560)
+color = Color(0.56, 0.78, 0.52, 0.45)
+polygon = PackedVector2Array(0, 260, 0, -40, 320, -130, 740, -30, 1220, -150, 1800, -40, 1800, 260)
 
 [node name="Terreno" type="Node" parent="."]
 script = ExtResource("81_terreno_colinas")
 material = "hierba"
 
 [node name="Decoracion" type="Node2D" parent="."]
+
+[node name="Arbol1" type="Sprite2D" parent="Decoracion"]
+z_index = -1
+position = Vector2(260, 458)
+texture = ExtResource("88_arbol")
+
+[node name="Arbol2" type="Sprite2D" parent="Decoracion"]
+z_index = -1
+position = Vector2(720, 469)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("88_arbol")
+
+[node name="Arbol3" type="Sprite2D" parent="Decoracion"]
+z_index = -1
+position = Vector2(1260, 458)
+texture = ExtResource("88_arbol")
+
+[node name="Arbol4" type="Sprite2D" parent="Decoracion"]
+z_index = -1
+position = Vector2(2040, 458)
+texture = ExtResource("88_arbol")
 
 
 
@@ -109,18 +192,197 @@ texture = ExtResource("15_hierba")
 position = Vector2(1920, 558)
 texture = ExtResource("15_hierba")
 
+[node name="FondoSotano" type="ColorRect" parent="Decoracion"]
+offset_left = 2290.0
+offset_top = 568.0
+offset_right = 2850.0
+offset_bottom = 810.0
+color = Color(0.24, 0.19, 0.16, 1)
+
+[node name="PuertaCasaRoja" type="Area2D" parent="."]
+position = Vector2(460, 568)
+script = ExtResource("82_puerta_casa")
+escena_destino = "res://escenas/interior_casa_roja.tscn"
+punto_aparicion_destino = "PuntoEntradaCasaRoja"
+texto_indicador = "[E] Entrar Casa"
+
+[node name="PuertaCasaAmarilla" type="Area2D" parent="."]
+position = Vector2(1580, 568)
+script = ExtResource("82_puerta_casa")
+escena_destino = "res://escenas/interior_casa_amarilla.tscn"
+punto_aparicion_destino = "PuntoEntradaCasaAmarilla"
+texto_indicador = "[E] Entrar Almacén"
+
+[node name="PuntoDesdeCasaRoja" type="Marker2D" parent="."]
+position = Vector2(460, 525)
+
+[node name="PuntoDesdeCasaAmarilla" type="Marker2D" parent="."]
+position = Vector2(1580, 525)
+
+[node name="TerrenoCurvoIzq" parent="." instance=ExtResource("87_terreno_curvo")]
+position = Vector2(0, 568)
+curve = SubResource("Curve2D_pueblo_izq")
+profundidad = 180.0
+
+[node name="TerrenoCurvoDer" parent="." instance=ExtResource("87_terreno_curvo")]
+position = Vector2(2660, 568)
+curve = SubResource("Curve2D_pueblo_der")
+profundidad = 180.0
+
+[node name="AmbientePueblo" type="Node2D" parent="."]
+script = ExtResource("89_luces")
+
+[node name="LuzCasaRoja" type="PointLight2D" parent="AmbientePueblo"]
+position = Vector2(460, 460)
+color = Color(1, 0.88, 0.56, 1)
+energy = 0.75
+texture_scale = 2.0
+
+[node name="LuzCasaAzul" type="PointLight2D" parent="AmbientePueblo"]
+position = Vector2(960, 460)
+color = Color(1, 0.88, 0.56, 1)
+energy = 0.75
+texture_scale = 2.0
+
+[node name="LuzCasaAmarilla" type="PointLight2D" parent="AmbientePueblo"]
+position = Vector2(1580, 460)
+color = Color(1, 0.88, 0.56, 1)
+energy = 0.75
+texture_scale = 2.0
+
 [node name="Suelo" type="StaticBody2D" parent="."]
-position = Vector2(1200, 608)
+position = Vector2(1240, 608)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Suelo"]
 shape = SubResource("RectangleShape2D_suelo")
 
 [node name="Visual" type="ColorRect" parent="Suelo"]
-offset_left = -1200.0
+offset_left = -1240.0
 offset_top = -40.0
-offset_right = 1200.0
+offset_right = 1240.0
 offset_bottom = 40.0
 color = Color(0.470588, 0.721569, 0.443137, 1)
+
+[node name="SueloDerecho" type="StaticBody2D" parent="."]
+position = Vector2(2980, 608)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SueloDerecho"]
+shape = SubResource("RectangleShape2D_suelo_der")
+
+[node name="Visual" type="ColorRect" parent="SueloDerecho"]
+offset_left = -320.0
+offset_top = -40.0
+offset_right = 320.0
+offset_bottom = 40.0
+color = Color(0.470588, 0.721569, 0.443137, 1)
+
+[node name="SueloSotano" type="StaticBody2D" parent="."]
+position = Vector2(2570, 814)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SueloSotano"]
+shape = SubResource("RectangleShape2D_sotano_suelo")
+
+[node name="Visual" type="ColorRect" parent="SueloSotano"]
+offset_left = -280.0
+offset_top = -24.0
+offset_right = 280.0
+offset_bottom = 24.0
+color = Color(0.36, 0.28, 0.24, 1)
+
+[node name="MuroSotanoIzq" type="StaticBody2D" parent="."]
+position = Vector2(2270, 718)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MuroSotanoIzq"]
+shape = SubResource("RectangleShape2D_sotano_muro")
+
+[node name="MuroSotanoDer" type="StaticBody2D" parent="."]
+position = Vector2(2870, 718)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MuroSotanoDer"]
+shape = SubResource("RectangleShape2D_sotano_muro")
+
+[node name="PlatSalidaSotano" type="StaticBody2D" parent="."]
+position = Vector2(2410, 690)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlatSalidaSotano"]
+shape = SubResource("RectangleShape2D_plat_pueblo")
+one_way_collision = true
+
+[node name="Visual" type="ColorRect" parent="PlatSalidaSotano"]
+offset_left = -105.0
+offset_top = -12.0
+offset_right = 105.0
+offset_bottom = 12.0
+color = Color(0.54902, 0.352941, 0.196078, 1)
+
+[node name="PrendaSol" type="Area2D" parent="."]
+position = Vector2(2730, 745)
+script = ExtResource("86_prenda")
+categoria = "gafas"
+item_id = "sol"
+
+[node name="InterruptorSotano" parent="." instance=ExtResource("84_interruptor")]
+position = Vector2(2360, 568)
+solo_objetos_fisicos = true
+
+[node name="TrampillaSotano" type="Node2D" parent="."]
+position = Vector2(2570, 568)
+script = ExtResource("83_trampilla")
+ancho = 180.0
+interruptor_path = NodePath("../InterruptorSotano")
+
+[node name="PlatPueblo1" type="StaticBody2D" parent="."]
+position = Vector2(2820, 465)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlatPueblo1"]
+shape = SubResource("RectangleShape2D_plat_pueblo")
+one_way_collision = true
+
+[node name="Visual" type="ColorRect" parent="PlatPueblo1"]
+offset_left = -105.0
+offset_top = -12.0
+offset_right = 105.0
+offset_bottom = 12.0
+color = Color(0.54902, 0.352941, 0.196078, 1)
+
+[node name="PlatPueblo2" type="StaticBody2D" parent="."]
+position = Vector2(3080, 365)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlatPueblo2"]
+shape = SubResource("RectangleShape2D_plat_pueblo")
+one_way_collision = true
+
+[node name="Visual" type="ColorRect" parent="PlatPueblo2"]
+offset_left = -105.0
+offset_top = -12.0
+offset_right = 105.0
+offset_bottom = 12.0
+color = Color(0.54902, 0.352941, 0.196078, 1)
+
+[node name="PlatPueblo3" type="StaticBody2D" parent="."]
+position = Vector2(2820, 265)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlatPueblo3"]
+shape = SubResource("RectangleShape2D_plat_pueblo")
+one_way_collision = true
+
+[node name="Visual" type="ColorRect" parent="PlatPueblo3"]
+offset_left = -105.0
+offset_top = -12.0
+offset_right = 105.0
+offset_bottom = 12.0
+color = Color(0.54902, 0.352941, 0.196078, 1)
+
+[node name="CajaPueblo" type="RigidBody2D" parent="."]
+position = Vector2(3080, 315)
+mass = 1.4
+physics_material_override = SubResource("PhysicsMaterial_caja_pueblo")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CajaPueblo"]
+shape = SubResource("RectangleShape2D_caja_pueblo")
+
+[node name="Visual" type="Sprite2D" parent="CajaPueblo"]
+texture = ExtResource("85_caja_tex")
 
 [node name="ParedIzquierda" type="StaticBody2D" parent="."]
 position = Vector2(-20, 324)
@@ -129,13 +391,13 @@ position = Vector2(-20, 324)
 shape = SubResource("RectangleShape2D_pared")
 
 [node name="ParedDerecha" type="StaticBody2D" parent="."]
-position = Vector2(2420, 324)
+position = Vector2(3320, 324)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ParedDerecha"]
 shape = SubResource("RectangleShape2D_pared")
 
 [node name="Nube1" parent="." instance=ExtResource("2_nube_plat")]
-position = Vector2(310, 445)
+position = Vector2(310, 465)
 desplazamiento = Vector2(0, -45)
 velocidad = 1.6
 
@@ -569,7 +831,9 @@ position = Vector2(2020, 520)
 [node name="Jugador" type="CharacterBody2D" parent="."]
 position = Vector2(160, 520)
 script = ExtResource("1_jugador")
-camara_limite_derecho = 2400
+camara_limite_superior = -1200
+camara_limite_derecho = 3300
+camara_limite_inferior = 880
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Jugador"]
 shape = SubResource("CapsuleShape2D_jugador")
@@ -628,12 +892,13 @@ stream = ExtResource("16_salto")
 stream = ExtResource("17_patada")
 
 [node name="Camera2D" type="Camera2D" parent="Jugador"]
+offset = Vector2(0, -140)
+zoom = Vector2(0.72, 0.72)
 limit_left = 0
-limit_top = 0
-limit_right = 2400
-limit_bottom = 648
-position_smoothing_enabled = true
-position_smoothing_speed = 7.0
+limit_top = -1200
+limit_right = 3300
+limit_bottom = 880
+position_smoothing_enabled = false
 
 [node name="FiestaPueblo" type="Node2D" parent="."]
 visible = false

@@ -1,4 +1,4 @@
-[gd_scene load_steps=29 format=3]
+[gd_scene load_steps=46 format=3]
 
 [ext_resource type="Script" path="res://scripts/jugador.gd" id="1_jugador"]
 [ext_resource type="PackedScene" path="res://escenas/puerta_transicion.tscn" id="2_transicion"]
@@ -34,6 +34,28 @@
 [ext_resource type="Texture2D" path="res://recursos/sprites/plataforma_madera.svg" id="31_plataforma"]
 [ext_resource type="Texture2D" path="res://recursos/sprites/colinas_japon.svg" id="32_colinas"]
 [ext_resource type="Texture2D" path="res://recursos/sprites/saco_arena.svg" id="31_saco"]
+[ext_resource type="Script" path="res://scripts/canon_lanzador.gd" id="33_canon"]
+[ext_resource type="PackedScene" path="res://escenas/londres/terreno_curvo.tscn" id="34_terreno_curvo"]
+[ext_resource type="Script" path="res://scripts/londres/ambiente_londres.gd" id="35_luces"]
+
+[sub_resource type="Curve2D" id="Curve2D_japon"]
+_data = {
+"points": PackedVector2Array(0, 0, 140, 0, 0, 0, -140, 0, 140, 0, 2800, 0, -140, 0, 0, 0, 5600, 0)
+}
+point_count = 3
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_sakura"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(1100, 20, 1)
+direction = Vector3(-0.35, 1, 0)
+spread = 15.0
+initial_velocity_min = 60.0
+initial_velocity_max = 120.0
+gravity = Vector3(0, 18, 0)
+scale_min = 3.0
+scale_max = 6.0
+color = Color(1, 0.72, 0.84, 0.8)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_suelo"]
 size = Vector2(5600, 80)
@@ -72,11 +94,24 @@ size = Vector2(220, 24)
 [node name="NivelJapon" type="Node2D"]
 
 [node name="Fondo" type="ColorRect" parent="."]
+z_index = -10
 offset_left = -900.0
-offset_top = -480.0
+offset_top = -1500.0
 offset_right = 5600.0
-offset_bottom = 648.0
+offset_bottom = 900.0
 color = Color(0.992157, 0.894118, 0.917647, 1)
+
+[node name="ParallaxJapon" type="Node2D" parent="."]
+z_index = -4
+
+[node name="ColinasPastel" type="Parallax2D" parent="ParallaxJapon"]
+scroll_scale = Vector2(0.2, 0.85)
+repeat_size = Vector2(2000, 0)
+
+[node name="Silueta" type="Polygon2D" parent="ParallaxJapon/ColinasPastel"]
+position = Vector2(0, 560)
+color = Color(0.76, 0.56, 0.68, 0.4)
+polygon = PackedVector2Array(0, 280, 0, -40, 380, -140, 820, -30, 1340, -180, 2000, -40, 2000, 280)
 
 [node name="FondoLejano" type="Parallax2D" parent="."]
 scroll_scale = Vector2(0.3, 1)
@@ -149,8 +184,18 @@ scale = Vector2(1.3, 1.3)
 texture = ExtResource("9_sakura")
 
 [node name="Bambu5" type="Sprite2D" parent="Decoracion"]
-position = Vector2(1180, 470)
+position = Vector2(1090, 470)
 texture = ExtResource("21_bambu")
+
+[node name="VolcanCuerpo" type="Polygon2D" parent="Decoracion"]
+z_index = -1
+color = Color(0.321569, 0.258824, 0.301961, 1)
+polygon = PackedVector2Array(1540, 568, 1710, -240, 2070, -240, 2240, 568)
+
+[node name="VolcanLavaBoca" type="Polygon2D" parent="Decoracion"]
+z_index = -1
+color = Color(0.901961, 0.223529, 0.27451, 1)
+polygon = PackedVector2Array(1725, -240, 2055, -240, 2030, -205, 1750, -205)
 
 [node name="FarolPiedra5" type="Sprite2D" parent="Decoracion"]
 scale = Vector2(1.2, 1.2)
@@ -195,6 +240,33 @@ texture = ExtResource("23_nobori")
 position = Vector2(5560, 520)
 texture = ExtResource("27_piedra")
 
+[node name="TerrenoJapon" parent="." instance=ExtResource("34_terreno_curvo")]
+position = Vector2(0, 568)
+curve = SubResource("Curve2D_japon")
+estilo = "japon"
+profundidad = 240.0
+
+[node name="AmbienteJapon" type="Node2D" parent="."]
+script = ExtResource("35_luces")
+
+[node name="LuzTorii" type="PointLight2D" parent="AmbienteJapon"]
+position = Vector2(210, 440)
+color = Color(1, 0.82, 0.6, 1)
+energy = 0.75
+texture_scale = 2.0
+
+[node name="LuzDojo" type="PointLight2D" parent="AmbienteJapon"]
+position = Vector2(1800, 420)
+color = Color(1, 0.86, 0.56, 1)
+energy = 0.8
+texture_scale = 2.2
+
+[node name="LuzTermas" type="PointLight2D" parent="AmbienteJapon"]
+position = Vector2(3900, 440)
+color = Color(1, 0.82, 0.52, 1)
+energy = 0.8
+texture_scale = 2.2
+
 [node name="Suelo" type="StaticBody2D" parent="."]
 position = Vector2(2800, 608)
 
@@ -202,11 +274,23 @@ position = Vector2(2800, 608)
 shape = SubResource("RectangleShape2D_suelo")
 
 [node name="Visual" type="ColorRect" parent="Suelo"]
+visible = false
 offset_left = -3400.0
-offset_top = -60.0
+offset_top = -40.0
 offset_right = 2800.0
-offset_bottom = 60.0
+offset_bottom = 40.0
 color = Color(0.42, 0.29, 0.2, 1)
+
+[node name="CanonVolcan" type="Area2D" parent="."]
+position = Vector2(1380, 568)
+script = ExtResource("33_canon")
+velocidad_lanzamiento = Vector2(320, -1420)
+tiempo_carga = 0.45
+tiempo_control_bloqueado = 0.75
+texto_indicador = "[E] ¡Lanzarse al volcán!"
+
+[node name="PuntoDesdeVolcan" type="Marker2D" parent="."]
+position = Vector2(1260, 520)
 
 [node name="ParedIzquierda" type="StaticBody2D" parent="."]
 position = Vector2(-20, 100)
@@ -221,7 +305,7 @@ position = Vector2(5620, 100)
 shape = SubResource("RectangleShape2D_pared")
 
 [node name="Vapor1" parent="." instance=ExtResource("3_vapor")]
-position = Vector2(680, 440)
+position = Vector2(680, 415)
 
 [node name="PlataformaVolcan1" type="StaticBody2D" parent="."]
 position = Vector2(880, 230)
@@ -262,6 +346,7 @@ position = Vector2(1380, -30)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PlataformaVolcan2"]
 shape = SubResource("RectangleShape2D_plat")
+one_way_collision = true
 
 [node name="Visual" type="Sprite2D" parent="PlataformaVolcan2"]
 position = Vector2(0, 0)
@@ -281,6 +366,15 @@ shape = SubResource("RectangleShape2D_plat_cima")
 position = Vector2(0, 0)
 scale = Vector2(1.38, 1.07)
 texture = ExtResource("31_plataforma")
+
+[node name="PortalVolcan" parent="." instance=ExtResource("2_transicion")]
+position = Vector2(1800, -256)
+escena_destino = "res://escenas/interior_volcan.tscn"
+punto_aparicion_destino = "PuntoEntradaVolcan"
+requerir_tecla = true
+texto_indicador = "[E] Entrar al volcán"
+color_aura = Color(0.901961, 0.223529, 0.27451, 1)
+color_secundario = Color(1, 0.819608, 0.4, 1)
 
 [node name="PiezaBrillante4" type="Area2D" parent="."]
 position = Vector2(1940, -295)
@@ -558,13 +652,14 @@ texture = ExtResource("26_diana")
 stream = ExtResource("29_campana")
 
 [node name="MaestroKarate" parent="." instance=ExtResource("18_maestro")]
-position = Vector2(3400, 578)
+position = Vector2(3400, 568)
 
 [node name="Jugador" type="CharacterBody2D" parent="."]
 position = Vector2(245, 520)
 script = ExtResource("1_jugador")
-camara_limite_superior = -450
+camara_limite_superior = -1500
 camara_limite_derecho = 5600
+camara_limite_inferior = 800
 nombre_zona = "Japón"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Jugador"]
@@ -623,13 +718,22 @@ stream = ExtResource("14_salto")
 [node name="SonidoPatada" type="AudioStreamPlayer" parent="Jugador"]
 stream = ExtResource("15_patada")
 
+[node name="Sakura" type="GPUParticles2D" parent="Jugador"]
+z_index = 5
+position = Vector2(0, -560)
+amount = 65
+lifetime = 4.0
+visibility_rect = Rect2(-1200, 0, 2400, 1200)
+process_material = SubResource("ParticleProcessMaterial_sakura")
+
 [node name="Camera2D" type="Camera2D" parent="Jugador"]
+offset = Vector2(0, -180)
+zoom = Vector2(0.72, 0.72)
 limit_left = 0
-limit_top = -450
+limit_top = -1500
 limit_right = 5600
-limit_bottom = 648
-position_smoothing_enabled = true
-position_smoothing_speed = 7.0
+limit_bottom = 800
+position_smoothing_enabled = false
 
 
 [node name="Dojo" type="Sprite2D" parent="Decoracion"]
@@ -680,7 +784,7 @@ texture = ExtResource("21_bambu")
 
 [node name="FarolPiedra1" type="Sprite2D" parent="Decoracion"]
 scale = Vector2(1.3, 1.3)
-position = Vector2(2700, 477)
+position = Vector2(2820, 477)
 texture = ExtResource("22_farol_piedra")
 
 [node name="FarolPiedra2" type="Sprite2D" parent="Decoracion"]

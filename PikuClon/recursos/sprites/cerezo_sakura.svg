@@ -1,7 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="140" height="180" viewBox="0 0 140 180">
-  <path d="M64 180 L66 86 L46 58 L54 54 L70 76 L86 52 L94 58 L76 88 L78 180 Z" fill="#5C3A21" stroke="#1D1E26" stroke-width="2.5"/>
-  <circle cx="42" cy="54" r="28" fill="#FF8FA3"/>
-  <circle cx="96" cy="56" r="26" fill="#FF8FA3"/>
-  <circle cx="70" cy="34" r="32" fill="#FFB3C1"/>
-  <circle cx="60" cy="48" r="20" fill="#FFC2D1"/>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M63 178 L65 86 L46 58 L54 54 L70 76 L86 52 L94 58 L77 88 L79 178 Z" fill="#6E4428" stroke="#3D2212" stroke-width="2.2"/>
+    <circle cx="42" cy="54" r="27" fill="#FF8FA3" stroke="#B5455C" stroke-width="2.2"/>
+    <circle cx="96" cy="56" r="25" fill="#FF8FA3" stroke="#B5455C" stroke-width="2.2"/>
+    <circle cx="70" cy="34" r="31" fill="#FFB3C1" stroke="#B5455C" stroke-width="2.2"/>
+    <path d="M22 64 Q42 79 62 66 Q45 73 22 64 Z" fill="#E36880"/>
+    <path d="M78 66 Q96 79 114 66 Q97 73 78 66 Z" fill="#E36880"/>
+    <circle cx="60" cy="38" r="18" fill="#FFD1DA"/>
+    <circle cx="48" cy="24" r="5" fill="#FFF0F3"/>
+  </g>
 </svg>

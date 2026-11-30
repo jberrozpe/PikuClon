@@ -25,6 +25,8 @@ var _tiempo: float = 0.0
 var _aura: Node2D
 var _aura_interior: Node2D
 var _nucleo: Polygon2D
+var _nucleo_interior: Polygon2D
+var _borde: Line2D
 var _halo: Polygon2D
 var _chispas: Array[Polygon2D] = []
 var _base: Polygon2D
@@ -44,6 +46,10 @@ func _ready() -> void:
 	body_exited.connect(_on_body_exited)
 	await get_tree().create_timer(0.35).timeout
 	_puede_activar = true
+	for cuerpo in get_overlapping_bodies():
+		if cuerpo is CharacterBody2D:
+			_on_body_entered(cuerpo)
+			break
 
 
 func _process(delta: float) -> void:
@@ -88,25 +94,25 @@ func _construir_portal() -> void:
 	_nucleo.z_index = 3
 	add_child(_nucleo)
 
-	var nucleo_interior := Polygon2D.new()
-	nucleo_interior.name = "NucleoInterior"
-	nucleo_interior.polygon = _oval(24.0, 48.0)
-	nucleo_interior.color = Color(1, 1, 1, 0.55)
-	nucleo_interior.position.y = CENTRO_Y
-	nucleo_interior.z_index = 4
-	add_child(nucleo_interior)
+	_nucleo_interior = Polygon2D.new()
+	_nucleo_interior.name = "NucleoInterior"
+	_nucleo_interior.polygon = _oval(24.0, 48.0)
+	_nucleo_interior.color = Color(1, 1, 1, 0.55)
+	_nucleo_interior.position.y = CENTRO_Y
+	_nucleo_interior.z_index = 4
+	add_child(_nucleo_interior)
 
-	var borde := Line2D.new()
-	borde.name = "Borde"
-	borde.width = 3.5
-	borde.default_color = Color(1, 1, 1, 0.85)
-	borde.closed = true
+	_borde = Line2D.new()
+	_borde.name = "Borde"
+	_borde.width = 3.5
+	_borde.default_color = Color(1, 1, 1, 0.85)
+	_borde.closed = true
 	for i in range(32):
 		var angulo := TAU * float(i) / 32.0
-		borde.add_point(Vector2(cos(angulo) * 44.0, sin(angulo) * 80.0))
-	borde.position.y = CENTRO_Y
-	borde.z_index = 5
-	add_child(borde)
+		_borde.add_point(Vector2(cos(angulo) * 44.0, sin(angulo) * 80.0))
+	_borde.position.y = CENTRO_Y
+	_borde.z_index = 5
+	add_child(_borde)
 
 	_aura = Node2D.new()
 	_aura.name = "AuraExterior"
@@ -182,7 +188,7 @@ func _bandera_ok() -> bool:
 func _mostrar_bloqueado() -> void:
 	# Mientras está sellado, el portal queda oculto tras la puerta de piedra.
 	indicador.text = "Sellado · usa el grito"
-	for nodo in [_halo, _nucleo, _aura, _aura_interior, _base]:
+	for nodo in [_halo, _nucleo, _nucleo_interior, _borde, _aura, _aura_interior, _base]:
 		if nodo is CanvasItem:
 			(nodo as CanvasItem).visible = false
 	for chispa in _chispas:
@@ -192,7 +198,7 @@ func _mostrar_bloqueado() -> void:
 func _desbloquear() -> void:
 	_bloqueado = false
 	indicador.text = texto_indicador
-	for nodo in [_halo, _nucleo, _aura, _aura_interior, _base]:
+	for nodo in [_halo, _nucleo, _nucleo_interior, _borde, _aura, _aura_interior, _base]:
 		if nodo is CanvasItem:
 			(nodo as CanvasItem).visible = true
 	for chispa in _chispas:
@@ -202,9 +208,10 @@ func _desbloquear() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not requerir_tecla or not _jugador_dentro or not _puede_activar:
+	if not requerir_tecla or not _jugador_dentro or not _puede_activar or GameState.dialogo_abierto:
 		return
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_E:
+		get_viewport().set_input_as_handled()
 		_activar()
 
 
@@ -244,4 +251,6 @@ func _activar() -> void:
 	tw.tween_property(self, "scale", Vector2(1.25, 1.25), 0.35).set_ease(Tween.EASE_OUT)
 	tw.tween_property(_nucleo, "modulate", Color(1, 1, 1, 1), 0.3)
 	await tw.finished
+	if not is_inside_tree():
+		return
 	GameState.ir_a_escena(escena_destino, punto_aparicion_destino)

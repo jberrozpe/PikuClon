@@ -1,10 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="76" height="130" viewBox="0 0 76 130">
-  <rect x="8" y="14" width="60" height="114" rx="4" fill="#D90429" stroke="#1D1E26" stroke-width="3"/>
-  <path d="M8 18 C8 4, 68 4, 68 18 Z" fill="#D90429" stroke="#1D1E26" stroke-width="3"/>
-  <rect x="28" y="8" width="20" height="6" rx="2" fill="#FFD166"/>
-  <rect x="16" y="28" width="44" height="58" rx="2" fill="#E8F4F8" stroke="#1D1E26" stroke-width="2"/>
-  <line x1="38" y1="28" x2="38" y2="86" stroke="#D90429" stroke-width="3"/>
-  <line x1="16" y1="48" x2="60" y2="48" stroke="#D90429" stroke-width="3"/>
-  <line x1="16" y1="68" x2="60" y2="68" stroke="#D90429" stroke-width="3"/>
-  <rect x="18" y="94" width="40" height="26" rx="2" fill="#B50322"/>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <rect x="8" y="14" width="60" height="114" rx="4" fill="#D92638" stroke="#7D0E1B" stroke-width="2.2"/>
+    <rect x="57" y="16" width="9" height="110" fill="#AD1827"/>
+    <path d="M8 18 C8 4 68 4 68 18 Z" fill="#E63946" stroke="#7D0E1B" stroke-width="2.2"/>
+    <rect x="26" y="8" width="24" height="6" rx="2" fill="#FFD166" stroke="#A87414" stroke-width="1.6"/>
+    <rect x="16" y="28" width="44" height="58" rx="3" fill="#E8F4F8" stroke="#5A839C" stroke-width="2.0"/>
+    <line x1="21" y1="74" x2="48" y2="38" stroke="#FFFFFF" stroke-width="2.6"/>
+    <line x1="38" y1="28" x2="38" y2="86" stroke="#D92638" stroke-width="2.8"/>
+    <line x1="16" y1="48" x2="60" y2="48" stroke="#D92638" stroke-width="2.8"/>
+    <line x1="16" y1="68" x2="60" y2="68" stroke="#D92638" stroke-width="2.8"/>
+    <rect x="18" y="94" width="40" height="26" rx="3" fill="#A81826" stroke="#7D0E1B" stroke-width="1.8"/>
+  </g>
 </svg>

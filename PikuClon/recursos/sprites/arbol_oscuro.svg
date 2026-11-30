@@ -1,6 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="120" height="220" viewBox="0 0 120 220">
-  <rect x="48" y="156" width="24" height="64" rx="4" fill="#4A3525" stroke="#1D1E26" stroke-width="2.5"/>
-  <polygon points="60,8 106,86 14,86" fill="#1B4332" stroke="#1D1E26" stroke-width="2.5" stroke-linejoin="round"/>
-  <polygon points="60,52 112,130 8,130" fill="#234E3C" stroke="#1D1E26" stroke-width="2.5" stroke-linejoin="round"/>
-  <polygon points="60,96 116,174 4,174" fill="#1B4332" stroke="#1D1E26" stroke-width="2.5" stroke-linejoin="round"/>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <rect x="48" y="156" width="24" height="62" rx="4" fill="#6E472B" stroke="#3B2314" stroke-width="2.2"/>
+    <rect x="62" y="160" width="8" height="56" fill="#52321D"/>
+    <polygon points="60,96 116,174 4,174" fill="#234E3C" stroke="#132B20" stroke-width="2.2"/>
+    <polygon points="60,99 112,172 72,172" fill="#18382B"/>
+    <polygon points="60,52 110,130 10,130" fill="#2E6040" stroke="#132B20" stroke-width="2.2"/>
+    <polygon points="60,55 106,128 68,128" fill="#1F452E"/>
+    <polygon points="60,8 102,86 18,86" fill="#3C7A52" stroke="#132B20" stroke-width="2.2"/>
+    <polygon points="60,11 98,84 66,84" fill="#2A593A"/>
+    <line x1="28" y1="76" x2="55" y2="22" stroke="#64A87B" stroke-width="2.4"/>
+  </g>
 </svg>

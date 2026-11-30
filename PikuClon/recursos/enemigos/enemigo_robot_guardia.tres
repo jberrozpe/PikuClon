@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="PerfilEnemigo" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ia/perfil_enemigo.gd" id="1_perfil"]
+
+[resource]
+script = ExtResource("1_perfil")
+nombre = "Guardia Robot"
+vida_maxima = 2
+color_cuerpo = Color(0.247059, 0.533333, 0.772549, 1)
+velocidad_patrulla = 85.0
+velocidad_persecucion = 150.0
+velocidad_embestida = 360.0
+rango_deteccion = 320.0
+rango_embestida = 175.0
+tiempo_aviso_embestida = 0.35
+duracion_embestida = 0.45
+duracion_aturdido = 1.2
+fuerza_empuje_jugador = 340.0
+quita_vida = false
+vulnerable_a_patada = true
+vulnerable_a_hielo = true
+clave_mision_derrota = "guardia_robot"

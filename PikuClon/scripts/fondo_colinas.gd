@@ -106,30 +106,30 @@ var _destino_sol: Parallax2D
 func _sol() -> void:
 	if _destino_sol == null:
 		return
-	var gradiente := Gradient.new()
-	var tono := Color("fff3c4") if estilo == "pueblo" else Color("f7fbff")
-	gradiente.set_color(0, Color(tono.r, tono.g, tono.b, 0.9))
-	gradiente.set_color(1, Color(tono.r, tono.g, tono.b, 0.0))
-	var tex := GradientTexture2D.new()
-	tex.gradient = gradiente
-	tex.fill = GradientTexture2D.FILL_RADIAL
-	tex.fill_from = Vector2(0.5, 0.5)
-	tex.fill_to = Vector2(1.0, 0.5)
-	tex.width = 256
-	tex.height = 256
-	var halo := Sprite2D.new()
-	halo.texture = tex
-	halo.position = Vector2(2100, 150)
-	halo.scale = Vector2(2.2, 2.2)
-	var mat := CanvasItemMaterial.new()
-	mat.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
-	halo.material = mat
-	_destino_sol.add_child(halo)
+	var tono_halo := Color("ffe699") if estilo == "pueblo" else Color("e0f1ff")
+	var halo_ext := Polygon2D.new()
+	halo_ext.polygon = _circulo(108.0, 36)
+	halo_ext.color = Color(tono_halo.r, tono_halo.g, tono_halo.b, 0.35)
+	halo_ext.position = Vector2(2100, 150)
+	_destino_sol.add_child(halo_ext)
+
+	var halo_med := Polygon2D.new()
+	halo_med.polygon = _circulo(76.0, 32)
+	halo_med.color = Color(tono_halo.r, tono_halo.g, tono_halo.b, 0.55)
+	halo_med.position = Vector2(2100, 150)
+	_destino_sol.add_child(halo_med)
+
 	var disco := Polygon2D.new()
 	disco.polygon = _circulo(52.0, 32)
 	disco.color = Color("fff6d0") if estilo == "pueblo" else Color("ffffff")
 	disco.position = Vector2(2100, 150)
 	_destino_sol.add_child(disco)
+
+	var brillo := Polygon2D.new()
+	brillo.polygon = _circulo(32.0, 24)
+	brillo.color = Color(1.0, 1.0, 1.0, 0.6)
+	brillo.position = Vector2(2092, 142)
+	_destino_sol.add_child(brillo)
 
 
 func _colinas(factor: float, base_y: float, alto_colina: float, color: Color,
@@ -196,6 +196,13 @@ func _nubes() -> void:
 		])
 		base.color = Color(1, 1, 1, 0.9)
 		nube.add_child(base)
+		var sombra_nube := Polygon2D.new()
+		sombra_nube.polygon = PackedVector2Array([
+			Vector2(cx - r * 1.45, cy + r * 0.55), Vector2(cx + r * 1.45, cy + r * 0.55),
+			Vector2(cx + r * 1.45, cy + r * 0.42), Vector2(cx - r * 1.45, cy + r * 0.42),
+		])
+		sombra_nube.color = Color("d8ebf7")
+		nube.add_child(sombra_nube)
 
 
 func _circulo(radio: float, lados: int) -> PackedVector2Array:

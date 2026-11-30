@@ -1,4 +1,4 @@
-[gd_scene load_steps=28 format=3]
+[gd_scene load_steps=50 format=3]
 
 
 
@@ -40,6 +40,27 @@
 [ext_resource type="Texture2D" path="res://recursos/sprites/sello_dorado.svg" id="95_sello"]
 [ext_resource type="Script" path="res://scripts/sello_dorado.gd" id="96_sello_gd"]
 [ext_resource type="Script" path="res://scripts/jarron_rompible.gd" id="97_jarron_roto"]
+[ext_resource type="PackedScene" path="res://escenas/londres/terreno_curvo.tscn" id="98_terreno_curvo"]
+[ext_resource type="Script" path="res://scripts/londres/ambiente_londres.gd" id="99_luces"]
+
+[sub_resource type="Curve2D" id="Curve2D_arabia"]
+_data = {
+"points": PackedVector2Array(0, 0, 140, 0, 0, 0, -140, 0, 140, 0, 3800, 0, -140, 0, 0, 0, 7600, 0)
+}
+point_count = 3
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_arena"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(1100, 260, 1)
+direction = Vector3(-1, 0.15, 0)
+spread = 10.0
+initial_velocity_min = 90.0
+initial_velocity_max = 180.0
+gravity = Vector3(0, 12, 0)
+scale_min = 2.0
+scale_max = 4.5
+color = Color(0.98, 0.85, 0.56, 0.48)
 
 [sub_resource type="RectangleShape2D" id="shape_7"]
 size = Vector2(7600, 80)
@@ -96,14 +117,28 @@ radius = 24.0
 [node name="NivelArabia" type="Node2D"]
 
 [node name="Fondo" type="ColorRect" parent="."]
+z_index = -10
 offset_left = -200.0
-offset_top = -520.0
-offset_right = 5600.0
-offset_bottom = 700.0
+offset_top = -1500.0
+offset_right = 7800.0
+offset_bottom = 900.0
 color = Color(1, 0.9, 0.7, 1)
 
 [node name="Paisaje" type="Node2D" parent="."]
+z_index = -6
 script = ExtResource("1_paisajegd")
+
+[node name="ParallaxArabia" type="Node2D" parent="."]
+z_index = -4
+
+[node name="DunasPastel" type="Parallax2D" parent="ParallaxArabia"]
+scroll_scale = Vector2(0.22, 0.85)
+repeat_size = Vector2(2000, 0)
+
+[node name="Silueta" type="Polygon2D" parent="ParallaxArabia/DunasPastel"]
+position = Vector2(0, 540)
+color = Color(0.88, 0.68, 0.42, 0.48)
+polygon = PackedVector2Array(0, 280, 0, -30, 360, -110, 780, -25, 1280, -135, 1740, -45, 2000, -30, 2000, 280)
 estilo = "arabia"
 ancho = 7600.0
 sol_x = 3800.0
@@ -409,9 +444,9 @@ texture = ExtResource("32_formacion")
 scale = Vector2(0.75, 0.75)
 
 [node name="CamelloBebe" type="Sprite2D" parent="Decoracion"]
-position = Vector2(1560, 486)
+position = Vector2(1560, 500)
 texture = ExtResource("31_camello_det")
-scale = Vector2(0.7, 0.7)
+scale = Vector2(0.56, 0.56)
 script = ExtResource("91_camello_pasea")
 velocidad = 12.0
 recorrido = 150.0
@@ -459,6 +494,27 @@ shape = SubResource("shape_moneda_sello")
 [node name="Visual" type="Sprite2D" parent="Sello3"]
 texture = ExtResource("95_sello")
 
+[node name="TerrenoArabia" parent="." instance=ExtResource("98_terreno_curvo")]
+position = Vector2(0, 544)
+curve = SubResource("Curve2D_arabia")
+estilo = "arena"
+profundidad = 260.0
+
+[node name="AmbienteArabia" type="Node2D" parent="."]
+script = ExtResource("99_luces")
+
+[node name="LuzOasis1" type="PointLight2D" parent="AmbienteArabia"]
+position = Vector2(900, 380)
+color = Color(1, 0.88, 0.56, 1)
+energy = 0.75
+texture_scale = 2.6
+
+[node name="LuzPiramide" type="PointLight2D" parent="AmbienteArabia"]
+position = Vector2(3600, 360)
+color = Color(1, 0.88, 0.56, 1)
+energy = 0.75
+texture_scale = 2.6
+
 [node name="Suelo" type="StaticBody2D" parent="."]
 position = Vector2(3800, 584)
 
@@ -466,6 +522,7 @@ position = Vector2(3800, 584)
 shape = SubResource("shape_7")
 
 [node name="Visual" type="ColorRect" parent="Suelo"]
+visible = false
 offset_left = -3800
 offset_top = -40
 offset_right = 3800
@@ -485,7 +542,7 @@ position = Vector2(7620, 100)
 shape = SubResource("shape_9")
 
 [node name="ArenaMovediza1" type="Area2D" parent="."]
-position = Vector2(1100, 568.0)
+position = Vector2(1100, 544.0)
 script = ExtResource("11_arenamovediz")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ArenaMovediza1"]
@@ -497,7 +554,7 @@ position = Vector2(0, -34)
 texture = ExtResource("10_arenamovediz")
 
 [node name="ArenaMovediza2" type="Area2D" parent="."]
-position = Vector2(2650, 568.0)
+position = Vector2(2650, 544.0)
 script = ExtResource("11_arenamovediz")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ArenaMovediza2"]
@@ -512,18 +569,18 @@ texture = ExtResource("10_arenamovediz")
 position = Vector2(620, 544.0)
 
 [node name="EntradaCueva" type="Sprite2D" parent="Decoracion"]
-position = Vector2(5000, 407.0)
+position = Vector2(5000, 383.0)
 texture = ExtResource("15_entradacueva")
 scale = Vector2(1.15, 1.15)
 
 [node name="PortalCueva" parent="." instance=ExtResource("16_puertatransi")]
-position = Vector2(5000, 568.0)
+position = Vector2(5000, 544.0)
 escena_destino = "res://escenas/cueva_ali.tscn"
 punto_aparicion_destino = ""
 requiere_bandera = "cueva_abierta"
 
 [node name="PuertaCueva" type="StaticBody2D" parent="."]
-position = Vector2(5000, 568.0)
+position = Vector2(5000, 544.0)
 script = ExtResource("18_destruiblegr")
 color_trozos = Color(0.71, 0.44, 0.29, 1)
 bandera = "cueva_abierta"
@@ -543,19 +600,19 @@ texture = ExtResource("17_puertapiedra")
 stream = ExtResource("19_piedrawav")
 
 [node name="PuntoDesdeCueva" type="Marker2D" parent="."]
-position = Vector2(4870, 550)
+position = Vector2(4870, 500)
 
 [node name="PortalPueblo" parent="." instance=ExtResource("16_puertatransi")]
-position = Vector2(105, 568.0)
+position = Vector2(105, 544.0)
 escena_destino = "res://escenas/pueblo.tscn"
 punto_aparicion_destino = "PuntoDesdeViaje"
 
 [node name="Jugador" type="CharacterBody2D" parent="."]
 position = Vector2(220, 520)
 script = ExtResource("1_jugador")
-camara_limite_inferior = 648
+camara_limite_inferior = 800
 camara_limite_izquierdo = 0
-camara_limite_superior = -450
+camara_limite_superior = -1500
 camara_limite_derecho = 7600
 nombre_zona = "Arabia"
 
@@ -615,13 +672,22 @@ stream = ExtResource("14_salto")
 [node name="SonidoPatada" type="AudioStreamPlayer" parent="Jugador"]
 stream = ExtResource("15_patada")
 
+[node name="PolvoArena" type="GPUParticles2D" parent="Jugador"]
+z_index = 5
+position = Vector2(0, -160)
+amount = 65
+lifetime = 3.0
+visibility_rect = Rect2(-1200, -400, 2400, 800)
+process_material = SubResource("ParticleProcessMaterial_arena")
+
 [node name="Camera2D" type="Camera2D" parent="Jugador"]
+offset = Vector2(0, -180)
+zoom = Vector2(0.72, 0.72)
 limit_left = 0
-limit_top = -450
-limit_right = 5400
-limit_bottom = 648
-position_smoothing_enabled = true
-position_smoothing_speed = 7.0
+limit_top = -1500
+limit_right = 7600
+limit_bottom = 800
+position_smoothing_enabled = false
 
 [node name="Terreno" type="Node" parent="."]
 script = ExtResource("21_decorarterre")

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <defs>
+    <linearGradient id="mantGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFF07C"/>
+      <stop offset="100%" stop-color="#F4B942"/>
+    </linearGradient>
+  </defs>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="24" cy="24" r="21" fill="#FFE066" opacity="0.35"/>
+    <polygon points="7,24 19,14 41,20 29,30" fill="#FFF7A8" stroke="#1D1E26" stroke-width="2.6"/>
+    <polygon points="7,24 29,30 29,40 7,34" fill="url(#mantGrad)" stroke="#1D1E26" stroke-width="2.6"/>
+    <polygon points="29,30 41,20 41,30 29,40" fill="#E09F3E" stroke="#1D1E26" stroke-width="2.6"/>
+    <path d="M36 9 L37.5 5 L39 9 L43 10.5 L39 12 L37.5 16 L36 12 L32 10.5 Z" fill="#FFFFFF" stroke="#1D1E26" stroke-width="1"/>
+  </g>
+</svg>

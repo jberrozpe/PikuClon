@@ -5,6 +5,10 @@ extends Node2D
 @export_multiline var dialogo_estrella_recogida: String = "¡Muchas gracias por traerme la estrella! ¡Eres un héroe!"
 @export_multiline var dialogo_completado: String = "¡Gracias otra vez por tu ayuda, amigo!"
 
+@export_group("Sistema Modular (Fase 2)")
+@export var mision_modular: MisionData
+@export var secuencia_dialogo: SecuenciaDialogoData
+
 var _jugador_cerca: bool = false
 var _tiempo: float = 0.0
 
@@ -24,6 +28,10 @@ func _ready() -> void:
 	GameState.dialogo_abierto = false
 	zona_interaccion.body_entered.connect(_on_body_entered)
 	zona_interaccion.body_exited.connect(_on_body_exited)
+	if mision_modular != null:
+		var gestor := GestorMisiones.obtener(get_tree())
+		if gestor != null:
+			gestor.registrar_mision(mision_modular)
 
 
 func _process(delta: float) -> void:
@@ -34,11 +42,19 @@ func _process(delta: float) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if not _jugador_cerca:
 		return
+	if GameState.dialogo_abierto and (mision_modular != null or secuencia_dialogo != null):
+		return
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_E:
+		if mision_modular != null or secuencia_dialogo != null:
+			get_viewport().set_input_as_handled()
 		_alternar_dialogo()
 
 
 func _alternar_dialogo() -> void:
+	if mision_modular != null or secuencia_dialogo != null:
+		_reproducir_dialogo_modular()
+		return
+
 	if bocadillo.visible:
 		bocadillo.visible = false
 		GameState.dialogo_abierto = false
@@ -76,3 +92,30 @@ func _on_body_exited(body: Node2D) -> void:
 		indicador.visible = false
 		bocadillo.visible = false
 		GameState.dialogo_abierto = false
+
+
+func _reproducir_dialogo_modular() -> void:
+	var director := DirectorCinematica.obtener_o_crear(get_tree())
+	if director == null or director.esta_activa():
+		return
+	var seq := secuencia_dialogo
+	if mision_modular != null:
+		var gestor := GestorMisiones.obtener(get_tree())
+		gestor.registrar_mision(mision_modular)
+		match gestor.obtener_estado(mision_modular.id):
+			GestorMisiones.EstadoMision.NO_INICIADA:
+				seq = mision_modular.dialogo_inicio
+				gestor.iniciar_mision(mision_modular)
+			GestorMisiones.EstadoMision.ACTIVA:
+				seq = mision_modular.dialogo_en_progreso
+			GestorMisiones.EstadoMision.LISTA_ENTREGAR:
+				seq = mision_modular.dialogo_completar
+				gestor.entregar_mision(mision_modular.id)
+			GestorMisiones.EstadoMision.COMPLETADA:
+				seq = mision_modular.dialogo_completada if mision_modular.dialogo_completada != null else mision_modular.dialogo_completar
+	if seq == null:
+		seq = secuencia_dialogo
+	if seq != null:
+		indicador.visible = false
+		sonido_hablar.play()
+		director.reproducir(seq, self)

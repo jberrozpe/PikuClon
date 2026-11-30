@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="760" viewBox="0 0 380 760">
+  <defs>
+    <linearGradient id="piedraBen" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#E7C27D"/>
+      <stop offset="55%" stop-color="#D4A656"/>
+      <stop offset="100%" stop-color="#B08137"/>
+    </linearGradient>
+    <linearGradient id="tejadoBen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#485B73"/>
+      <stop offset="100%" stop-color="#263242"/>
+    </linearGradient>
+    <radialGradient id="esferaLuz" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFBE0"/>
+      <stop offset="80%" stop-color="#FFE699"/>
+      <stop offset="100%" stop-color="#E5B95C"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Base y fuste principal -->
+  <rect x="86" y="290" width="208" height="466" rx="4" fill="url(#piedraBen)" stroke="#1D1E26" stroke-width="4"/>
+  <!-- Sombra lateral derecha -->
+  <rect x="256" y="294" width="34" height="458" fill="#9C6E29" opacity="0.35"/>
+
+  <!-- Ventanales góticos verticales (3 columnas x 3 pisos) -->
+  <g fill="#2C3E52" stroke="#1D1E26" stroke-width="2.5">
+    <rect x="112" y="340" width="28" height="105" rx="14"/>
+    <rect x="176" y="340" width="28" height="105" rx="14"/>
+    <rect x="240" y="340" width="28" height="105" rx="14"/>
+    <rect x="112" y="475" width="28" height="105" rx="14"/>
+    <rect x="176" y="475" width="28" height="105" rx="14"/>
+    <rect x="240" y="475" width="28" height="105" rx="14"/>
+    <rect x="112" y="610" width="28" height="105" rx="14"/>
+    <rect x="176" y="610" width="28" height="105" rx="14"/>
+    <rect x="240" y="610" width="28" height="105" rx="14"/>
+  </g>
+  <!-- Molduras horizontales -->
+  <rect x="78" y="316" width="224" height="12" rx="3" fill="#C99642" stroke="#1D1E26" stroke-width="3"/>
+  <rect x="78" y="454" width="224" height="10" rx="3" fill="#C99642" stroke="#1D1E26" stroke-width="3"/>
+  <rect x="78" y="590" width="224" height="10" rx="3" fill="#C99642" stroke="#1D1E26" stroke-width="3"/>
+
+  <!-- Balcón y cuerpo del reloj -->
+  <rect x="66" y="156" width="248" height="142" rx="6" fill="url(#piedraBen)" stroke="#1D1E26" stroke-width="4"/>
+  <rect x="58" y="286" width="264" height="16" rx="4" fill="#B88435" stroke="#1D1E26" stroke-width="3"/>
+
+  <!-- Tejado puntiagudo gris-azulado -->
+  <polygon points="74,156 190,26 306,156" fill="url(#tejadoBen)" stroke="#1D1E26" stroke-width="4"/>
+  <polygon points="108,156 190,26 272,156" fill="#3B4B61" opacity="0.55"/>
+  <!-- Pináculos laterales y aguja dorada -->
+  <polygon points="68,156 80,104 92,156" fill="#3B4B61" stroke="#1D1E26" stroke-width="3"/>
+  <polygon points="288,156 300,104 312,156" fill="#3B4B61" stroke="#1D1E26" stroke-width="3"/>
+  <line x1="190" y1="26" x2="190" y2="4" stroke="#FFD166" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="190" cy="14" r="6" fill="#FFD166" stroke="#1D1E26" stroke-width="2.5"/>
+
+  <!-- Esfera del reloj ornamentada -->
+  <circle cx="190" cy="226" r="60" fill="#B88435" stroke="#1D1E26" stroke-width="4"/>
+  <circle cx="190" cy="226" r="50" fill="url(#esferaLuz)" stroke="#1D1E26" stroke-width="3"/>
+  <circle cx="190" cy="226" r="42" fill="none" stroke="#B08137" stroke-width="2" stroke-dasharray="4 4"/>
+  <!-- Números romanos estilizados -->
+  <g fill="#1D1E26" font-family="serif" font-weight="bold" font-size="11" text-anchor="middle">
+    <text x="190" y="191">XII</text>
+    <text x="228" y="230">III</text>
+    <text x="190" y="268">VI</text>
+    <text x="152" y="230">IX</text>
+  </g>
+  <circle cx="190" cy="226" r="5" fill="#1D1E26"/>
+</svg>

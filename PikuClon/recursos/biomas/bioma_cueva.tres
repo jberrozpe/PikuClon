@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="BiomaVisualData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/visual/bioma_visual_data.gd" id="1_bioma"]
+
+[resource]
+script = ExtResource("1_bioma")
+nombre_bioma = "Cueva"
+tinte_ambiente = Color(0.56, 0.44, 0.38, 1)
+usar_glow = true
+intensidad_glow = 0.45
+umbral_glow = 1.02
+saturacion = 1.1
+contraste = 1.06
+tipo_particulas = "ceniza"
+color_particulas = Color(0.960784, 0.796078, 0.278431, 0.55)
+cantidad_particulas = 26
+velocidad_viento = Vector2(8, -10)

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="64" viewBox="0 0 160 64">
+  <defs>
+    <linearGradient id="cascoMadera" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#A66A3E"/>
+      <stop offset="100%" stop-color="#6E4122"/>
+    </linearGradient>
+  </defs>
+  <!-- Cabina turística -->
+  <rect x="44" y="10" width="72" height="22" rx="6" fill="#F2F6FA" stroke="#1D1E26" stroke-width="3"/>
+  <rect x="54" y="15" width="22" height="11" rx="3" fill="#7EC2E6" stroke="#1D1E26" stroke-width="2"/>
+  <rect x="84" y="15" width="22" height="11" rx="3" fill="#7EC2E6" stroke="#1D1E26" stroke-width="2"/>
+  <!-- Casco -->
+  <path d="M6 30 L154 30 L132 58 L28 58 Z" fill="url(#cascoMadera)" stroke="#1D1E26" stroke-width="3.5"/>
+  <path d="M14 38 L146 38 L140 46 L20 46 Z" fill="#D62839"/>
+</svg>

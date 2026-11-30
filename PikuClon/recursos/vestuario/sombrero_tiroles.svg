@@ -1,6 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="46" height="30" viewBox="0 0 46 30">
-  <polygon points="10,22 16,5 30,5 36,22" fill="#386641" stroke="#1D1E26" stroke-width="2" stroke-linejoin="round"/>
-  <rect x="11" y="17" width="24" height="4" fill="#E63946"/>
-  <ellipse cx="23" cy="23" rx="21" ry="4.5" fill="#2B4C2F" stroke="#1D1E26" stroke-width="2"/>
-  <path d="M32 18 L40 6 L37 14 Z" fill="#FFFFFF"/>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <polygon points="31,19 41,5 37,15" fill="#FFF3D6" stroke="#8C7A5B" stroke-width="1.8"/>
+    <ellipse cx="23" cy="23.5" rx="20.5" ry="4.5" fill="#2F5E38" stroke="#1B3B21" stroke-width="2.0"/>
+    <polygon points="10,22 15.5,5 30.5,5 36,22" fill="#478052" stroke="#1B3B21" stroke-width="2.0"/>
+    <polygon points="26,5.8 30,5.8 35,21 28,21" fill="#33613C"/>
+    <line x1="15" y1="15" x2="17" y2="8" stroke="#75B380" stroke-width="2.0"/>
+    <rect x="11" y="17" width="24" height="4.2" rx="1.5" fill="#E63946" stroke="#9E1924" stroke-width="1.6"/>
+  </g>
 </svg>
