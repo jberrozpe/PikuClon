@@ -192,7 +192,7 @@ texture = ExtResource("10_caja_sprite")
 [node name="Jugador" type="CharacterBody2D" parent="." unique_id=165982097]
 position = Vector2(220, 520)
 script = ExtResource("1_jugador")
-camara_limite_superior = -800
+camara_limite_superior = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Jugador" unique_id=1862766680]
 shape = SubResource("CapsuleShape2D_jugador")
@@ -251,10 +251,8 @@ stream = ExtResource("7_salto")
 stream = ExtResource("8_patada")
 
 [node name="Camera2D" type="Camera2D" parent="Jugador" unique_id=1437095057]
-offset = Vector2(0, -110)
-zoom = Vector2(0.78, 0.78)
 limit_left = 0
-limit_top = -800
+limit_top = 0
 limit_right = 1152
 limit_bottom = 648
 position_smoothing_enabled = false

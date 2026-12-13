@@ -84,6 +84,7 @@ var _cd_talisman: float = 0.0
 var _escudo_restante: float = 0.0
 var escudo_activo: bool = false
 var _camara: Camera2D
+var _camara_zoom_base: Vector2 = Vector2.ONE
 var _burbuja: Polygon2D
 var _polvo_correr: CPUParticles2D
 var _estela_voladora: Line2D
@@ -380,6 +381,7 @@ func _configurar_camara() -> void:
 		camara = Camera2D.new()
 		camara.name = "Camera2D"
 		add_child(camara)
+	_camara_zoom_base = camara.zoom
 	camara.limit_left = camara_limite_izquierdo
 	camara.limit_top = camara_limite_superior
 	camara.limit_right = camara_limite_derecho
@@ -387,8 +389,28 @@ func _configurar_camara() -> void:
 	camara.position_smoothing_enabled = true
 	camara.position_smoothing_speed = camara_suavizado
 	camara.enabled = true
-	camara.reset_smoothing()
 	_camara = camara
+	_ajustar_zoom_camara_a_limites()
+	camara.reset_smoothing()
+	var vp := get_viewport()
+	if vp != null and not vp.size_changed.is_connected(_ajustar_zoom_camara_a_limites):
+		vp.size_changed.connect(_ajustar_zoom_camara_a_limites)
+
+
+func _ajustar_zoom_camara_a_limites() -> void:
+	if _camara == null or not is_inside_tree():
+		return
+	var vp_size := get_viewport_rect().size
+	if vp_size.x < 320.0 or vp_size.y < 240.0:
+		return
+	var span_x := float(camara_limite_derecho - camara_limite_izquierdo)
+	var span_y := float(camara_limite_inferior - camara_limite_superior)
+	var z_req := maxf(_camara_zoom_base.x, _camara_zoom_base.y)
+	if span_x > 0.0:
+		z_req = maxf(z_req, vp_size.x / span_x)
+	if span_y > 0.0:
+		z_req = maxf(z_req, vp_size.y / span_y)
+	_camara.zoom = Vector2(z_req, z_req)
 
 
 var _tiempo_bloqueo_lanzamiento: float = 0.0
