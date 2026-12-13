@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="BiomaVisualData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/visual/bioma_visual_data.gd" id="1_bioma"]
+
+[resource]
+script = ExtResource("1_bioma")
+nombre_bioma = "Interior"
+tinte_ambiente = Color(1, 0.97, 0.92, 1)
+usar_glow = false
+intensidad_glow = 0.2
+umbral_glow = 1.15
+saturacion = 1.04
+contraste = 1.02
+tipo_particulas = "ninguna"
+color_particulas = Color(1, 0.95, 0.85, 0.5)
+cantidad_particulas = 0
+velocidad_viento = Vector2(0, 0)

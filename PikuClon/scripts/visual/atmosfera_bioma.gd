@@ -10,8 +10,15 @@ extends Node
 const PRESETS_POR_ESCENA := {
 	"cueva_ali": "res://recursos/biomas/bioma_cueva.tres",
 	"nivel_tibet": "res://recursos/biomas/bioma_tibet.tres",
+	"nivel_austria": "res://recursos/biomas/bioma_tibet.tres",
 	"nivel_arabia": "res://recursos/biomas/bioma_arabia.tres",
 	"nivel_selva_negra": "res://recursos/biomas/bioma_bosque.tres",
+	"nivel_japon": "res://recursos/biomas/bioma_japon.tres",
+	"interior_volcan": "res://recursos/biomas/bioma_volcan.tres",
+	"nivel_inglaterra": "res://recursos/biomas/bioma_inglaterra.tres",
+	"interior_casa_amarilla": "res://recursos/biomas/bioma_interior.tres",
+	"interior_casa_queso": "res://recursos/biomas/bioma_interior.tres",
+	"interior_casa_roja": "res://recursos/biomas/bioma_interior.tres",
 }
 
 const PRESET_DEFECTO := "res://recursos/biomas/bioma_pueblo.tres"
@@ -24,6 +31,7 @@ var _particulas: GPUParticles2D
 var _textura_particula: Texture2D
 var _ultima_escena: Node
 var _tween_tinte: Tween
+var _es_movil: bool = false
 
 
 static func asegurar(arbol: SceneTree) -> AtmosferaBioma:
@@ -42,8 +50,19 @@ static func asegurar(arbol: SceneTree) -> AtmosferaBioma:
 
 
 func _ready() -> void:
+	_es_movil = OS.has_feature("mobile") or OS.has_feature("android") or OS.has_feature("ios")
 	_construir_nodos()
 	_actualizar_escena_actual()
+
+
+func _exit_tree() -> void:
+	if _tween_tinte != null and _tween_tinte.is_running():
+		_tween_tinte.kill()
+	_tween_tinte = null
+	if _particulas != null and is_instance_valid(_particulas):
+		_particulas.emitting = false
+	if _modulador != null and is_instance_valid(_modulador):
+		_modulador.color = Color.WHITE
 
 
 func _process(_delta: float) -> void:
@@ -107,14 +126,20 @@ func _resolver_preset_escena(escena: Node) -> BiomaVisualData:
 	if PRESETS_POR_ESCENA.has(ruta):
 		return load(PRESETS_POR_ESCENA[ruta]) as BiomaVisualData
 	var zona := GameState.zona_actual.to_lower()
-	if "tibet" in zona or "tíbet" in zona:
+	if "tibet" in zona or "tíbet" in zona or "austria" in zona:
 		return load("res://recursos/biomas/bioma_tibet.tres") as BiomaVisualData
 	if "arabia" in zona:
 		return load("res://recursos/biomas/bioma_arabia.tres") as BiomaVisualData
+	if "volcan" in zona or "volcán" in zona:
+		return load("res://recursos/biomas/bioma_volcan.tres") as BiomaVisualData
 	if "cueva" in zona:
 		return load("res://recursos/biomas/bioma_cueva.tres") as BiomaVisualData
 	if "selva" in zona or "bosque" in zona:
 		return load("res://recursos/biomas/bioma_bosque.tres") as BiomaVisualData
+	if "japon" in zona or "japón" in zona:
+		return load("res://recursos/biomas/bioma_japon.tres") as BiomaVisualData
+	if "inglaterra" in zona or "londres" in zona:
+		return load("res://recursos/biomas/bioma_inglaterra.tres") as BiomaVisualData
 	return load(PRESET_DEFECTO) as BiomaVisualData
 
 
@@ -141,6 +166,7 @@ func _construir_nodos() -> void:
 	_particulas = GPUParticles2D.new()
 	_particulas.name = "ParticulasAmbiente"
 	_particulas.position = Vector2(576.0, 324.0)
+	_particulas.visibility_rect = Rect2(-720.0, -420.0, 1440.0, 840.0)
 	_particulas.texture = _textura_particula
 	_particulas.lifetime = 6.0
 	_particulas.preprocess = 2.0
@@ -149,7 +175,7 @@ func _construir_nodos() -> void:
 
 
 func _configurar_entorno(datos: BiomaVisualData) -> void:
-	if _world_env == null or _world_env.environment == null:
+	if _world_env == null:
 		return
 	var escena := get_tree().current_scene
 	if escena != null:
@@ -214,6 +240,38 @@ func _configurar_particulas(datos: BiomaVisualData) -> void:
 			mat.scale_min = 0.25
 			mat.scale_max = 0.6
 			_particulas.lifetime = 6.0
+		"petalos":
+			mat.gravity = Vector3(datos.velocidad_viento.x, 34.0, 0.0)
+			mat.initial_velocity_min = 18.0
+			mat.initial_velocity_max = 42.0
+			mat.angular_velocity_min = -45.0
+			mat.angular_velocity_max = 45.0
+			mat.scale_min = 0.65
+			mat.scale_max = 1.25
+			_particulas.lifetime = 6.0
+		"brasas":
+			mat.gravity = Vector3(datos.velocidad_viento.x, -42.0, 0.0)
+			mat.initial_velocity_min = 16.0
+			mat.initial_velocity_max = 44.0
+			mat.scale_min = 0.35
+			mat.scale_max = 0.85
+			_particulas.lifetime = 4.2
+		"lluvia":
+			mat.gravity = Vector3(datos.velocidad_viento.x * 1.4, 290.0, 0.0)
+			mat.initial_velocity_min = 90.0
+			mat.initial_velocity_max = 160.0
+			mat.scale_min = 0.30
+			mat.scale_max = 0.55
+			_particulas.lifetime = 1.8
+		"hojas":
+			mat.gravity = Vector3(datos.velocidad_viento.x, 42.0, 0.0)
+			mat.initial_velocity_min = 16.0
+			mat.initial_velocity_max = 38.0
+			mat.angular_velocity_min = -60.0
+			mat.angular_velocity_max = 60.0
+			mat.scale_min = 0.7
+			mat.scale_max = 1.3
+			_particulas.lifetime = 5.5
 		_: # "polen"
 			mat.gravity = Vector3(datos.velocidad_viento.x, datos.velocidad_viento.y, 0.0)
 			mat.initial_velocity_min = 14.0
@@ -222,7 +280,10 @@ func _configurar_particulas(datos: BiomaVisualData) -> void:
 			mat.scale_max = 1.15
 			_particulas.lifetime = 6.0
 
-	_particulas.amount = datos.cantidad_particulas
+	var cantidad := datos.cantidad_particulas
+	if _es_movil:
+		cantidad = maxi(10, int(round(cantidad * 0.55)))
+	_particulas.amount = cantidad
 	_particulas.process_material = mat
 	_particulas.emitting = true
 

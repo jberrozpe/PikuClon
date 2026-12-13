@@ -830,7 +830,8 @@ texture = ExtResource("52_corgi_tex")
 
 [node name="CorgiReina2" type="Sprite2D" parent="NPCReina"]
 visible = false
-position = Vector2(-118, -24)
+position = Vector2(-118, -22)
+scale = Vector2(0.92, 0.92)
 texture = ExtResource("52_corgi_tex")
 
 [node name="CorgiReina3" type="Sprite2D" parent="NPCReina"]

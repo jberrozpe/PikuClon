@@ -33,6 +33,8 @@ COMPLEJOS = {
     "oasis", "formacion_roca", "pared_cueva", "monton_monedas",
     "monton_monedas_b", "monton_monedas_c", "joyas_grandes", "tesoro_genio",
     "volcan_fuji", "montanas_alpes", "colinas_japon", "noche_espana",
+    "big_ben", "buckingham", "tower_bridge", "tileset_londres_atlas",
+    "casa_bavara", "torre_cuco", "cabana_alpina_hd", "castillo_fondo",
 }
 STROKE_MIN, STROKE_MAX = 1.4, 2.6
 LINEA_MIN, LINEA_MAX = 1.8, 4.5
@@ -213,7 +215,7 @@ def revisar_escenas():
             pos = re.search(r'position = Vector2\(([-\d.]+), ([-\d.]+)\)', bloque)
             if not m or not pos:
                 continue
-            escala = re.search(r'scale = Vector2\(([\d.]+), ([\d.]+)\)', bloque)
+            escala = re.search(r'scale = Vector2\(([-\d.]+), ([-\d.]+)\)', bloque)
             ruta = recursos.get(m.group(1), m.group(1))
             if os.path.basename(ruta) in EXENTOS:
                 continue
@@ -243,13 +245,14 @@ def main():
     rutas = sorted(
         glob.glob(os.path.join(RAIZ, "recursos", "sprites", "*.svg"))
         + glob.glob(os.path.join(RAIZ, "recursos", "vestuario", "*.svg"))
+        + glob.glob(os.path.join(RAIZ, "assets", "**", "*.svg"), recursive=True)
     )
     resultados = [revisar_svg(r) for r in rutas]
 
     fallos = [r for r in resultados if r.estado == "FAIL"]
     avisos = [r for r in resultados if r.estado == "WARN"]
 
-    print(f"Revisando {len(resultados)} SVGs (sprites + vestuario)…\n")
+    print(f"Revisando {len(resultados)} SVGs (sprites + vestuario + assets)…\n")
     for res in resultados:
         if res.estado == "OK" and not verbose:
             continue

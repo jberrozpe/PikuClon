@@ -13,7 +13,7 @@ extends Resource
 @export_range(0.7, 1.4, 0.05) var contraste: float = 1.03
 
 @export_group("Partículas Ambientales")
-@export_enum("ninguna", "polen", "nieve", "arena", "luciernagas", "ceniza") var tipo_particulas: String = "polen"
+@export_enum("ninguna", "polen", "nieve", "arena", "luciernagas", "ceniza", "petalos", "brasas", "lluvia", "hojas") var tipo_particulas: String = "polen"
 @export var color_particulas: Color = Color("fff3d6")
 @export_range(0, 300, 4) var cantidad_particulas: int = 24
 @export var velocidad_viento: Vector2 = Vector2(18.0, 8.0)
