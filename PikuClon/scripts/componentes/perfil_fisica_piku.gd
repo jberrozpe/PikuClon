@@ -22,17 +22,22 @@ extends Resource
 @export var stretch_salto: Vector2 = Vector2(0.76, 1.28)
 @export var stretch_doble_salto: Vector2 = Vector2(0.70, 1.34)
 @export var squash_patada: Vector2 = Vector2(1.18, 0.86)
+@export var squash_entrar_bolita: Vector2 = Vector2(1.26, 0.74)
+@export var stretch_salir_bolita: Vector2 = Vector2(0.80, 1.24)
 @export var amplitud_ojos_x: float = 7.5
 @export var amplitud_ojos_y: float = 3.5
 @export var longitud_segmento_pierna: float = 15.0
 @export var altura_suelo_pie: float = 26.0
 
 @export_group("Patada y Game Feel")
-@export_range(0.0, 0.15, 0.005) var hitstop_normal: float = 0.038
-@export_range(0.0, 0.2, 0.005) var hitstop_voladora: float = 0.055
+@export_range(0.0, 0.08, 0.002) var hitstop_normal: float = 0.032
+@export_range(0.0, 0.08, 0.002) var hitstop_voladora: float = 0.044
 @export_range(0.01, 0.5, 0.01) var hitstop_escala_tiempo: float = 0.06
-@export var sacudida_patada_normal: float = 0.45
-@export var sacudida_patada_voladora: float = 0.95
+@export var sacudida_patada_normal: float = 0.42
+@export var sacudida_patada_voladora: float = 0.90
+@export var trauma_decaimiento: float = 1.85
+@export var camara_look_ahead_x: float = 48.0
+@export var camara_look_ahead_suavizado: float = 5.5
 @export var impulso_patada_y_arco: float = -310.0
 @export var torque_patada_rigido: float = 420.0
 @export var multiplicador_patada_aerea: float = 1.15

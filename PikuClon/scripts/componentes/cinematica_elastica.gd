@@ -70,7 +70,7 @@ func _asegurar_rayo(nombre: String, origen: Vector2) -> RayCast2D:
 	rayo.name = nombre
 	rayo.position = origen
 	rayo.target_position = Vector2(0.0, 38.0)
-	rayo.collision_mask = 1
+	rayo.collision_mask = (1 << 0) | (1 << 3)
 	rayo.enabled = true
 	_jugador.add_child(rayo)
 	return rayo
@@ -82,6 +82,28 @@ func impulsar_deformacion(escala_objetivo: Vector2, velocidad_extra: Vector2 = V
 	_vel_escala += velocidad_extra
 	if _torso != null:
 		_torso.scale = _escala_actual
+
+
+## Aplica squash de aterrizaje proporcional a la velocidad de caída.
+func impulsar_aterrizaje(velocidad_caida: float) -> void:
+	if _perfil == null:
+		return
+	var factor := clampf(velocidad_caida / 620.0, 0.22, 1.0)
+	var squash_min := Vector2(1.08, 0.92)
+	var squash_max := _perfil.squash_aterrizaje
+	var escala_obj := squash_min.lerp(squash_max, factor)
+	var vel_extra := Vector2(-1.8, 1.8) * factor
+	impulsar_deformacion(escala_obj, vel_extra)
+
+
+## Aplica squash al entrar en bolita o stretch al ponerse de pie.
+func impulsar_cambio_bolita(entrando: bool) -> void:
+	if _perfil == null:
+		return
+	if entrando:
+		impulsar_deformacion(_perfil.squash_entrar_bolita, Vector2(-1.2, 1.2))
+	else:
+		impulsar_deformacion(_perfil.stretch_salir_bolita, Vector2(1.0, -1.0))
 
 
 func actualizar(

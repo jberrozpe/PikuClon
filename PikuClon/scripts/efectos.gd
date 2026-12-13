@@ -230,3 +230,65 @@ static func flash_impacto(
 	nodo.modulate = color
 	var tw := nodo.create_tween()
 	tw.tween_property(nodo, "modulate", color_original, duracion).set_ease(Tween.EASE_OUT)
+
+
+## Polvo plano cel-shaded al saltar, aterrizar o frenar (ligero para gl_compatibility).
+static func polvo(
+		pos: Vector2,
+		direccion_x: float = 0.0,
+		cantidad: int = 4,
+		color: Color = Color(0.95, 0.92, 0.85, 0.88),
+		alcance: float = 28.0
+) -> void:
+	var raiz := _raiz()
+	if raiz == null:
+		return
+	var total := clampi(cantidad, 1, 8)
+	for i in range(total):
+		var mota := Polygon2D.new()
+		var r := randf_range(3.5, 6.5)
+		var pts := PackedVector2Array()
+		for k in range(6):
+			var a := TAU * float(k) / 6.0
+			pts.append(Vector2(cos(a) * r, sin(a) * r))
+		mota.polygon = pts
+		mota.color = color
+		mota.position = pos + Vector2(randf_range(-8.0, 8.0), randf_range(-2.0, 2.0))
+		mota.z_index = 4
+		raiz.add_child(mota)
+
+		var signo_x := direccion_x if absf(direccion_x) > 0.1 else (-1.0 if i % 2 == 0 else 1.0)
+		var destino := mota.position + Vector2(
+			signo_x * randf_range(alcance * 0.4, alcance) + randf_range(-6.0, 6.0),
+			randf_range(-16.0, -4.0)
+		)
+		var dur := randf_range(0.20, 0.30)
+		var tw := mota.create_tween()
+		tw.set_parallel(true)
+		tw.tween_property(mota, "position", destino, dur).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
+		tw.tween_property(mota, "scale", Vector2.ONE * 0.25, dur).set_ease(Tween.EASE_IN)
+		tw.tween_property(mota, "modulate:a", 0.0, dur)
+		tw.chain().tween_callback(mota.queue_free)
+
+
+## Pulso breve de escarcha vía ShaderMaterial (nivel_escarcha en brillo_impacto.gdshader).
+static func pulso_escarcha(
+		nodo: CanvasItem,
+		intensidad: float = 0.75,
+		duracion: float = 0.35
+) -> void:
+	if nodo == null or not is_instance_valid(nodo):
+		return
+	var mat := nodo.material as ShaderMaterial
+	if mat == null or mat.shader == null:
+		return
+	mat.set_shader_parameter("nivel_escarcha", intensidad)
+	var tw := nodo.create_tween()
+	tw.tween_method(
+		func(valor: float) -> void:
+			if is_instance_valid(nodo) and nodo.material is ShaderMaterial:
+				(nodo.material as ShaderMaterial).set_shader_parameter("nivel_escarcha", valor),
+		intensidad,
+		0.0,
+		duracion
+	).set_ease(Tween.EASE_OUT)

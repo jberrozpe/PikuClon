@@ -47,6 +47,13 @@ extends CharacterBody2D
 @export_group("Game Feel")
 @export var perfil_fisica: PerfilFisicaPiku
 
+const CAPA_MUNDO := 1 << 0         # 1 (Mundo)
+const CAPA_JUGADOR := 1 << 1       # 2 (Jugador)
+const CAPA_ENEMIGOS := 1 << 2      # 4 (Enemigos)
+const CAPA_INTERACTIVOS := 1 << 3  # 8 (Interactivos)
+const CAPA_PELIGROS := 1 << 4      # 16 (Peligros)
+const CAPA_ATAQUES := 1 << 5       # 32 (Ataques)
+
 var direccion_mirada: float = 1.0
 var tiempo_caminar: float = 0.0
 var temporizador_patada: float = 0.0
@@ -54,6 +61,10 @@ var temporizador_anim_patada: float = 0.0
 var temporizador_coyote: float = 0.0
 var _temporizador_buffer_salto: float = 0.0
 var _vel_y_previa: float = 0.0
+var _salto_en_ascenso: bool = false
+var _patada_activa_tipo: String = ""
+var _patada_activa_tiempo: float = 0.0
+var _muriendo: bool = false
 var tiempo_aterrizaje: float = 0.0
 var estaba_en_suelo: bool = false
 var en_bolita: bool = false
@@ -74,6 +85,10 @@ var _escudo_restante: float = 0.0
 var escudo_activo: bool = false
 var _camara: Camera2D
 var _burbuja: Polygon2D
+var _polvo_correr: CPUParticles2D
+var _estela_voladora: Line2D
+var _puntos_estela: Array[Vector2] = []
+var _forma_pie_check: CapsuleShape2D
 var _cinematica: CinematicaElastica
 var _sistema_patada: SistemaPatada
 
@@ -122,6 +137,7 @@ var _capas_vestuario: Dictionary = {}
 func _ready() -> void:
 	floor_max_angle = deg_to_rad(65.0)
 	floor_snap_length = 12.0
+	_configurar_capas_fisica()
 	_configurar_controles()
 	_crear_sonidos_nuevos()
 	add_to_group("jugador")
@@ -139,6 +155,24 @@ func _ready() -> void:
 	_actualizar_lampara()
 
 
+func _exit_tree() -> void:
+	if _sistema_patada != null and is_instance_valid(_sistema_patada):
+		_sistema_patada.cancelar_hitstop()
+	if Engine.time_scale != 1.0:
+		Engine.time_scale = 1.0
+
+
+func _configurar_capas_fisica() -> void:
+	# Jugador en capa 2 (Jugador) manteniendo compatibilidad con capa 1 (Mundo) para los 51 niveles actuales.
+	collision_layer = CAPA_MUNDO | CAPA_JUGADOR
+	collision_mask = CAPA_MUNDO | CAPA_ENEMIGOS | CAPA_INTERACTIVOS | CAPA_PELIGROS
+	if zona_patada != null:
+		zona_patada.collision_layer = CAPA_ATAQUES
+		zona_patada.collision_mask = CAPA_MUNDO | CAPA_ENEMIGOS | CAPA_INTERACTIVOS | CAPA_PELIGROS
+	if colision_cuerpo != null and colision_cuerpo.shape != null:
+		colision_cuerpo.shape = colision_cuerpo.shape.duplicate()
+
+
 func _configurar_game_feel() -> void:
 	if perfil_fisica == null:
 		var ruta_defecto := "res://recursos/datos/fisica_piku_default.tres"
@@ -146,6 +180,15 @@ func _configurar_game_feel() -> void:
 			perfil_fisica = load(ruta_defecto) as PerfilFisicaPiku
 		if perfil_fisica == null:
 			perfil_fisica = PerfilFisicaPiku.new()
+
+	if torso != null and torso.material == null:
+		var ruta_shader := "res://recursos/shaders/brillo_impacto.gdshader"
+		if ResourceLoader.exists(ruta_shader):
+			var mat := ShaderMaterial.new()
+			mat.shader = load(ruta_shader) as Shader
+			torso.material = mat
+
+	_crear_efectos_jugador()
 
 	_cinematica = get_node_or_null("CinematicaElastica") as CinematicaElastica
 	if _cinematica == null:
@@ -160,6 +203,41 @@ func _configurar_game_feel() -> void:
 		_sistema_patada.name = "SistemaPatada"
 		add_child(_sistema_patada)
 	_sistema_patada.configurar(self, zona_patada, _camara, perfil_fisica)
+
+
+func _crear_efectos_jugador() -> void:
+	_polvo_correr = CPUParticles2D.new()
+	_polvo_correr.name = "PolvoCorrer"
+	_polvo_correr.position = Vector2(0.0, 34.0)
+	_polvo_correr.amount = 8
+	_polvo_correr.lifetime = 0.28
+	_polvo_correr.local_coords = false
+	_polvo_correr.emitting = false
+	_polvo_correr.direction = Vector2(0.0, -1.0)
+	_polvo_correr.spread = 55.0
+	_polvo_correr.gravity = Vector2(0.0, -24.0)
+	_polvo_correr.initial_velocity_min = 16.0
+	_polvo_correr.initial_velocity_max = 38.0
+	_polvo_correr.scale_amount_min = 3.5
+	_polvo_correr.scale_amount_max = 6.0
+	_polvo_correr.color = Color(0.95, 0.92, 0.85, 0.85)
+	_polvo_correr.z_index = 3
+	add_child(_polvo_correr)
+
+	_estela_voladora = Line2D.new()
+	_estela_voladora.name = "EstelaVoladora"
+	_estela_voladora.top_level = true
+	_estela_voladora.width = 16.0
+	_estela_voladora.default_color = Color(0.55, 0.91, 1.0, 0.82)
+	_estela_voladora.begin_cap_mode = Line2D.LINE_CAP_ROUND
+	_estela_voladora.end_cap_mode = Line2D.LINE_CAP_ROUND
+	_estela_voladora.joint_mode = Line2D.LINE_JOINT_ROUND
+	_estela_voladora.z_index = 3
+	var curva := Curve.new()
+	curva.add_point(Vector2(0.0, 0.15))
+	curva.add_point(Vector2(1.0, 1.0))
+	_estela_voladora.width_curve = curva
+	add_child(_estela_voladora)
 
 
 var _objeto_mano: Sprite2D
@@ -306,10 +384,10 @@ func _configurar_camara() -> void:
 	camara.limit_top = camara_limite_superior
 	camara.limit_right = camara_limite_derecho
 	camara.limit_bottom = camara_limite_inferior
-	# Sin suavizado: la cámara va pegada al personaje y el paralaje no arrastra retardo.
-	camara.position_smoothing_enabled = false
+	camara.position_smoothing_enabled = true
 	camara.position_smoothing_speed = camara_suavizado
 	camara.enabled = true
+	camara.reset_smoothing()
 	_camara = camara
 
 
@@ -336,18 +414,23 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _physics_process(delta: float) -> void:
-	if _en_rizo:
+	if _en_rizo or _muriendo:
 		return
 	if _tiempo_bloqueo_lanzamiento > 0.0:
 		_tiempo_bloqueo_lanzamiento = maxf(0.0, _tiempo_bloqueo_lanzamiento - delta)
 	if _invulnerable > 0.0:
-		_invulnerable -= delta
+		_invulnerable = maxf(0.0, _invulnerable - delta)
+		if cuerpo_visual != null:
+			var fase_parpadeo := fmod(_invulnerable * 16.0, 2.0)
+			cuerpo_visual.modulate.a = 0.38 if fase_parpadeo < 1.0 else 1.0
+			if _invulnerable <= 0.0:
+				cuerpo_visual.modulate = Color.WHITE
 	if _cd_grito > 0.0:
-		_cd_grito -= delta
+		_cd_grito = maxf(0.0, _cd_grito - delta)
 	if _cd_hielo > 0.0:
-		_cd_hielo -= delta
+		_cd_hielo = maxf(0.0, _cd_hielo - delta)
 	if _cd_talisman > 0.0:
-		_cd_talisman -= delta
+		_cd_talisman = maxf(0.0, _cd_talisman - delta)
 	if _escudo_restante > 0.0:
 		_escudo_restante -= delta
 		escudo_activo = true
@@ -361,48 +444,50 @@ func _physics_process(delta: float) -> void:
 			Efectos.anillo(global_position, Color(0.6, 0.9, 1.0), 74.0, 4.0, 0.4)
 
 	if _sistema_patada != null:
-		_sistema_patada.actualizar_camara(delta)
+		_sistema_patada.actualizar_camara(delta, direccion_mirada, velocity.x, velocidad_maxima)
 
 	if temporizador_patada > 0.0:
-		temporizador_patada -= delta
+		temporizador_patada = maxf(0.0, temporizador_patada - delta)
 	if temporizador_anim_patada > 0.0:
-		temporizador_anim_patada -= delta
+		temporizador_anim_patada = maxf(0.0, temporizador_anim_patada - delta)
 		if temporizador_anim_patada <= 0.0:
 			efecto_patada.visible = false
-			zona_patada.scale = Vector2.ONE
+			zona_patada.scale = Vector2(direccion_mirada, 1.0)
 	if tiempo_aterrizaje > 0.0:
-		tiempo_aterrizaje -= delta
+		tiempo_aterrizaje = maxf(0.0, tiempo_aterrizaje - delta)
 	if _temporizador_buffer_salto > 0.0:
-		_temporizador_buffer_salto -= delta
+		_temporizador_buffer_salto = maxf(0.0, _temporizador_buffer_salto - delta)
 
 	var salto_recien_pulsado := Input.is_action_just_pressed("saltar")
 	if salto_recien_pulsado:
 		_temporizador_buffer_salto = perfil_fisica.jump_buffer_time
 
-	# Coyote time y aterrizaje elástico
+	# Coyote time y aterrizaje elástico proporcional a la velocidad de caída
 	var coyote_efectivo := perfil_fisica.coyote_time if perfil_fisica != null else coyote_time
 	if is_on_floor():
+		_salto_en_ascenso = false
 		if not estaba_en_suelo:
 			var fuerza_caida := maxf(_vel_y_previa, 0.0)
 			if en_bolita and fuerza_caida >= perfil_fisica.velocidad_rebote_bolita_min:
 				velocity.y = -fuerza_caida * perfil_fisica.rebote_bolita_factor
 				if _cinematica != null:
 					_cinematica.impulsar_deformacion(Vector2(1.24, 0.78), Vector2(-1.4, 1.4))
-				Efectos.chispas(global_position + Vector2(0, 22),
-						Color(0.96, 0.93, 0.86), 5, 34.0, 0.28)
+				Efectos.polvo(global_position + Vector2(0.0, 30.0), 0.0, 4,
+						Color(0.95, 0.92, 0.85, 0.88), 30.0)
 			else:
 				if _cinematica != null:
-					_cinematica.impulsar_deformacion(perfil_fisica.squash_aterrizaje, Vector2(-1.8, 1.8))
-				tiempo_aterrizaje = 0.14
-				if fuerza_caida > 320.0:
-					Efectos.chispas(global_position + Vector2(0, 26),
-							Color(0.96, 0.93, 0.86), 5, 34.0, 0.3)
+					_cinematica.impulsar_aterrizaje(fuerza_caida)
+				tiempo_aterrizaje = lerpf(0.06, 0.14, clampf(fuerza_caida / 620.0, 0.0, 1.0))
+				if fuerza_caida > 220.0:
+					Efectos.polvo(global_position + Vector2(0.0, 34.0), 0.0,
+							4 if fuerza_caida < 450.0 else 6,
+							Color(0.95, 0.92, 0.85, 0.88), 32.0)
 		temporizador_coyote = coyote_efectivo
 		_saltos_usados = 0
 	else:
-		temporizador_coyote -= delta
+		temporizador_coyote = maxf(0.0, temporizador_coyote - delta)
 		if estaba_en_suelo and _saltos_usados == 0:
-			# Se cayó de una plataforma: le queda un solo salto aéreo.
+			# Se cayó de una plataforma: consume el salto base, mantiene saltos aéreos.
 			_saltos_usados = 1
 	estaba_en_suelo = is_on_floor()
 
@@ -412,32 +497,36 @@ func _physics_process(delta: float) -> void:
 		if absf(velocity.y) < perfil_fisica.gravedad_apice_umbral:
 			grav *= perfil_fisica.gravedad_apice_multiplicador
 		velocity.y += grav * delta
+		if velocity.y >= 0.0:
+			_salto_en_ascenso = false
 
-	# Salto con jump buffer, coyote time, altura variable y doble/múltiple salto
+	# Salto con jump buffer, coyote time, altura variable y doble/triple salto
 	if _temporizador_buffer_salto > 0.0 and temporizador_coyote > 0.0:
 		_hacer_salto(false)
 		_temporizador_buffer_salto = 0.0
 	elif salto_recien_pulsado and _saltos_usados < _max_saltos():
 		_hacer_salto(true)
 		_temporizador_buffer_salto = 0.0
-	elif Input.is_action_just_released("saltar") and velocity.y < -120.0 and _tiempo_bloqueo_lanzamiento <= 0.0:
+
+	# Corte suave de salto variable al soltar "saltar" durante el ascenso
+	if _salto_en_ascenso and not Input.is_action_pressed("saltar") \
+			and velocity.y < -120.0 and _tiempo_bloqueo_lanzamiento <= 0.0 and _estela_restante <= 0.0:
 		velocity.y *= perfil_fisica.corte_salto_factor
+		_salto_en_ascenso = false
 
-	# Estela mientras dura la patada voladora
-	if _estela_restante > 0.0:
-		_estela_restante -= delta
-		Efectos.estela(global_position + Vector2(-direccion_mirada * 8.0, 4.0),
-				direccion_mirada, Color(0.55, 0.9, 1.0, 0.7))
-		Efectos.estela(global_position + Vector2(-direccion_mirada * 8.0, -16.0),
-				direccion_mirada, Color(0.85, 0.97, 1.0, 0.5), 30.0)
+	# Estela limpia Line2D durante la patada voladora
+	_actualizar_estela_voladora(delta)
 
-	# Modo bolita / rodar (S o Flecha Abajo)
+	# Modo bolita / rodar (S o Flecha Abajo) con comprobación segura de techo bajo
+	var era_bolita := en_bolita
 	var quiere_bolita := Input.is_action_pressed("agacharse")
 	if not quiere_bolita and en_bolita:
-		if test_move(global_transform, Vector2(0.0, -32.0)):
+		if _tiene_techo_bajo():
 			quiere_bolita = true
 	en_bolita = quiere_bolita
 	_actualizar_colision_bolita()
+	if en_bolita != era_bolita and _cinematica != null:
+		_cinematica.impulsar_cambio_bolita(en_bolita)
 
 	# Movimiento lateral fluido y conservación de velocidad en rampas
 	var entrada_x := Input.get_axis("mover_izquierda", "mover_derecha")
@@ -475,6 +564,15 @@ func _physics_process(delta: float) -> void:
 		if _luz_mano != null:
 			_luz_mano.position.x = desfase_mano
 
+	# Ventana activa de impacto de patada (evita fallos al girar o durante patada voladora)
+	if _patada_activa_tiempo > 0.0:
+		_patada_activa_tiempo = maxf(0.0, _patada_activa_tiempo - delta)
+		if _golpear_zona(_patada_activa_tipo) and _patada_activa_tipo == "voladora":
+			_patada_activa_tiempo = 0.0
+			_estela_restante = 0.0
+		if _patada_activa_tiempo <= 0.0:
+			_patada_activa_tipo = ""
+
 	# Acción de patada (E o Espacio)
 	if Input.is_action_just_pressed("patada") and temporizador_patada <= 0.0 \
 			and not en_bolita and not GameState.dialogo_abierto:
@@ -497,6 +595,13 @@ func _physics_process(delta: float) -> void:
 		Efectos.chispas(global_position + Vector2(direccion_mirada * 18.0, -2.0),
 				Color(1.0, 0.85, 0.42) if sacado else Color(0.75, 0.78, 0.85), 6, 36.0, 0.25)
 
+	# Polvo ligero al correr en el suelo
+	if _polvo_correr != null:
+		var corriendo := is_on_floor() and absf(velocity.x) > 120.0
+		_polvo_correr.emitting = corriendo
+		if corriendo:
+			_polvo_correr.direction.x = -signf(velocity.x) * 0.65
+
 	_vel_y_previa = velocity.y
 	move_and_slide()
 	_empujar_cuerpos_fisicos()
@@ -510,6 +615,7 @@ func _hacer_salto(es_doble: bool) -> void:
 		_saltos_usados += 1
 		velocity.y = velocidad_doble_salto
 		temporizador_coyote = 0.0
+		_salto_en_ascenso = true
 		if _cinematica != null:
 			_cinematica.impulsar_deformacion(perfil_fisica.stretch_doble_salto, Vector2(1.4, -1.4))
 		_giro_pendiente = TAU
@@ -523,10 +629,43 @@ func _hacer_salto(es_doble: bool) -> void:
 		_saltos_usados = 1
 		velocity.y = velocidad_salto
 		temporizador_coyote = 0.0
+		_salto_en_ascenso = true
 		if _cinematica != null:
 			_cinematica.impulsar_deformacion(perfil_fisica.stretch_salto, Vector2(1.2, -1.2))
+		Efectos.polvo(global_position + Vector2(0.0, 34.0), -direccion_mirada * 0.3, 4,
+				Color(0.95, 0.92, 0.85, 0.88), 24.0)
 		if sonido_salto:
 			sonido_salto.play()
+
+
+func _tiene_techo_bajo() -> bool:
+	if colision_cuerpo == null or not (colision_cuerpo.shape is CapsuleShape2D):
+		return test_move(global_transform, Vector2(0.0, -32.0))
+	var cap := colision_cuerpo.shape as CapsuleShape2D
+	if _forma_pie_check == null:
+		_forma_pie_check = CapsuleShape2D.new()
+	_forma_pie_check.radius = maxf(cap.radius - 2.0, 4.0)
+	_forma_pie_check.height = 74.0
+	var consulta := PhysicsShapeQueryParameters2D.new()
+	consulta.shape = _forma_pie_check
+	consulta.transform = global_transform
+	consulta.collision_mask = CAPA_MUNDO | CAPA_INTERACTIVOS
+	consulta.exclude = [get_rid()]
+	return not get_world_2d().direct_space_state.intersect_shape(consulta, 1).is_empty()
+
+
+func _actualizar_estela_voladora(delta: float) -> void:
+	if _estela_voladora == null:
+		return
+	if _estela_restante > 0.0:
+		_estela_restante = maxf(0.0, _estela_restante - delta)
+		_puntos_estela.append(global_position + Vector2(0.0, -4.0))
+		if _puntos_estela.size() > 10:
+			_puntos_estela.pop_front()
+		_estela_voladora.points = PackedVector2Array(_puntos_estela)
+	elif not _puntos_estela.is_empty():
+		_puntos_estela.pop_front()
+		_estela_voladora.points = PackedVector2Array(_puntos_estela)
 
 
 func _actualizar_colision_bolita() -> void:
@@ -559,6 +698,10 @@ func _ejecutar_patada() -> void:
 	temporizador_patada = enfriamiento_patada
 	temporizador_anim_patada = 0.18
 	efecto_patada.visible = false
+	zona_patada.position.x = direccion_mirada * 34.0
+	zona_patada.scale = Vector2(direccion_mirada, 1.0)
+	if _sistema_patada != null:
+		_sistema_patada.iniciar_ataque()
 	if _cinematica != null and perfil_fisica != null:
 		_cinematica.impulsar_deformacion(perfil_fisica.squash_patada)
 	if sonido_patada:
@@ -569,19 +712,28 @@ func _ejecutar_patada() -> void:
 			Color(1.0, 1.0, 1.0, 0.7), 0.62, 0.18)
 	Efectos.chispas(origen + Vector2(direccion_mirada * 18.0, 6.0),
 			Color(1.0, 0.88, 0.45), 6, 34.0, 0.3)
-	_golpear_zona("aereo" if not is_on_floor() else "normal")
+	var tipo_golpe := "aereo" if not is_on_floor() else "normal"
+	_patada_activa_tipo = tipo_golpe
+	_patada_activa_tiempo = 0.09
+	_golpear_zona(tipo_golpe)
 
 
 func _ejecutar_patada_voladora() -> void:
 	temporizador_patada = enfriamiento_voladora
 	temporizador_anim_patada = 0.36
 	efecto_patada.visible = false
+	zona_patada.position.x = direccion_mirada * 34.0
+	zona_patada.scale = Vector2(direccion_mirada * 1.7, 1.4)
+	if _sistema_patada != null:
+		_sistema_patada.iniciar_ataque()
 	Efectos.corte(global_position + Vector2(direccion_mirada * 40.0, 4.0), direccion_mirada,
 			Color(0.6, 0.95, 1.0, 0.95), 1.5, 0.3)
-	zona_patada.scale = Vector2(direccion_mirada * 1.7, 1.4)
 	velocity.x = direccion_mirada * impulso_patada_voladora
 	velocity.y = minf(velocity.y, -150.0)
+	_salto_en_ascenso = false
 	_estela_restante = 0.36
+	_puntos_estela.clear()
+	_puntos_estela.append(global_position + Vector2(0.0, -4.0))
 	if _cinematica != null:
 		_cinematica.impulsar_deformacion(Vector2(1.24, 0.84), Vector2(-1.2, 1.0))
 	if _sonido_patada_voladora:
@@ -589,15 +741,21 @@ func _ejecutar_patada_voladora() -> void:
 	Efectos.anillo(global_position, Color(0.6, 0.92, 1.0), 56.0, 3.0, 0.3)
 	Efectos.destello(global_position + Vector2(direccion_mirada * 30.0, 8.0),
 			Color(0.9, 0.98, 1.0), 26.0)
-	_golpear_zona("voladora")
+	_patada_activa_tipo = "voladora"
+	_patada_activa_tiempo = 0.34
+	if _golpear_zona("voladora"):
+		_patada_activa_tiempo = 0.0
+		_patada_activa_tipo = ""
+		_estela_restante = 0.0
 
 
 func _ejecutar_grito() -> void:
 	_cd_grito = enfriamiento_grito
 	if _sistema_patada != null:
-		_sistema_patada.sacudir_camara(1.0)
+		_sistema_patada.sacudir_camara(0.85)
 	if _cinematica != null:
 		_cinematica.impulsar_deformacion(Vector2(0.76, 1.28), Vector2(1.5, -1.5))
+	Efectos.flash_impacto(torso, Color(1.0, 0.84, 0.38), 0.22)
 	if _sonido_grito:
 		_sonido_grito.play()
 	Efectos.onda(global_position + Vector2(0, -6), Color(1.0, 0.78, 0.32), radio_grito, 0.7)
@@ -618,6 +776,8 @@ func _ejecutar_hielo() -> void:
 	_cd_hielo = enfriamiento_hielo
 	if _sonido_hielo:
 		_sonido_hielo.play()
+	Efectos.flash_impacto(torso, Color(0.55, 0.90, 1.0), 0.20)
+	Efectos.pulso_escarcha(torso, 0.72, 0.36)
 	var centro := global_position + Vector2(direccion_mirada * 46.0, -4.0)
 	Efectos.onda(centro, Color(0.55, 0.86, 1.0), radio_hielo * 0.75, 0.55)
 	Efectos.destello(centro, Color(0.85, 0.97, 1.0), 42.0)
@@ -638,6 +798,9 @@ func _activar_talisman() -> void:
 	_escudo_restante = duracion_escudo
 	escudo_activo = true
 	_burbuja.visible = true
+	Efectos.flash_impacto(torso, Color(0.65, 0.96, 1.0), 0.24)
+	if _cinematica != null:
+		_cinematica.impulsar_deformacion(Vector2(0.84, 1.20), Vector2(0.8, -0.8))
 	if _sonido_escudo:
 		_sonido_escudo.play()
 	Efectos.anillo(global_position, Color(0.55, 0.9, 1.0), 96.0, 6.0, 0.6)
@@ -645,24 +808,42 @@ func _activar_talisman() -> void:
 
 
 func recibir_dano(origen: Vector2) -> void:
-	if _invulnerable > 0.0 or escudo_activo:
+	if _invulnerable > 0.0 or escudo_activo or _muriendo:
 		return
 	_invulnerable = 1.2
+	# Garantiza que un golpe nunca deje bloqueado movimiento, patada o estela.
+	_tiempo_bloqueo_lanzamiento = 0.0
+	_estela_restante = 0.0
+	_patada_activa_tiempo = 0.0
+	_patada_activa_tipo = ""
+	temporizador_anim_patada = 0.0
+	temporizador_patada = minf(temporizador_patada, 0.15)
+	_salto_en_ascenso = false
+	if efecto_patada != null:
+		efecto_patada.visible = false
+	if zona_patada != null:
+		zona_patada.scale = Vector2(direccion_mirada, 1.0)
+
 	GameState.perder_vida()
 	var dir := signf(global_position.x - origen.x)
 	if dir == 0.0:
 		dir = 1.0
 	velocity = Vector2(dir * 260.0, -240.0)
 	if _sistema_patada != null:
-		_sistema_patada.sacudir_camara(0.6, Vector2(dir, -0.4))
+		_sistema_patada.sacudir_camara(0.65, Vector2(dir, -0.4))
 	if _cinematica != null:
 		_cinematica.impulsar_deformacion(Vector2(1.26, 0.74), Vector2(-1.5, 1.5))
-	torso.modulate = Color(1.0, 0.45, 0.45)
-	await get_tree().create_timer(0.35).timeout
-	if not is_inside_tree():
-		return
-	torso.modulate = Color.WHITE
+	Efectos.flash_impacto(torso, Color(1.0, 0.42, 0.42), 0.22)
+
 	if GameState.vidas <= 0:
+		_muriendo = true
+		if _sistema_patada != null:
+			_sistema_patada.cancelar_hitstop()
+		Engine.time_scale = 1.0
+		await get_tree().create_timer(0.35, true, false, true).timeout
+		if not is_inside_tree():
+			return
+		Engine.time_scale = 1.0
 		GameState.reiniciar_vidas()
 		get_tree().reload_current_scene()
 
@@ -697,16 +878,17 @@ func _max_saltos() -> int:
 	return 1 + extra
 
 
-func _golpear_zona(tipo: String) -> void:
+func _golpear_zona(tipo: String) -> bool:
 	if _sistema_patada == null:
-		return
+		return false
 	var resultado := _sistema_patada.golpear_zona(tipo, direccion_mirada, fuerza_patada_x, fuerza_patada_y)
 	if not bool(resultado.get("golpeo", false)):
-		return
+		return false
 	var retroceso: Vector2 = resultado.get("retroceso", Vector2.ZERO)
 	velocity.x += retroceso.x
 	if tipo == "voladora":
 		velocity.y = retroceso.y
+	return true
 
 
 func _animar_personaje(delta: float, entrada_x: float) -> void:
