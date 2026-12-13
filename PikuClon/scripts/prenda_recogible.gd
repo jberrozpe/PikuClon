@@ -39,7 +39,7 @@ func _on_body_entered(body: Node2D) -> void:
 	Efectos.chispas(global_position, Color.WHITE, 14, 70.0, 0.45)
 	_mostrar_aviso_flotante()
 	if _sonido != null and _sonido.stream != null:
-		_sonido.play()
+		Efectos.reproducir_sfx_nodo(_sonido, false)
 		if _visual != null:
 			_visual.visible = false
 		await _sonido.finished

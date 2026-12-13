@@ -14,7 +14,7 @@ func recibir_patada(_tipo: String) -> void:
 	Efectos.anillo(global_position, color_trozos.lightened(0.3), 110.0, 6.0, 0.5)
 	Efectos.destello(global_position, Color(1, 1, 1, 0.9), 36.0)
 	if has_node("Sonido"):
-		$Sonido.play()
+		Efectos.reproducir_sfx_nodo($Sonido, true)
 	var colision := get_node_or_null("CollisionShape2D") as CollisionShape2D
 	if colision != null:
 		colision.set_deferred("disabled", true)

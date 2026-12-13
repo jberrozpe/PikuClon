@@ -624,7 +624,7 @@ func _hacer_salto(es_doble: bool) -> void:
 		Efectos.chispas(global_position + Vector2(0, 20), Color(1.0, 0.95, 0.62),
 				9, 46.0, 0.35)
 		if _sonido_doble_salto:
-			_sonido_doble_salto.play()
+			Efectos.reproducir_sfx_nodo(_sonido_doble_salto, true)
 	else:
 		_saltos_usados = 1
 		velocity.y = velocidad_salto
@@ -635,7 +635,7 @@ func _hacer_salto(es_doble: bool) -> void:
 		Efectos.polvo(global_position + Vector2(0.0, 34.0), -direccion_mirada * 0.3, 4,
 				Color(0.95, 0.92, 0.85, 0.88), 24.0)
 		if sonido_salto:
-			sonido_salto.play()
+			Efectos.reproducir_sfx_nodo(sonido_salto, true)
 
 
 func _tiene_techo_bajo() -> bool:
@@ -705,7 +705,7 @@ func _ejecutar_patada() -> void:
 	if _cinematica != null and perfil_fisica != null:
 		_cinematica.impulsar_deformacion(perfil_fisica.squash_patada)
 	if sonido_patada:
-		sonido_patada.play()
+		Efectos.reproducir_sfx_nodo(sonido_patada, true)
 	var origen := global_position + Vector2(direccion_mirada * 30.0, 4.0)
 	Efectos.corte(origen, direccion_mirada, Color(1.0, 0.92, 0.55, 0.95), 1.0, 0.22)
 	Efectos.corte(origen + Vector2(direccion_mirada * 8.0, -6.0), direccion_mirada,
@@ -737,7 +737,7 @@ func _ejecutar_patada_voladora() -> void:
 	if _cinematica != null:
 		_cinematica.impulsar_deformacion(Vector2(1.24, 0.84), Vector2(-1.2, 1.0))
 	if _sonido_patada_voladora:
-		_sonido_patada_voladora.play()
+		Efectos.reproducir_sfx_nodo(_sonido_patada_voladora, true)
 	Efectos.anillo(global_position, Color(0.6, 0.92, 1.0), 56.0, 3.0, 0.3)
 	Efectos.destello(global_position + Vector2(direccion_mirada * 30.0, 8.0),
 			Color(0.9, 0.98, 1.0), 26.0)
@@ -757,7 +757,7 @@ func _ejecutar_grito() -> void:
 		_cinematica.impulsar_deformacion(Vector2(0.76, 1.28), Vector2(1.5, -1.5))
 	Efectos.flash_impacto(torso, Color(1.0, 0.84, 0.38), 0.22)
 	if _sonido_grito:
-		_sonido_grito.play()
+		Efectos.reproducir_sfx_nodo(_sonido_grito, false)
 	Efectos.onda(global_position + Vector2(0, -6), Color(1.0, 0.78, 0.32), radio_grito, 0.7)
 	Efectos.anillo(global_position, Color(1, 1, 1, 0.85), radio_grito * 0.75, 5.0, 0.5)
 	Efectos.chispas(global_position + Vector2(0, 6), Color(0.95, 0.9, 0.8), 14, 90.0, 0.5)
@@ -775,7 +775,7 @@ func _ejecutar_grito() -> void:
 func _ejecutar_hielo() -> void:
 	_cd_hielo = enfriamiento_hielo
 	if _sonido_hielo:
-		_sonido_hielo.play()
+		Efectos.reproducir_sfx_nodo(_sonido_hielo, false)
 	Efectos.flash_impacto(torso, Color(0.55, 0.90, 1.0), 0.20)
 	Efectos.pulso_escarcha(torso, 0.72, 0.36)
 	var centro := global_position + Vector2(direccion_mirada * 46.0, -4.0)
@@ -802,7 +802,7 @@ func _activar_talisman() -> void:
 	if _cinematica != null:
 		_cinematica.impulsar_deformacion(Vector2(0.84, 1.20), Vector2(0.8, -0.8))
 	if _sonido_escudo:
-		_sonido_escudo.play()
+		Efectos.reproducir_sfx_nodo(_sonido_escudo, false)
 	Efectos.anillo(global_position, Color(0.55, 0.9, 1.0), 96.0, 6.0, 0.6)
 	Efectos.chispas(global_position, Color(0.75, 0.95, 1.0), 12, 60.0, 0.4)
 
@@ -864,9 +864,9 @@ func lanzar_en_arco(velocidad_inicial: Vector2, tiempo_control_bloqueado: float 
 	if _sistema_patada != null:
 		_sistema_patada.sacudir_camara(0.75, velocidad_inicial.normalized())
 	if _sonido_patada_voladora != null:
-		_sonido_patada_voladora.play()
+		Efectos.reproducir_sfx_nodo(_sonido_patada_voladora, true)
 	elif sonido_salto != null:
-		sonido_salto.play()
+		Efectos.reproducir_sfx_nodo(sonido_salto, true)
 
 
 func _max_saltos() -> int:

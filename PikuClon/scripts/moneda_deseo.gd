@@ -16,5 +16,5 @@ func _on_body_entered(body: Node2D) -> void:
 	Efectos.destello(global_position, Color(1.0, 0.85, 0.35), 44.0)
 	Efectos.chispas(global_position, Color(1.0, 0.9, 0.5), 16, 110.0, 0.6)
 	if has_node("Sonido"):
-		$Sonido.play()
+		Efectos.reproducir_sfx_nodo($Sonido, true)
 	queue_free()

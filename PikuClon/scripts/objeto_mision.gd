@@ -32,6 +32,6 @@ func _on_body_entered(body: Node2D) -> void:
 	GameState.recoger_estrella()
 	visual.visible = false
 	$CollisionShape2D.set_deferred("disabled", true)
-	sonido_recoger.play()
+	Efectos.reproducir_sfx_nodo(sonido_recoger, false)
 	await sonido_recoger.finished
 	queue_free()

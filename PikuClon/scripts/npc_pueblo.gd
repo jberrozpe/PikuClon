@@ -49,14 +49,14 @@ func _avanzar_dialogo() -> void:
 		GameState.dialogo_abierto = true
 		indicador.visible = false
 		if sonido_hablar:
-			sonido_hablar.play()
+			Efectos.reproducir_sfx_nodo(sonido_hablar, true)
 		return
 
 	_indice_frase += 1
 	if _indice_frase < _frases_actuales.size():
 		texto_bocadillo.text = _frases_actuales[_indice_frase]
 		if sonido_hablar:
-			sonido_hablar.play()
+			Efectos.reproducir_sfx_nodo(sonido_hablar, true)
 	else:
 		bocadillo.visible = false
 		GameState.dialogo_abierto = false

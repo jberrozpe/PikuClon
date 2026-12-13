@@ -40,7 +40,7 @@ func _entrar() -> void:
 	_activando = true
 	_indicador.visible = false
 	if _sonido != null and _sonido.stream != null:
-		_sonido.play()
+		Efectos.reproducir_sfx_nodo(_sonido, false)
 
 	var tw := create_tween()
 	tw.tween_property(_hoja, "scale:x", 0.14, 0.22).set_ease(Tween.EASE_OUT)

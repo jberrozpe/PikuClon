@@ -33,7 +33,7 @@ func _on_body_entered(body: Node2D) -> void:
 	if _visual != null:
 		_visual.visible = false
 	if _sonido != null and _sonido.stream != null:
-		_sonido.play()
+		Efectos.reproducir_sfx_nodo(_sonido, false)
 		await _sonido.finished
 	if is_inside_tree():
 		queue_free()

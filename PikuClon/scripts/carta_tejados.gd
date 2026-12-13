@@ -24,6 +24,6 @@ func _on_body_entered(body: Node2D) -> void:
 	GameState.recoger_carta_tejados()
 	visual.visible = false
 	$CollisionShape2D.set_deferred("disabled", true)
-	sonido.play()
+	Efectos.reproducir_sfx_nodo(sonido, false)
 	await sonido.finished
 	queue_free()

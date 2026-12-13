@@ -24,7 +24,7 @@ func recibir_grito(direccion: float) -> void:
 	_roto = true
 	GameState.dialogo_abierto = false
 	if sonido != null:
-		sonido.play()
+		Efectos.reproducir_sfx_nodo(sonido, false)
 	Efectos.trozos(global_position, color_trozos, tamano_trozos, 130.0)
 	Efectos.anillo(global_position, color_trozos.lightened(0.35), 120.0, 6.0, 0.5)
 	Efectos.destello(global_position, Color(1, 1, 1, 0.9), 40.0)

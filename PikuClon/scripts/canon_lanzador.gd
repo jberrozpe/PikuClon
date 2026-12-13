@@ -81,7 +81,7 @@ func _iniciar_disparo(jugador: CharacterBody2D) -> void:
 	Efectos.chispas(origen_disparo, Color("ffd166"), 14, 75.0, 0.45)
 	Efectos.onda(origen_disparo, Color("f4a261"), 110.0, 0.45)
 	if _sonido != null and _sonido.stream != null:
-		_sonido.play()
+		Efectos.reproducir_sfx_nodo(_sonido, true)
 
 	jugador.global_position = origen_disparo
 	jugador.set_physics_process(true)

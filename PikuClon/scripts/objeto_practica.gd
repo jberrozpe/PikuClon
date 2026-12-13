@@ -45,7 +45,7 @@ func recibir_patada(tipo_golpe: String) -> void:
 	_roto = true
 	$CollisionShape2D.set_deferred("disabled", true)
 	if sonido != null and sonido.stream != null:
-		sonido.play()
+		Efectos.reproducir_sfx_nodo(sonido, true)
 	Efectos.trozos(global_position, color_golpe, 7, 95.0)
 	Efectos.anillo(global_position, color_golpe, 74.0)
 	Efectos.destello(global_position, Color(1, 1, 1, 0.9), 30.0)

@@ -83,13 +83,13 @@ func _avanzar() -> void:
 		_ajustar_bocadillo()
 		indicador.visible = false
 		GameState.dialogo_abierto = true
-		sonido.play()
+		Efectos.reproducir_sfx_nodo(sonido, true)
 		return
 
 	_indice += 1
 	if _indice < _frases.size():
 		texto.text = _frases[_indice]
-		sonido.play()
+		Efectos.reproducir_sfx_nodo(sonido, true)
 	else:
 		bocadillo.visible = false
 		indicador.visible = true

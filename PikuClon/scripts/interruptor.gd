@@ -60,7 +60,7 @@ func _actualizar_estado() -> void:
 		_esta_activo = nuevo_estado
 		estado_cambiado.emit(_esta_activo)
 		if _esta_activo:
-			sonido_activacion.play()
+			Efectos.reproducir_sfx_nodo(sonido_activacion, true)
 			activado.emit()
 		else:
 			desactivado.emit()

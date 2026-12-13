@@ -248,7 +248,7 @@ func _viajar(ruta: String, punto: String) -> void:
 
 	# 2) El globo despega hacia arriba con el jugador a bordo.
 	if sonido_despegue != null:
-		sonido_despegue.play()
+		Efectos.reproducir_sfx_nodo(sonido_despegue, false)
 	var destino := global_position + Vector2(0, -1100)
 	var despegue := create_tween()
 	despegue.set_parallel(true)

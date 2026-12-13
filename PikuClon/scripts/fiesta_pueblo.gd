@@ -70,7 +70,7 @@ func _lanzar_fuego() -> void:
 	var centro := Vector2(randf_range(350.0, 2050.0), randf_range(90.0, 240.0))
 	var color: Color = COLORES_FUEGOS[randi() % COLORES_FUEGOS.size()]
 	if sonido_cohete:
-		sonido_cohete.play()
+		Efectos.reproducir_sfx_nodo(sonido_cohete, true)
 
 	for i in range(12):
 		var angulo := (TAU / 12.0) * i + randf_range(-0.15, 0.15)

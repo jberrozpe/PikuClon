@@ -18,6 +18,7 @@ func _ready() -> void:
 	TemaUI.aplicar(contenedor)
 	TemaUI.vistir_panel(panel, TemaUI.NARANJA)
 	_construir_botones()
+	_construir_volumen()
 	_construir_controles()
 
 
@@ -38,12 +39,15 @@ func _unhandled_input(evento: InputEvent) -> void:
 	get_viewport().set_input_as_handled()
 
 
+var _sliders_volumen: Dictionary = {}
+
 func abrir() -> void:
 	if abierto:
 		return
 	abierto = true
 	contenedor.visible = true
 	get_tree().paused = true
+	_sincronizar_sliders_volumen()
 	_foco_primer_boton()
 
 
@@ -78,6 +82,70 @@ func _construir_botones() -> void:
 			boton.add_theme_stylebox_override("normal", TemaUI.caja(COLOR_SALIR, Color("b52b36"), 12, 2, 12, 6))
 			boton.add_theme_stylebox_override("hover", TemaUI.caja(Color("f0525f"), Color("b52b36"), 12, 2, 12, 6))
 			boton.add_theme_stylebox_override("pressed", TemaUI.caja(Color("b52b36"), Color("8f1f29"), 12, 2, 12, 6))
+
+
+func _construir_volumen() -> void:
+	var titulo := Label.new()
+	titulo.text = "AUDIO"
+	titulo.add_theme_font_size_override("font_size", 15)
+	titulo.add_theme_color_override("font_color", TemaUI.NARANJA)
+	controles.add_child(titulo)
+
+	var estilo_pista := TemaUI.caja(TemaUI.CREMA_HONDA, Color("d8c8a8"), 6, 1, 0, 4)
+	var estilo_relleno := TemaUI.caja(TemaUI.TEAL, Color("1f9a8f"), 6, 1, 0, 4)
+
+	for item in [["General", "Master"], ["Música", "Music"], ["Efectos", "SFX"]]:
+		var nombre_ui: String = item[0]
+		var bus: String = item[1]
+		var fila := HBoxContainer.new()
+		fila.add_theme_constant_override("separation", 8)
+		controles.add_child(fila)
+
+		var etiqueta := Label.new()
+		etiqueta.text = nombre_ui
+		etiqueta.custom_minimum_size = Vector2(62, 0)
+		etiqueta.add_theme_font_size_override("font_size", 13)
+		etiqueta.add_theme_color_override("font_color", TemaUI.TINTA)
+		fila.add_child(etiqueta)
+
+		var slider := HSlider.new()
+		slider.min_value = 0.0
+		slider.max_value = 1.0
+		slider.step = 0.05
+		slider.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		slider.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		slider.focus_mode = Control.FOCUS_ALL
+		slider.add_theme_stylebox_override("slider", estilo_pista)
+		slider.add_theme_stylebox_override("grabber_area", estilo_relleno)
+		slider.add_theme_stylebox_override("grabber_area_highlight", estilo_relleno)
+		var vol_inicial := MusicaManager.obtener_volumen(bus) if MusicaManager != null else 1.0
+		slider.set_value_no_signal(vol_inicial)
+		fila.add_child(slider)
+
+		var pct := Label.new()
+		pct.text = "%d%%" % roundi(vol_inicial * 100.0)
+		pct.custom_minimum_size = Vector2(38, 0)
+		pct.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		pct.add_theme_font_size_override("font_size", 12)
+		pct.add_theme_color_override("font_color", Color("6b5f54"))
+		fila.add_child(pct)
+
+		slider.value_changed.connect(func(val: float) -> void:
+			pct.text = "%d%%" % roundi(val * 100.0)
+			if MusicaManager != null:
+				MusicaManager.establecer_volumen(bus, val)
+		)
+		_sliders_volumen[bus] = {"slider": slider, "pct": pct}
+
+
+func _sincronizar_sliders_volumen() -> void:
+	if MusicaManager == null:
+		return
+	for bus in _sliders_volumen:
+		var datos: Dictionary = _sliders_volumen[bus]
+		var val := MusicaManager.obtener_volumen(bus)
+		(datos["slider"] as HSlider).set_value_no_signal(val)
+		(datos["pct"] as Label).text = "%d%%" % roundi(val * 100.0)
 
 
 func _construir_controles() -> void:

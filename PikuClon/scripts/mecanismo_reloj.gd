@@ -37,7 +37,7 @@ func recibir_patada(_tipo: String = "normal") -> void:
 	GameState.marcar_reloj_inglaterra()
 	_actualizar_manecillas()
 	if _sonido != null and _sonido.stream != null:
-		_sonido.play()
+		Efectos.reproducir_sfx_nodo(_sonido, true)
 	Efectos.onda(global_position, Color("FFD166"), 170.0, 0.6)
 	Efectos.chispas(global_position, Color("FFF3B0"), 16, 110.0, 0.5)
 	if GameState.oveja_en_redil:

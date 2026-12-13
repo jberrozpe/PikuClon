@@ -85,7 +85,7 @@ func _chocar_y_aturdir() -> void:
 	estado = Estado.ATURDIDO
 	_temporizador = 3.8
 	if sonido_choque:
-		sonido_choque.play()
+		Efectos.reproducir_sfx_nodo(sonido_choque, true)
 	_actualizar_hud()
 
 
@@ -118,7 +118,7 @@ func _recibir_dano_confetti() -> void:
 	particulas_confetti.restart()
 	particulas_confetti.emitting = true
 	if sonido_golpe:
-		sonido_golpe.play()
+		Efectos.reproducir_sfx_nodo(sonido_golpe, true)
 
 	if vida <= 0:
 		estado = Estado.DERROTADO

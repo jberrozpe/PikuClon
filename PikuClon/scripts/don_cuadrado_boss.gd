@@ -88,12 +88,12 @@ func _recibir_dano() -> void:
 	_invulnerable = 1.0
 	_actualizar_barra()
 	if sonido_golpe:
-		sonido_golpe.play()
+		Efectos.reproducir_sfx_nodo(sonido_golpe, true)
 
 	if vida <= 0:
 		_derrotado = true
 		if sonido_derrota:
-			sonido_derrota.play()
+			Efectos.reproducir_sfx_nodo(sonido_derrota, false)
 		GameState.derrotar_boss()
 		await get_tree().create_timer(1.6).timeout
 		GameState.ir_a_escena("res://escenas/fiesta_final.tscn", "")

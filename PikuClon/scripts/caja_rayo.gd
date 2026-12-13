@@ -16,4 +16,4 @@ func _on_body_entered(body: Node2D) -> void:
 		if not GameState.rayo_en_caja:
 			GameState.marcar_rayo_en_caja()
 			if sonido_exito:
-				sonido_exito.play()
+				Efectos.reproducir_sfx_nodo(sonido_exito, false)

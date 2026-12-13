@@ -33,7 +33,7 @@ func _physics_process(delta: float) -> void:
 func abrir() -> void:
 	if not esta_abierta:
 		esta_abierta = true
-		sonido_puerta.play()
+		Efectos.reproducir_sfx_nodo(sonido_puerta, false)
 
 
 func cerrar() -> void:

@@ -292,3 +292,65 @@ static func pulso_escarcha(
 		0.0,
 		duracion
 	).set_ease(Tween.EASE_OUT)
+
+
+## Reproduce un AudioStreamPlayer o AudioStreamPlayer2D asignando bus "SFX" y
+## variación opcional de pitch para evitar fatiga auditiva en sonidos repetitivos.
+static func reproducir_sfx_nodo(
+		reproductor: Node,
+		variar_pitch: bool = false,
+		rango_pitch: Vector2 = Vector2(0.94, 1.06),
+		bus: StringName = &"SFX"
+) -> void:
+	if reproductor == null or not is_instance_valid(reproductor):
+		return
+	if reproductor is AudioStreamPlayer:
+		var p := reproductor as AudioStreamPlayer
+		p.bus = bus
+		if variar_pitch:
+			p.pitch_scale = randf_range(rango_pitch.x, rango_pitch.y)
+		p.play()
+	elif reproductor is AudioStreamPlayer2D:
+		var p2d := reproductor as AudioStreamPlayer2D
+		p2d.bus = bus
+		if variar_pitch:
+			p2d.pitch_scale = randf_range(rango_pitch.x, rango_pitch.y)
+		p2d.play()
+
+
+## Reproduce un AudioStream de un solo uso (global o 2D posicional si pos es Vector2)
+## en el bus indicado y se autodestruye al terminar.
+static func reproducir_sfx(
+		stream: AudioStream,
+		pos: Variant = null,
+		variar_pitch: bool = false,
+		volumen_db: float = 0.0,
+		bus: StringName = &"SFX"
+) -> void:
+	if DisplayServer.get_name() == "headless" or stream == null:
+		return
+	var raiz := _raiz()
+	if raiz == null:
+		return
+	if pos is Vector2:
+		var p2d := AudioStreamPlayer2D.new()
+		p2d.stream = stream
+		p2d.bus = bus
+		p2d.volume_db = volumen_db
+		p2d.global_position = pos as Vector2
+		if variar_pitch:
+			p2d.pitch_scale = randf_range(0.94, 1.06)
+		p2d.finished.connect(p2d.queue_free)
+		raiz.add_child(p2d)
+		p2d.play()
+	else:
+		var p := AudioStreamPlayer.new()
+		p.stream = stream
+		p.bus = bus
+		p.volume_db = volumen_db
+		if variar_pitch:
+			p.pitch_scale = randf_range(0.94, 1.06)
+		p.finished.connect(p.queue_free)
+		raiz.add_child(p)
+		p.play()
+

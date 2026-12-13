@@ -28,4 +28,4 @@ func _on_body_entered(body: Node2D) -> void:
 func _animar_y_sonar() -> void:
 	visual.scale = Vector2(1.26, 0.72)
 	if sonido:
-		sonido.play()
+		Efectos.reproducir_sfx_nodo(sonido, true)

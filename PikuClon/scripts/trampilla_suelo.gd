@@ -49,7 +49,7 @@ func establecer_abierta(abierta: bool) -> void:
 		return
 	esta_abierta = abierta
 	if _sonido != null and _sonido.stream != null:
-		_sonido.play()
+		Efectos.reproducir_sfx_nodo(_sonido, false)
 	_colision.set_deferred("disabled", abierta)
 
 	if _tween != null and _tween.is_running():

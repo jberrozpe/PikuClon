@@ -55,7 +55,7 @@ func recibir_patada(_tipo: String = "normal") -> void:
 	if _cuco != null:
 		_cuco.visible = true
 	if _sonido != null and _sonido.stream != null:
-		_sonido.play()
+		Efectos.reproducir_sfx_nodo(_sonido, true)
 	Efectos.onda(global_position, Color("FFD166"), 180.0, 0.65)
 	Efectos.chispas(global_position, Color("FFF3B0"), 18, 120.0, 0.55)
 	_mostrar_aviso("¡CU-CÚ! ¡Reloj en marcha! (Inglaterra desbloqueada)", 4.0)

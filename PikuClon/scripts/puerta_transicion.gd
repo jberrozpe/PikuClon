@@ -244,7 +244,7 @@ func _activar() -> void:
 	_puede_activar = false
 	indicador.visible = false
 	if sonido != null:
-		sonido.play()
+		Efectos.reproducir_sfx_nodo(sonido, false)
 
 	var tw := create_tween()
 	tw.set_parallel(true)

@@ -95,13 +95,13 @@ func _avanzar_dialogo() -> void:
 		bocadillo.visible = true
 		indicador.visible = false
 		GameState.dialogo_abierto = true
-		sonido_hablar.play()
+		Efectos.reproducir_sfx_nodo(sonido_hablar, true)
 		return
 
 	_indice_frase += 1
 	if _indice_frase < _frases_actuales.size():
 		texto_bocadillo.text = _frases_actuales[_indice_frase]
-		sonido_hablar.play()
+		Efectos.reproducir_sfx_nodo(sonido_hablar, true)
 	else:
 		bocadillo.visible = false
 		indicador.visible = true
@@ -142,7 +142,7 @@ func _cerrar_dialogo() -> void:
 
 
 func _celebrar() -> void:
-	sonido_exito.play()
+	Efectos.reproducir_sfx_nodo(sonido_exito, false)
 	var centro := global_position + Vector2(0, -56)
 	Efectos.anillo(centro, Color(1, 0.86, 0.35), 170.0, 7.0, 0.9)
 	Efectos.destello(centro, Color(1, 0.95, 0.6), 52.0)

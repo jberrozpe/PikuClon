@@ -76,7 +76,7 @@ func _alternar_dialogo() -> void:
 
 	GameState.dialogo_abierto = true
 	indicador.visible = false
-	sonido_hablar.play()
+	Efectos.reproducir_sfx_nodo(sonido_hablar, true)
 
 
 func _on_body_entered(body: Node2D) -> void:
@@ -117,5 +117,5 @@ func _reproducir_dialogo_modular() -> void:
 		seq = secuencia_dialogo
 	if seq != null:
 		indicador.visible = false
-		sonido_hablar.play()
+		Efectos.reproducir_sfx_nodo(sonido_hablar, true)
 		director.reproducir(seq, self)
