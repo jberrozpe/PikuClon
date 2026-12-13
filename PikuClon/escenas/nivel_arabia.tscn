@@ -127,6 +127,11 @@ color = Color(1, 0.9, 0.7, 1)
 [node name="Paisaje" type="Node2D" parent="."]
 z_index = -6
 script = ExtResource("1_paisajegd")
+estilo = "arabia"
+ancho = 7600.0
+sol_x = 3800.0
+sol_y = 165.0
+sol_radio = 96.0
 
 [node name="ParallaxArabia" type="Node2D" parent="."]
 z_index = -4
@@ -139,11 +144,6 @@ repeat_size = Vector2(2000, 0)
 position = Vector2(0, 540)
 color = Color(0.88, 0.68, 0.42, 0.48)
 polygon = PackedVector2Array(0, 280, 0, -30, 360, -110, 780, -25, 1280, -135, 1740, -45, 2000, -30, 2000, 280)
-estilo = "arabia"
-ancho = 7600.0
-sol_x = 3800.0
-sol_y = 165.0
-sol_radio = 96.0
 
 [node name="VientoArena" type="Node2D" parent="."]
 script = ExtResource("92_viento")
@@ -152,18 +152,18 @@ script = ExtResource("92_viento")
 
 [node name="Palmera1" type="Sprite2D" parent="Decoracion"]
 z_index = 2
-position = Vector2(1470, 431.5)
+position = Vector2(1470, 407.0)
 texture = ExtResource("30_palmera_det")
 scale = Vector2(0.83, 0.83)
 
 [node name="Palmera2" type="Sprite2D" parent="Decoracion"]
 z_index = 2
-position = Vector2(2030, 444.5)
+position = Vector2(2030, 420.25)
 texture = ExtResource("30_palmera_det")
 scale = Vector2(0.75, 0.75)
 
 [node name="Camello1" type="Sprite2D" parent="Decoracion"]
-position = Vector2(760, 480)
+position = Vector2(760, 456.0)
 texture = ExtResource("31_camello_det")
 scale = Vector2(0.75, 0.75)
 script = ExtResource("91_camello_pasea")
@@ -173,7 +173,7 @@ recorrido = 120.0
 
 
 [node name="Camello2" type="Sprite2D" parent="Decoracion"]
-position = Vector2(2350, 486)
+position = Vector2(2350, 461.75)
 texture = ExtResource("31_camello_det")
 scale = Vector2(0.7, 0.7)
 script = ExtResource("91_camello_pasea")
@@ -183,7 +183,7 @@ recorrido = 60.0
 
 
 [node name="Camello3" type="Sprite2D" parent="Decoracion"]
-position = Vector2(3350, 484)
+position = Vector2(3350, 459.4)
 texture = ExtResource("31_camello_det")
 scale = Vector2(0.72, 0.72)
 script = ExtResource("91_camello_pasea")
@@ -193,16 +193,16 @@ recorrido = 140.0
 
 
 [node name="RocaDesierto1" type="Sprite2D" parent="Decoracion"]
-position = Vector2(1900, 504.75)
+position = Vector2(1900, 480.75)
 texture = ExtResource("4_rocadesierto")
 scale = Vector2(1.15, 1.15)
 
 [node name="RocaDesierto2" type="Sprite2D" parent="Decoracion"]
-position = Vector2(3050, 513.0)
+position = Vector2(3050, 489.0)
 texture = ExtResource("4_rocadesierto")
 
 [node name="JarronSello" type="StaticBody2D" parent="Decoracion"]
-position = Vector2(3660, 505)
+position = Vector2(3660, 496)
 script = ExtResource("97_jarron_roto")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Decoracion/JarronSello"]
@@ -216,7 +216,7 @@ texture = ExtResource("36_jarron_a")
 
 [node name="Jarron2" type="Sprite2D" parent="Decoracion"]
 z_index = 2
-position = Vector2(4120, 518)
+position = Vector2(4120, 493.6)
 texture = ExtResource("37_jarron_r")
 scale = Vector2(0.9, 0.9)
 script = ExtResource("93_brillo")
@@ -224,25 +224,25 @@ script = ExtResource("93_brillo")
 
 [node name="Palmera3" type="Sprite2D" parent="Decoracion"]
 z_index = 2
-position = Vector2(1330, 464.0)
+position = Vector2(1330, 440.0)
 texture = ExtResource("30_palmera_det")
 scale = Vector2(0.63, 0.63)
 
 [node name="Jarron3" type="Sprite2D" parent="Decoracion"]
 z_index = 2
-position = Vector2(1420, 525)
+position = Vector2(1420, 500.8)
 texture = ExtResource("38_jarron_w")
 scale = Vector2(0.9, 0.9)
 script = ExtResource("93_brillo")
 
 
 [node name="RocaDesierto3" type="Sprite2D" parent="Decoracion"]
-position = Vector2(1760, 518.5)
+position = Vector2(1760, 494.5)
 texture = ExtResource("4_rocadesierto")
 scale = Vector2(0.9, 0.9)
 
 [node name="Camello4" type="Sprite2D" parent="Decoracion"]
-position = Vector2(2250, 486)
+position = Vector2(2250, 461.75)
 texture = ExtResource("31_camello_det")
 scale = Vector2(0.7, 0.7)
 script = ExtResource("91_camello_pasea")
@@ -252,7 +252,7 @@ recorrido = 55.0
 
 
 [node name="Camello5" type="Sprite2D" parent="Decoracion"]
-position = Vector2(4600, 484)
+position = Vector2(4600, 459.4)
 texture = ExtResource("31_camello_det")
 scale = Vector2(0.72, 0.72)
 script = ExtResource("91_camello_pasea")
@@ -262,18 +262,18 @@ recorrido = 150.0
 
 
 [node name="RocaDesierto4" type="Sprite2D" parent="Decoracion"]
-position = Vector2(4850, 513.0)
+position = Vector2(4850, 489.0)
 texture = ExtResource("4_rocadesierto")
 
 [node name="Palmera4" type="Sprite2D" parent="Decoracion"]
 z_index = 2
-position = Vector2(5230, 451.0)
+position = Vector2(5230, 426.85)
 texture = ExtResource("30_palmera_det")
 scale = Vector2(0.71, 0.71)
 
 [node name="Jarron4" type="Sprite2D" parent="Decoracion"]
 z_index = 2
-position = Vector2(4320, 512)
+position = Vector2(4320, 488.0)
 texture = ExtResource("36_jarron_a")
 scale = Vector2(0.8, 0.8)
 script = ExtResource("93_brillo")
@@ -303,44 +303,44 @@ scale = Vector2(0.85, 0.85)
 
 [node name="FormacionRoca" type="Sprite2D" parent="Decoracion"]
 z_index = 1
-position = Vector2(3900, 406)
+position = Vector2(3900, 382.5)
 texture = ExtResource("32_formacion")
 scale = Vector2(0.85, 0.85)
 
 [node name="OasisNuevo" type="Sprite2D" parent="Decoracion"]
-position = Vector2(1750, 504)
+position = Vector2(1750, 480)
 texture = ExtResource("33_oasis")
 scale = Vector2(1.2, 1.2)
 
 [node name="Calavera" type="Sprite2D" parent="Decoracion"]
-position = Vector2(2020, 528)
+position = Vector2(2020, 504)
 texture = ExtResource("34_calavera")
 scale = Vector2(0.8, 0.8)
 
 [node name="Agave1" type="Sprite2D" parent="Decoracion"]
-position = Vector2(1000, 515)
+position = Vector2(1000, 491.3)
 texture = ExtResource("35_agave")
 scale = Vector2(0.85, 0.85)
 
 [node name="Agave2" type="Sprite2D" parent="Decoracion"]
-position = Vector2(2850, 515)
+position = Vector2(2850, 488.2)
 texture = ExtResource("35_agave")
 scale = Vector2(0.9, 0.9)
 
 [node name="Agave3" type="Sprite2D" parent="Decoracion"]
-position = Vector2(4470, 515)
+position = Vector2(4470, 494.4)
 texture = ExtResource("35_agave")
 scale = Vector2(0.8, 0.8)
 
 [node name="Palmera5" type="Sprite2D" parent="Decoracion"]
 z_index = 2
-position = Vector2(1180, 452)
+position = Vector2(1180, 428.5)
 texture = ExtResource("30_palmera_det")
 scale = Vector2(0.7, 0.7)
 
 [node name="Palmera6" type="Sprite2D" parent="Decoracion"]
 z_index = 2
-position = Vector2(2620, 452)
+position = Vector2(2620, 425.2)
 texture = ExtResource("30_palmera_det")
 scale = Vector2(0.72, 0.72)
 
@@ -398,53 +398,53 @@ color = Color(0.93, 0.79, 0.52, 1)
 
 [node name="Palmera7" type="Sprite2D" parent="Decoracion"]
 z_index = 2
-position = Vector2(5950, 452)
+position = Vector2(5950, 428.5)
 texture = ExtResource("30_palmera_det")
 scale = Vector2(0.7, 0.7)
 
 [node name="Palmera8" type="Sprite2D" parent="Decoracion"]
 z_index = 2
-position = Vector2(6900, 452)
+position = Vector2(6900, 421.9)
 texture = ExtResource("30_palmera_det")
 scale = Vector2(0.74, 0.74)
 
 [node name="Agave4" type="Sprite2D" parent="Decoracion"]
-position = Vector2(5600, 515)
+position = Vector2(5600, 491.3)
 texture = ExtResource("35_agave")
 scale = Vector2(0.85, 0.85)
 
 [node name="Agave5" type="Sprite2D" parent="Decoracion"]
-position = Vector2(7300, 515)
+position = Vector2(7300, 488.2)
 texture = ExtResource("35_agave")
 scale = Vector2(0.9, 0.9)
 
 [node name="Jarron5" type="Sprite2D" parent="Decoracion"]
 z_index = 2
-position = Vector2(6350, 512)
+position = Vector2(6350, 488.0)
 texture = ExtResource("36_jarron_a")
 scale = Vector2(0.8, 0.8)
 script = ExtResource("93_brillo")
 
 [node name="Jarron6" type="Sprite2D" parent="Decoracion"]
 z_index = 2
-position = Vector2(6450, 525)
+position = Vector2(6450, 500.8)
 texture = ExtResource("38_jarron_w")
 scale = Vector2(0.9, 0.9)
 script = ExtResource("93_brillo")
 
 [node name="Calavera2" type="Sprite2D" parent="Decoracion"]
-position = Vector2(7400, 528)
+position = Vector2(7400, 504)
 texture = ExtResource("34_calavera")
 scale = Vector2(0.8, 0.8)
 
 [node name="FormacionRoca2" type="Sprite2D" parent="Decoracion"]
 z_index = 1
-position = Vector2(7150, 424)
+position = Vector2(7150, 401.5)
 texture = ExtResource("32_formacion")
 scale = Vector2(0.75, 0.75)
 
 [node name="CamelloBebe" type="Sprite2D" parent="Decoracion"]
-position = Vector2(1560, 500)
+position = Vector2(1560, 478.2)
 texture = ExtResource("31_camello_det")
 scale = Vector2(0.56, 0.56)
 script = ExtResource("91_camello_pasea")
@@ -608,7 +608,7 @@ escena_destino = "res://escenas/pueblo.tscn"
 punto_aparicion_destino = "PuntoDesdeViaje"
 
 [node name="Jugador" type="CharacterBody2D" parent="."]
-position = Vector2(220, 520)
+position = Vector2(220, 504)
 script = ExtResource("1_jugador")
 camara_limite_inferior = 800
 camara_limite_izquierdo = 0

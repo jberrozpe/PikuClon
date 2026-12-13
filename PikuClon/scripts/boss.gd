@@ -65,12 +65,15 @@ func _physics_process(delta: float) -> void:
 			visual.scale = visual.scale.lerp(Vector2(0.1, 0.1), 3.0 * delta)
 
 	move_and_slide()
+	global_position.x = clampf(global_position.x, limite_izq - 10.0, limite_der + 10.0)
 
 
 func _iniciar_embestida() -> void:
-	var jugador := get_parent().get_node_or_null("Jugador")
-	if jugador is Node2D:
-		_direccion = signf((jugador as Node2D).global_position.x - global_position.x)
+	var jugador := get_parent().get_node_or_null("Jugador") as Node2D
+	if jugador == null:
+		jugador = get_tree().get_first_node_in_group("jugador") as Node2D
+	if jugador != null:
+		_direccion = signf(jugador.global_position.x - global_position.x)
 		if _direccion == 0.0:
 			_direccion = -1.0
 	estado = Estado.EMBISTIENDO
@@ -95,7 +98,7 @@ func _on_zona_golpe_entered(body: Node2D) -> void:
 		_recibir_dano_confetti()
 		return
 
-	if body is CharacterBody2D and estado == Estado.EMBISTIENDO:
+	if body.is_in_group("jugador") and body is CharacterBody2D and estado == Estado.EMBISTIENDO:
 		var jugador := body as CharacterBody2D
 		if bool(jugador.get("escudo_activo")):
 			return
@@ -122,6 +125,8 @@ func _recibir_dano_confetti() -> void:
 		_actualizar_hud()
 		GameState.derrotar_boss()
 		await get_tree().create_timer(1.6).timeout
+		if not is_inside_tree():
+			return
 		GameState.ir_a_escena("res://escenas/fiesta_final.tscn", "")
 	else:
 		estado = Estado.ESPERANDO

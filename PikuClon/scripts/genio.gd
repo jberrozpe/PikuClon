@@ -25,6 +25,7 @@ var _frases: Array = []
 var _indice: int = 0
 var _tipo: String = ""
 var _escala_base: Vector2 = Vector2.ONE
+var _pos_base_y: float = 0.0
 
 @onready var visual: Node2D = get_node_or_null("Visual")
 @onready var zona: Area2D = $ZonaInteraccion
@@ -37,6 +38,7 @@ var _escala_base: Vector2 = Vector2.ONE
 func _ready() -> void:
 	if visual != null:
 		_escala_base = visual.scale
+		_pos_base_y = visual.position.y
 	indicador.visible = false
 	bocadillo.visible = false
 	TemaUI.vistir_indicador(indicador, TemaUI.AZUL)
@@ -49,7 +51,7 @@ func _process(delta: float) -> void:
 	_tiempo += delta
 	if visual != null:
 		visual.scale = _escala_base * (1.0 + sin(_tiempo * 2.0) * 0.03)
-		visual.position.y = sin(_tiempo * 1.6) * 4.0
+		visual.position.y = _pos_base_y + sin(_tiempo * 1.6) * 4.0
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -112,14 +114,14 @@ func _ajustar_bocadillo() -> void:
 
 
 func _on_entra(body: Node2D) -> void:
-	if body is CharacterBody2D:
+	if body.is_in_group("jugador"):
 		_jugador_cerca = true
 		if not bocadillo.visible:
 			indicador.visible = true
 
 
 func _on_sale(body: Node2D) -> void:
-	if body is CharacterBody2D:
+	if body.is_in_group("jugador"):
 		_jugador_cerca = false
 		indicador.visible = false
 		bocadillo.visible = false

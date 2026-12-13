@@ -16,6 +16,8 @@ var _aturdido: float = 0.0
 
 func _ready() -> void:
 	add_to_group("enemigo")
+	collision_layer = 4
+	collision_mask = 1
 	if bloque_hielo != null:
 		bloque_hielo.visible = false
 
@@ -35,7 +37,7 @@ func _physics_process(delta: float) -> void:
 		return
 
 	var jugador := get_tree().get_first_node_in_group("jugador") as Node2D
-	if jugador != null:
+	if jugador != null and is_instance_valid(jugador):
 		var distancia := jugador.global_position - global_position
 		if distancia.length() < rango_persecucion:
 			_dir = signf(distancia.x) if absf(distancia.x) > 6.0 else _dir
@@ -107,6 +109,6 @@ func recibir_grito(direccion: float) -> void:
 		var tw := create_tween()
 		tw.tween_interval(0.9)
 		tw.tween_callback(func() -> void:
-			if visual != null:
+			if is_instance_valid(visual):
 				visual.modulate = Color.WHITE
 		)

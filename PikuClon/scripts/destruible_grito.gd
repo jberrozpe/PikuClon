@@ -42,4 +42,6 @@ func recibir_grito(direccion: float) -> void:
 		tw.tween_property(visual, "modulate:a", 0.0, 0.25)
 		tw.tween_property(visual, "scale", Vector2(1.15, 0.85), 0.25)
 		await tw.finished
+		if not is_inside_tree():
+			return
 	queue_free()

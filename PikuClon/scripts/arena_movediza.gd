@@ -7,13 +7,19 @@ var _tiempo: float = 0.0
 
 
 func _ready() -> void:
+	collision_layer = 16
+	collision_mask = 2
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
 
 
 func _physics_process(delta: float) -> void:
 	_tiempo += delta
-	for cuerpo in _cuerpos:
+	for i in range(_cuerpos.size() - 1, -1, -1):
+		var cuerpo := _cuerpos[i]
+		if not is_instance_valid(cuerpo):
+			_cuerpos.remove_at(i)
+			continue
 		if cuerpo is CharacterBody2D:
 			var jugador := cuerpo as CharacterBody2D
 			jugador.velocity.x = move_toward(jugador.velocity.x, 0.0, 1500.0 * delta)
@@ -26,7 +32,7 @@ func _physics_process(delta: float) -> void:
 
 
 func _on_body_entered(body: Node2D) -> void:
-	if body is CharacterBody2D and not _cuerpos.has(body):
+	if body.is_in_group("jugador") and body is CharacterBody2D and not _cuerpos.has(body):
 		_cuerpos.append(body)
 
 

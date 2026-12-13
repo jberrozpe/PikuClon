@@ -267,7 +267,7 @@ offset_bottom = 14.0
 color = Color(0.42, 0.39, 0.48, 1)
 
 [node name="RocaPatada1" type="StaticBody2D" parent="."]
-position = Vector2(2180, 1071)
+position = Vector2(2180, 1065)
 script = ExtResource("41_roca_patada")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="RocaPatada1"]
@@ -279,7 +279,7 @@ scale = Vector2(0.6, 0.6)
 texture = ExtResource("36_rocas_cueva")
 
 [node name="RocaPatada2" type="StaticBody2D" parent="."]
-position = Vector2(2520, 942)
+position = Vector2(2430, 931)
 script = ExtResource("41_roca_patada")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="RocaPatada2"]
@@ -291,7 +291,7 @@ scale = Vector2(0.5, 0.5)
 texture = ExtResource("36_rocas_cueva")
 
 [node name="RocaPatada3" type="StaticBody2D" parent="."]
-position = Vector2(2800, 805)
+position = Vector2(2710, 801)
 script = ExtResource("41_roca_patada")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="RocaPatada3"]
@@ -303,7 +303,7 @@ scale = Vector2(0.65, 0.65)
 texture = ExtResource("36_rocas_cueva")
 
 [node name="RocaPatada4" type="StaticBody2D" parent="."]
-position = Vector2(3010, 680)
+position = Vector2(3000, 671)
 script = ExtResource("41_roca_patada")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="RocaPatada4"]
@@ -497,7 +497,7 @@ offset_bottom = 13.0
 color = Color(0.42, 0.39, 0.48, 1)
 
 [node name="Bicho1" type="Area2D" parent="."]
-position = Vector2(1500, 1086)
+position = Vector2(1500, 1083)
 script = ExtResource("67_bicho")
 limite_izquierdo = -120
 limite_derecho = 120
@@ -521,7 +521,7 @@ shape = SubResource("shape_bicho")
 texture = ExtResource("35_escarabajo")
 
 [node name="Bicho3" type="Area2D" parent="."]
-position = Vector2(700, 1086)
+position = Vector2(700, 1083)
 script = ExtResource("67_bicho")
 limite_izquierdo = -120
 limite_derecho = 120
@@ -545,7 +545,7 @@ shape = SubResource("shape_bicho")
 texture = ExtResource("35_escarabajo")
 
 [node name="Bicho5" type="Area2D" parent="."]
-position = Vector2(1900, 1086)
+position = Vector2(1900, 1083)
 script = ExtResource("67_bicho")
 limite_izquierdo = -140
 limite_derecho = 140
@@ -743,7 +743,7 @@ texture = ExtResource("20_estalactitas")
 scale = Vector2(1.1, 1.1)
 
 [node name="Estalagmita1" type="Sprite2D" parent="Decoracion"]
-position = Vector2(340, 1050)
+position = Vector2(340, 1035)
 texture = ExtResource("21_estalagmitas")
 
 [node name="Estalagmita2" type="Sprite2D" parent="Decoracion"]
@@ -752,7 +752,7 @@ texture = ExtResource("21_estalagmitas")
 scale = Vector2(0.9, 0.9)
 
 [node name="Estalagmita3" type="Sprite2D" parent="Decoracion"]
-position = Vector2(1880, 1050)
+position = Vector2(1880, 1028.5)
 texture = ExtResource("21_estalagmitas")
 scale = Vector2(1.1, 1.1)
 
@@ -846,7 +846,7 @@ offset = Vector2(0, -140)
 zoom = Vector2(0.72, 0.72)
 limit_left = 0
 limit_top = -1000
-limit_right = 2000
+limit_right = 3200
 limit_bottom = 1200
 position_smoothing_enabled = false
 

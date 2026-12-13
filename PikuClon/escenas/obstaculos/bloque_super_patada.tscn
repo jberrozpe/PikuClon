@@ -6,6 +6,7 @@
 size = Vector2(64, 64)
 
 [node name="BloqueSuperPatada" type="RigidBody2D"]
+collision_layer = 9
 mass = 2.0
 freeze = true
 freeze_mode = 0

@@ -19,8 +19,8 @@ var _sonido: AudioStreamPlayer2D
 
 
 func _ready() -> void:
-	collision_layer = 0
-	collision_mask = 1
+	collision_layer = 8
+	collision_mask = 2
 	monitoring = true
 	_construir_canon()
 	body_entered.connect(_on_body_entered)
@@ -41,7 +41,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _on_body_entered(body: Node2D) -> void:
-	if not (body is CharacterBody2D):
+	if not body.is_in_group("jugador") or not (body is CharacterBody2D):
 		return
 	_jugador_dentro = body as CharacterBody2D
 	if _cargando or _cd > 0.0:

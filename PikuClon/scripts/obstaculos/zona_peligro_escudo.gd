@@ -51,11 +51,14 @@ func _process(delta: float) -> void:
 		if _aviso_restante <= 0.0:
 			_aviso.visible = false
 
-	if _jugador_dentro != null and is_instance_valid(_jugador_dentro):
-		_temporizador_dano -= delta
-		if _temporizador_dano <= 0.0:
-			_temporizador_dano = intervalo_dano
-			_intentar_danar(_jugador_dentro)
+	if _jugador_dentro != null:
+		if is_instance_valid(_jugador_dentro):
+			_temporizador_dano -= delta
+			if _temporizador_dano <= 0.0:
+				_temporizador_dano = intervalo_dano
+				_intentar_danar(_jugador_dentro)
+		else:
+			_jugador_dentro = null
 
 
 func _on_body_entered(body: Node2D) -> void:
@@ -160,6 +163,8 @@ func _reconstruir_visual() -> void:
 
 func _animar_visual() -> void:
 	for pieza in _piezas_animadas:
+		if not is_instance_valid(pieza):
+			continue
 		var fase := float(pieza.get_meta("fase", 0.0))
 		if tipo == "vapor":
 			var base_y := float(pieza.get_meta("base_y", 0.0))

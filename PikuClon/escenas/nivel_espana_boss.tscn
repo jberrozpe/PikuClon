@@ -19,7 +19,7 @@
 size = Vector2(1280, 80)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pared"]
-size = Vector2(40, 720)
+size = Vector2(40, 1800)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_plat"]
 size = Vector2(200, 24)

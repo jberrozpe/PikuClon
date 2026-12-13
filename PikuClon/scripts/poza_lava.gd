@@ -9,8 +9,8 @@ var _tiempo: float = 0.0
 
 
 func _ready() -> void:
-	collision_layer = 0
-	collision_mask = 1
+	collision_layer = 16
+	collision_mask = 2
 	body_entered.connect(_on_body_entered)
 
 
@@ -23,7 +23,7 @@ func _process(delta: float) -> void:
 
 
 func _on_body_entered(body: Node2D) -> void:
-	if not (body is CharacterBody2D):
+	if not body.is_in_group("jugador") or not (body is CharacterBody2D):
 		return
 	var jugador := body as CharacterBody2D
 	if jugador.has_method("recibir_dano"):

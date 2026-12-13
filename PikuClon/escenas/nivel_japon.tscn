@@ -97,7 +97,7 @@ size = Vector2(220, 24)
 z_index = -10
 offset_left = -900.0
 offset_top = -1500.0
-offset_right = 5600.0
+offset_right = 5800.0
 offset_bottom = 900.0
 color = Color(0.992157, 0.894118, 0.917647, 1)
 
@@ -184,7 +184,7 @@ scale = Vector2(1.3, 1.3)
 texture = ExtResource("9_sakura")
 
 [node name="Bambu5" type="Sprite2D" parent="Decoracion"]
-position = Vector2(1090, 470)
+position = Vector2(1090, 448)
 texture = ExtResource("21_bambu")
 
 [node name="VolcanCuerpo" type="Polygon2D" parent="Decoracion"]
@@ -204,12 +204,12 @@ texture = ExtResource("22_farol_piedra")
 
 [node name="Sakura5" type="Sprite2D" parent="Decoracion"]
 scale = Vector2(1.2, 1.2)
-position = Vector2(1980, 451)
+position = Vector2(1980, 460)
 texture = ExtResource("9_sakura")
 
 [node name="Nobori3" type="Sprite2D" parent="Decoracion"]
 scale = Vector2(1.1, 1.1)
-position = Vector2(2120, 448)
+position = Vector2(2120, 458)
 texture = ExtResource("23_nobori")
 
 [node name="PiedraJardin3" type="Sprite2D" parent="Decoracion"]
@@ -219,11 +219,11 @@ texture = ExtResource("27_piedra")
 
 [node name="Sakura6" type="Sprite2D" parent="Decoracion"]
 scale = Vector2(1.1, 1.1)
-position = Vector2(4700, 451)
+position = Vector2(4700, 469)
 texture = ExtResource("9_sakura")
 
 [node name="Bambu6" type="Sprite2D" parent="Decoracion"]
-position = Vector2(4880, 470)
+position = Vector2(4880, 448)
 texture = ExtResource("21_bambu")
 
 [node name="FarolPiedra6" type="Sprite2D" parent="Decoracion"]
@@ -233,7 +233,7 @@ texture = ExtResource("22_farol_piedra")
 
 [node name="Nobori4" type="Sprite2D" parent="Decoracion"]
 scale = Vector2(1.1, 1.1)
-position = Vector2(5450, 448)
+position = Vector2(5450, 458)
 texture = ExtResource("23_nobori")
 
 [node name="PiedraJardin4" type="Sprite2D" parent="Decoracion"]
@@ -764,21 +764,21 @@ scale = Vector2(1.3, 1.3)
 texture = ExtResource("9_sakura")
 
 [node name="Bambu1" type="Sprite2D" parent="Decoracion"]
-position = Vector2(2450, 470)
+position = Vector2(2450, 448)
 texture = ExtResource("21_bambu")
 
 [node name="Bambu2" type="Sprite2D" parent="Decoracion"]
-position = Vector2(4680, 470)
+position = Vector2(4680, 448)
 scale = Vector2(1.0, 1.0)
 texture = ExtResource("21_bambu")
 
 [node name="Bambu3" type="Sprite2D" parent="Decoracion"]
 scale = Vector2(1.0, 1.0)
-position = Vector2(4150, 470)
+position = Vector2(4150, 448)
 texture = ExtResource("21_bambu")
 
 [node name="Bambu4" type="Sprite2D" parent="Decoracion"]
-position = Vector2(5250, 470)
+position = Vector2(5250, 442)
 scale = Vector2(1.05, 1.05)
 texture = ExtResource("21_bambu")
 
@@ -837,7 +837,7 @@ position = Vector2(4300, 480)
 texture = ExtResource("31_saco")
 
 [node name="SacoArena2" type="Sprite2D" parent="Decoracion"]
-position = Vector2(5180, 480)
+position = Vector2(5180, 496)
 scale = Vector2(0.9, 0.9)
 texture = ExtResource("31_saco")
 

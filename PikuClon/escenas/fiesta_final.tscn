@@ -39,7 +39,7 @@ position = Vector2(576, 503)
 texture = ExtResource("3_maquina")
 
 [node name="Alcalde" type="Sprite2D" parent="."]
-position = Vector2(450, 526)
+position = Vector2(450, 508)
 texture = ExtResource("4_alcalde")
 
 [node name="Jugador" type="Sprite2D" parent="."]

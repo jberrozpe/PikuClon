@@ -292,6 +292,15 @@ texto_indicador = "[E] Volver a Japón"
 color_aura = Color(0.956863, 0.635294, 0.380392, 1)
 color_secundario = Color(1, 0.819608, 0.4, 1)
 
+[node name="PortalEntradaSalida" parent="." instance=ExtResource("5_transicion")]
+position = Vector2(96, 568)
+escena_destino = "res://escenas/nivel_japon.tscn"
+punto_aparicion_destino = "PuntoDesdeVolcan"
+requerir_tecla = true
+texto_indicador = "[E] Salir a Japón"
+color_aura = Color(0.956863, 0.635294, 0.380392, 1)
+color_secundario = Color(1, 0.819608, 0.4, 1)
+
 [node name="PuntoEntradaVolcan" type="Marker2D" parent="."]
 position = Vector2(180, 520)
 

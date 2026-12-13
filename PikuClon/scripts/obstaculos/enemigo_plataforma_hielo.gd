@@ -98,7 +98,7 @@ func recibir_patada(tipo: String = "normal") -> void:
 	if _cuerpo_visual != null:
 		_cuerpo_visual.modulate = Color(1.0, 0.45, 0.45, 1.0)
 		await get_tree().create_timer(0.18).timeout
-		if is_instance_valid(self) and _cuerpo_visual != null and not _congelado:
+		if is_inside_tree() and is_instance_valid(self) and is_instance_valid(_cuerpo_visual) and not _congelado:
 			_cuerpo_visual.modulate = Color.WHITE
 
 

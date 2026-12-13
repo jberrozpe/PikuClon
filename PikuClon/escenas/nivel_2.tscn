@@ -294,7 +294,7 @@ desplazamiento = Vector2(120, 0)
 velocidad = 1.4
 
 [node name="CasaQueso" type="Sprite2D" parent="Decoracion"]
-position = Vector2(760, 502)
+position = Vector2(760, 492)
 texture = ExtResource("30_casa_queso")
 
 [node name="PuertaCasaQueso" type="Area2D" parent="."]

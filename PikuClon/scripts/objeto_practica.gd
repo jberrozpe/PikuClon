@@ -16,6 +16,8 @@ var _balanceo: float = 0.0
 
 
 func _ready() -> void:
+	collision_layer = 8
+	collision_mask = 0
 	# Los objetos ya superados no reaparecen al volver al nivel.
 	var hechos := GameState.tablones_rotos if tipo == "tablon" else GameState.dianas_golpeadas
 	if indice < hechos:
@@ -42,7 +44,8 @@ func recibir_patada(tipo_golpe: String) -> void:
 
 	_roto = true
 	$CollisionShape2D.set_deferred("disabled", true)
-	sonido.play()
+	if sonido != null and sonido.stream != null:
+		sonido.play()
 	Efectos.trozos(global_position, color_golpe, 7, 95.0)
 	Efectos.anillo(global_position, color_golpe, 74.0)
 	Efectos.destello(global_position, Color(1, 1, 1, 0.9), 30.0)
@@ -53,7 +56,10 @@ func recibir_patada(tipo_golpe: String) -> void:
 	else:
 		GameState.golpear_diana()
 
-	await sonido.finished
+	if sonido != null and sonido.stream != null and sonido.playing:
+		await sonido.finished
+		if not is_inside_tree():
+			return
 	queue_free()
 
 

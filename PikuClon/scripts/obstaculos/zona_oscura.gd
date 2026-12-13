@@ -37,6 +37,12 @@ func _process(delta: float) -> void:
 	_oscuridad.color = _oscuridad.color.lerp(objetivo, clampf(velocidad_transicion * delta, 0.0, 1.0))
 
 
+func _exit_tree() -> void:
+	_jugador_dentro = false
+	if _oscuridad != null and is_instance_valid(_oscuridad):
+		_oscuridad.color = Color.WHITE
+
+
 func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group("jugador"):
 		_jugador_dentro = true

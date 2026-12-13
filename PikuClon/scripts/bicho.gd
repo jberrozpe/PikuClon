@@ -12,6 +12,8 @@ var _vivo: bool = true
 
 
 func _ready() -> void:
+	collision_layer = 4
+	collision_mask = 2
 	_origen = position.x
 	body_entered.connect(_on_body_entered)
 
@@ -29,7 +31,7 @@ func _process(delta: float) -> void:
 
 
 func _on_body_entered(body: Node2D) -> void:
-	if not _vivo or not quita_vida:
+	if not _vivo or not quita_vida or not body.is_in_group("jugador"):
 		return
 	if body.has_method("recibir_dano"):
 		body.recibir_dano(global_position)

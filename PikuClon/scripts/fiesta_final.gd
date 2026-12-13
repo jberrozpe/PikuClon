@@ -10,6 +10,7 @@ const COLORES_FUEGOS := [
 
 var _tiempo_cohete: float = 0.0
 var _particulas: Array[Dictionary] = []
+var _saliendo: bool = false
 
 @onready var contenedor_fuegos: Node2D = $FuegosArtificiales
 @onready var sonido_cohete: AudioStreamPlayer = $SonidoCohete
@@ -28,6 +29,8 @@ func _process(delta: float) -> void:
 	var restantes: Array[Dictionary] = []
 	for p in _particulas:
 		var nodo: Polygon2D = p["nodo"]
+		if not is_instance_valid(nodo):
+			continue
 		p["vida"] -= delta
 		if p["vida"] > 0.0:
 			p["vel"].y += 220.0 * delta
@@ -40,8 +43,11 @@ func _process(delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if _saliendo:
+		return
 	if event is InputEventKey and event.pressed and not event.echo:
-		if event.keycode == KEY_ENTER or event.keycode == KEY_E:
+		if event.keycode == KEY_ENTER or event.keycode == KEY_KP_ENTER or event.keycode == KEY_E:
+			_saliendo = true
 			GameState.ir_a_menu("res://escenas/creditos.tscn")
 
 

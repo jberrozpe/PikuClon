@@ -6,6 +6,8 @@
 size = Vector2(96, 96)
 
 [node name="ZonaPeligroEscudo" type="Area2D"]
+collision_layer = 16
+collision_mask = 2
 script = ExtResource("1_script")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
