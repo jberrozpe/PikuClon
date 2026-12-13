@@ -198,7 +198,7 @@ texture = ExtResource("24_arbol")
 
 [node name="Arbol8" type="Sprite2D" parent="Decoracion"]
 texture_filter = 2
-position = Vector2(5120, 769)
+position = Vector2(5120, 763)
 scale = Vector2(1.1, 1.1)
 texture = ExtResource("24_arbol")
 

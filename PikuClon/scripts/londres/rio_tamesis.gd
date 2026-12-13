@@ -75,6 +75,9 @@ func _on_body_entered(body: Node2D) -> void:
 		.set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
 	tw.parallel().tween_property(body, "modulate:a", 0.0, 0.32)
 	await tw.finished
+	if not is_inside_tree():
+		_en_retorno = false
+		return
 
 	if GameState.vidas <= 0:
 		GameState.reiniciar_vidas()

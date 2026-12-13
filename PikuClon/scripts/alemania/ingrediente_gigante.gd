@@ -33,7 +33,7 @@ func _process(delta: float) -> void:
 
 
 func _on_body_entered(body: Node2D) -> void:
-	if _recogido or not (body is CharacterBody2D):
+	if _recogido or not (body is CharacterBody2D) or not body.is_in_group("jugador"):
 		return
 	_recogido = true
 	set_deferred("monitoring", false)
@@ -52,4 +52,6 @@ func _on_body_entered(body: Node2D) -> void:
 	tw.parallel().tween_property(texto_flotante, "position:y", texto_flotante.position.y - 26.0, 0.65)
 	tw.tween_property(texto_flotante, "modulate:a", 0.0, 0.35)
 	await tw.finished
+	if not is_inside_tree():
+		return
 	visible = false

@@ -27,7 +27,6 @@
 [ext_resource type="Texture2D" path="res://recursos/sprites/jugador_cuerpo.svg" id="7_jugador_sprite"]
 [ext_resource type="AudioStream" path="res://recursos/sonidos/salto.wav" id="14_salto"]
 [ext_resource type="AudioStream" path="res://recursos/sonidos/patada.wav" id="15_patada"]
-[ext_resource type="Script" path="res://scripts/decorar_terreno.gd" id="27_decorarterre"]
 [ext_resource type="Script" path="res://scripts/fondo_cueva.gd" id="30_fondo_cueva"]
 [ext_resource type="Script" path="res://scripts/personaje_decorativo.gd" id="31_decorativo"]
 [ext_resource type="Texture2D" path="res://recursos/sprites/fantasma.svg" id="32_fantasma"]
@@ -851,6 +850,3 @@ limit_right = 2000
 limit_bottom = 1200
 position_smoothing_enabled = false
 
-[node name="Terreno" type="Node" parent="."]
-script = ExtResource("27_decorarterre")
-material = "piedra"

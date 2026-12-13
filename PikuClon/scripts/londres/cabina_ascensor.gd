@@ -30,6 +30,9 @@ func _process(delta: float) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if _jugador_dentro == null or _enfriamiento > 0.0:
 		return
+	if not is_instance_valid(_jugador_dentro):
+		_jugador_dentro = null
+		return
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_E:
 		_usar_cabina()
 		get_viewport().set_input_as_handled()

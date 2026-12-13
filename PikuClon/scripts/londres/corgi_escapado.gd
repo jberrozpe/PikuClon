@@ -53,14 +53,14 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _on_body_entered(body: Node2D) -> void:
-	if _rescatado or not (body is CharacterBody2D):
+	if _rescatado or not (body is CharacterBody2D) or not body.is_in_group("jugador"):
 		return
 	_jugador_cerca = true
 	_rescatar()
 
 
 func _on_body_exited(body: Node2D) -> void:
-	if body is CharacterBody2D:
+	if body is CharacterBody2D and body.is_in_group("jugador"):
 		_jugador_cerca = false
 		if indicador != null:
 			indicador.visible = false
@@ -86,4 +86,6 @@ func _rescatar() -> void:
 	tw.parallel().tween_property(visual, "position:y", visual.position.y - 26.0, 0.25)
 	tw.parallel().tween_property(self, "modulate:a", 0.0, 0.72)
 	await tw.finished
+	if not is_inside_tree():
+		return
 	visible = false

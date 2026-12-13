@@ -134,7 +134,7 @@ func _avanzar_dialogo() -> void:
 
 
 func _on_body_entered(body: Node2D) -> void:
-	if body is CharacterBody2D:
+	if body is CharacterBody2D and body.is_in_group("jugador"):
 		_jugador_cerca = true
 		_cuerpo_jugador = body as CharacterBody2D
 		if not bocadillo.visible:
@@ -144,9 +144,10 @@ func _on_body_entered(body: Node2D) -> void:
 
 
 func _on_body_exited(body: Node2D) -> void:
-	if body is CharacterBody2D:
+	if body is CharacterBody2D and body.is_in_group("jugador"):
 		_jugador_cerca = false
 		_cuerpo_jugador = null
 		indicador.visible = false
-		bocadillo.visible = false
-		GameState.dialogo_abierto = false
+		if bocadillo.visible:
+			bocadillo.visible = false
+			GameState.dialogo_abierto = false

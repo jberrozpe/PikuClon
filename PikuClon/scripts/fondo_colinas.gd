@@ -33,8 +33,8 @@ func _cielo() -> void:
 			arriba = Color("f7d98a"); abajo = Color("fff3cf")
 	var cielo := Polygon2D.new()
 	cielo.polygon = PackedVector2Array([
-		Vector2(-600, -900), Vector2(ancho + 600, -900),
-		Vector2(ancho + 600, alto + 400), Vector2(-600, alto + 400),
+		Vector2(-1200, -2600), Vector2(ancho + 1400, -2600),
+		Vector2(ancho + 1400, alto + 800), Vector2(-1200, alto + 800),
 	])
 	cielo.vertex_colors = PackedColorArray([arriba, arriba, abajo, abajo])
 	add_child(cielo)
@@ -94,7 +94,7 @@ func _c2_clara() -> Color:
 
 func _capa(factor: float, _nada: Vector2) -> void:
 	var p := Parallax2D.new()
-	p.scroll_scale = Vector2(factor, 1.0)
+	p.scroll_scale = Vector2(factor, 0.25 if factor < 0.2 else lerpf(0.75, 0.92, factor))
 	add_child(p)
 	if factor < 0.2:
 		_destino_sol = p
@@ -106,47 +106,49 @@ var _destino_sol: Parallax2D
 func _sol() -> void:
 	if _destino_sol == null:
 		return
+	var sol_x := clampf(ancho * 0.22, 680.0, 1180.0)
+	var sol_pos := Vector2(sol_x, 145.0)
 	var tono_halo := Color("ffe699") if estilo == "pueblo" else Color("e0f1ff")
 	var halo_ext := Polygon2D.new()
 	halo_ext.polygon = _circulo(108.0, 36)
 	halo_ext.color = Color(tono_halo.r, tono_halo.g, tono_halo.b, 0.35)
-	halo_ext.position = Vector2(2100, 150)
+	halo_ext.position = sol_pos
 	_destino_sol.add_child(halo_ext)
 
 	var halo_med := Polygon2D.new()
 	halo_med.polygon = _circulo(76.0, 32)
 	halo_med.color = Color(tono_halo.r, tono_halo.g, tono_halo.b, 0.55)
-	halo_med.position = Vector2(2100, 150)
+	halo_med.position = sol_pos
 	_destino_sol.add_child(halo_med)
 
 	var disco := Polygon2D.new()
 	disco.polygon = _circulo(52.0, 32)
 	disco.color = Color("fff6d0") if estilo == "pueblo" else Color("ffffff")
-	disco.position = Vector2(2100, 150)
+	disco.position = sol_pos
 	_destino_sol.add_child(disco)
 
 	var brillo := Polygon2D.new()
 	brillo.polygon = _circulo(32.0, 24)
 	brillo.color = Color(1.0, 1.0, 1.0, 0.6)
-	brillo.position = Vector2(2092, 142)
+	brillo.position = sol_pos + Vector2(-8.0, -8.0)
 	_destino_sol.add_child(brillo)
 
 
 func _colinas(factor: float, base_y: float, alto_colina: float, color: Color,
 		color_clara: Color, frecuencia: float) -> void:
 	var paralaje := Parallax2D.new()
-	paralaje.scroll_scale = Vector2(factor, 1.0)
+	paralaje.scroll_scale = Vector2(factor, lerpf(0.78, 0.92, factor))
 	add_child(paralaje)
 	var ancho_capa := ancho * factor
 	var puntos := PackedVector2Array()
-	var x := -900.0
-	while x <= ancho_capa + 900.0:
+	var x := -1200.0
+	while x <= ancho_capa + 1400.0:
 		var y := base_y - (sin(x * frecuencia) * 0.5 + 0.5) * alto_colina
 		puntos.append(Vector2(x, y))
 		x += 40.0
 	var cuerpo := puntos.duplicate()
-	cuerpo.append(Vector2(ancho_capa + 900.0, alto + 300.0))
-	cuerpo.append(Vector2(-900.0, alto + 300.0))
+	cuerpo.append(Vector2(ancho_capa + 1400.0, alto + 600.0))
+	cuerpo.append(Vector2(-1200.0, alto + 600.0))
 	var colina := Polygon2D.new()
 	colina.polygon = cuerpo
 	colina.color = color

@@ -33,9 +33,10 @@ func _physics_process(delta: float) -> void:
 
 
 func _construir_noria() -> void:
-	if _rueda != null:
-		for h in _rueda.get_children():
-			h.queue_free()
+	if _rueda == null:
+		return
+	for h in _rueda.get_children():
+		h.queue_free()
 	for c in _cabinas:
 		if is_instance_valid(c):
 			c.queue_free()
@@ -80,6 +81,8 @@ func _construir_noria() -> void:
 		forma.size = Vector2(68.0, 16.0)
 		col.shape = forma
 		col.position = Vector2(0.0, 16.0)
+		col.one_way_collision = true
+		col.one_way_collision_margin = 4.0
 		cabina.add_child(col)
 
 		var sprite := Sprite2D.new()

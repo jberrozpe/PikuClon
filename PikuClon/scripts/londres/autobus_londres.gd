@@ -26,7 +26,7 @@ func _process(delta: float) -> void:
 
 
 func _on_zona_techo_body_entered(body: Node2D) -> void:
-	if not (body is CharacterBody2D):
+	if not (body is CharacterBody2D) or not body.is_in_group("jugador"):
 		return
 	var jugador := body as CharacterBody2D
 	if jugador.velocity.y < -80.0:

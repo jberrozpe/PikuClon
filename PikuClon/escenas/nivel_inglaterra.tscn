@@ -184,7 +184,7 @@ position = Vector2(5160, 813)
 texture = ExtResource("42_cabina_tel")
 
 [node name="ArbolIngles1" type="Sprite2D" parent="Decoracion"]
-position = Vector2(700, 786)
+position = Vector2(700, 775)
 texture = ExtResource("39_arbol_ingles")
 
 [node name="ArbolIngles2" type="Sprite2D" parent="Decoracion"]
@@ -193,7 +193,7 @@ scale = Vector2(0.9, 0.9)
 texture = ExtResource("39_arbol_ingles")
 
 [node name="ArbolIngles3" type="Sprite2D" parent="Decoracion"]
-position = Vector2(2320, 850)
+position = Vector2(2320, 845)
 scale = Vector2(1.05, 1.05)
 texture = ExtResource("39_arbol_ingles")
 
@@ -211,7 +211,7 @@ position = Vector2(5312, 806)
 texture = ExtResource("41_farola")
 
 [node name="FarolaWestminster2" type="Sprite2D" parent="Decoracion"]
-position = Vector2(7360, 722)
+position = Vector2(7360, 706)
 texture = ExtResource("41_farola")
 
 [node name="FarolaBuckingham1" type="Sprite2D" parent="Decoracion"]
@@ -319,7 +319,7 @@ position = Vector2(6600, 762)
 texture = ExtResource("24_hierba")
 
 [node name="HierbaFrente2" type="Sprite2D" parent="PrimerPlano"]
-position = Vector2(8520, 892)
+position = Vector2(8520, 886)
 texture = ExtResource("24_hierba")
 
 [node name="AmbienteLondres" type="Node2D" parent="."]
@@ -594,7 +594,7 @@ position = Vector2(6016, 896)
 tamano = Vector2(120, 360)
 
 [node name="CabinaCalle" parent="." instance=ExtResource("30_cabina_asc")]
-position = Vector2(7936, 896)
+position = Vector2(7936, 874)
 cabina_destino_path = NodePath("../CabinaTejado")
 texto_indicador = "[E] Subir al Tejado"
 
@@ -718,7 +718,7 @@ texture = ExtResource("18_pieza_sprite")
 stream = ExtResource("14_estrella")
 
 [node name="CaballeroIngles" type="Node2D" parent="."]
-position = Vector2(6180, 896)
+position = Vector2(6180, 859)
 script = ExtResource("10_ingles_gd")
 
 [node name="Visual" type="Sprite2D" parent="CaballeroIngles"]

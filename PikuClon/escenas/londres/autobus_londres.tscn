@@ -25,6 +25,8 @@ texture = ExtResource("2_bus")
 
 [node name="ZonaTecho" type="Area2D" parent="."]
 position = Vector2(0, -156)
+collision_layer = 8
+collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ZonaTecho"]
 shape = SubResource("RectangleShape2D_techo")
