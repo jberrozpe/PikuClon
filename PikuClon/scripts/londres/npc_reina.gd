@@ -70,7 +70,7 @@ func _actualizar_corgis_visibles() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if not _jugador_cerca:
 		return
-	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_E:
+	if event.is_action_pressed("interactuar"):
 		_avanzar_dialogo()
 
 

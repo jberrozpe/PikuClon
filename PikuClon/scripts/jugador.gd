@@ -919,15 +919,10 @@ func _configurar_controles() -> void:
 
 
 func _asegurar_accion(nombre: String, teclas: Array[Key]) -> void:
-	if not InputMap.has_action(nombre):
-		InputMap.add_action(nombre)
+	if InputMap.has_action(nombre):
+		return
+	InputMap.add_action(nombre)
 	for tecla in teclas:
-		var ya_existe := false
-		for ev in InputMap.action_get_events(nombre):
-			if ev is InputEventKey and ev.keycode == tecla:
-				ya_existe = true
-				break
-		if not ya_existe:
-			var evento := InputEventKey.new()
-			evento.keycode = tecla
-			InputMap.action_add_event(nombre, evento)
+		var evento := InputEventKey.new()
+		evento.keycode = tecla
+		InputMap.action_add_event(nombre, evento)

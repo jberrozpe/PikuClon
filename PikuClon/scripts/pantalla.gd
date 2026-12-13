@@ -13,16 +13,25 @@ const TECLA_ALTERNAR := KEY_F11
 var pantalla_completa := true
 
 
+func _es_entorno_sin_ventana() -> bool:
+	return (
+		DisplayServer.get_name() == "headless"
+		or OS.has_feature("android")
+		or OS.has_feature("ios")
+		or OS.has_feature("mobile")
+	)
+
+
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	if DisplayServer.get_name() == "headless":
+	if _es_entorno_sin_ventana():
 		return
 	_ir_a_pantalla_completa()
 	call_deferred("_ir_a_pantalla_completa")
 
 
 func _input(evento: InputEvent) -> void:
-	if DisplayServer.get_name() == "headless":
+	if _es_entorno_sin_ventana():
 		return
 	var tecla := evento as InputEventKey
 	if tecla != null and tecla.pressed and not tecla.echo:
@@ -39,7 +48,8 @@ func _input(evento: InputEvent) -> void:
 
 func _ir_a_pantalla_completa() -> void:
 	var ventana := get_window()
-	DisplayServer.window_set_flag(DisplayServer.WINDOW_FLAG_BORDERLESS, false)
+	if not OS.has_feature("macos"):
+		DisplayServer.window_set_flag(DisplayServer.WINDOW_FLAG_BORDERLESS, false)
 	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
 	ventana.current_screen = DisplayServer.window_get_current_screen()
 	pantalla_completa = true

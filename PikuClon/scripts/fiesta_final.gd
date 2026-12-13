@@ -45,10 +45,10 @@ func _process(delta: float) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if _saliendo:
 		return
-	if event is InputEventKey and event.pressed and not event.echo:
-		if event.keycode == KEY_ENTER or event.keycode == KEY_KP_ENTER or event.keycode == KEY_E:
-			_saliendo = true
-			GameState.ir_a_menu("res://escenas/creditos.tscn")
+	if event.is_action_pressed("interactuar") or event.is_action_pressed("ui_accept"):
+		_saliendo = true
+		get_viewport().set_input_as_handled()
+		GameState.ir_a_menu("res://escenas/creditos.tscn")
 
 
 func _lanzar_fuego() -> void:

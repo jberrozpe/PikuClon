@@ -71,12 +71,7 @@ func _process(delta: float) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if not _activa:
 		return
-	if not (event is InputEventKey):
-		return
-	var tecla := event as InputEventKey
-	if not tecla.pressed or tecla.echo:
-		return
-	if tecla.keycode not in [KEY_E, KEY_SPACE, KEY_ENTER]:
+	if not (event.is_action_pressed("interactuar") or event.is_action_pressed("ui_accept")):
 		return
 
 	get_viewport().set_input_as_handled()
@@ -303,7 +298,7 @@ func _construir_interfaz() -> void:
 	_panel.add_child(_etiqueta_texto)
 
 	_etiqueta_continuar = Label.new()
-	_etiqueta_continuar.text = "[E / Espacio] ▼"
+	_etiqueta_continuar.text = "[E / A / Y] ▼"
 	_etiqueta_continuar.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
 	_etiqueta_continuar.offset_left = -165.0
 	_etiqueta_continuar.offset_top = -32.0

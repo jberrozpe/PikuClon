@@ -36,7 +36,7 @@ func _process(_delta: float) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if not _jugador_cerca or GameState.dialogo_abierto:
 		return
-	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_E:
+	if event.is_action_pressed("interactuar"):
 		get_viewport().set_input_as_handled()
 		interactuar()
 

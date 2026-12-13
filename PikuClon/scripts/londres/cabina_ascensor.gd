@@ -33,7 +33,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if not is_instance_valid(_jugador_dentro):
 		_jugador_dentro = null
 		return
-	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_E:
+	if event.is_action_pressed("interactuar"):
 		_usar_cabina()
 		get_viewport().set_input_as_handled()
 

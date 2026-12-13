@@ -82,26 +82,44 @@ func _ready() -> void:
 	_actualizar_botones()
 
 
+func esta_abierto() -> bool:
+	return contenedor.visible
+
+
+func cerrar() -> void:
+	if not contenedor.visible:
+		return
+	contenedor.visible = false
+	get_tree().paused = false
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if GameState.es_pantalla_menu():
 		return
-	if event is InputEventKey and event.pressed and not event.echo:
-		if event.keycode == KEY_C or event.keycode == KEY_TAB:
-			if not contenedor.visible and get_tree().paused:
-				return
-			_alternar_armario()
+	if contenedor.visible:
+		if event.is_action_pressed("abrir_armario") or event.is_action_pressed("ui_cancel") or event.is_action_pressed("pausa"):
+			cerrar()
 			get_viewport().set_input_as_handled()
-		elif event.keycode == KEY_ESCAPE and contenedor.visible:
-			_alternar_armario()
-			get_viewport().set_input_as_handled()
+		return
+	if event.is_action_pressed("abrir_armario"):
+		if get_tree().paused or GameState.dialogo_abierto or PausaUI.esta_abierto() or MapaUI.esta_abierto():
+			return
+		_abrir_armario()
+		get_viewport().set_input_as_handled()
+
+
+func _abrir_armario() -> void:
+	contenedor.visible = true
+	get_tree().paused = true
+	_actualizar_botones()
+	call_deferred("_foco_primer_boton")
 
 
 func _alternar_armario() -> void:
-	contenedor.visible = not contenedor.visible
-	get_tree().paused = contenedor.visible
 	if contenedor.visible:
-		_actualizar_botones()
-		_foco_primer_boton()
+		cerrar()
+	else:
+		_abrir_armario()
 
 
 func _foco_primer_boton() -> void:
@@ -115,15 +133,15 @@ func _foco_primer_boton() -> void:
 
 func _crear_boton_cerrar() -> void:
 	_boton_cerrar = Button.new()
-	_boton_cerrar.text = "Cerrar  [C / Esc]"
+	_boton_cerrar.text = "Cerrar  [C / B / Esc]"
 	_boton_cerrar.focus_mode = Control.FOCUS_ALL
 	_boton_cerrar.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
-	_boton_cerrar.offset_left = -218.0
+	_boton_cerrar.offset_left = -226.0
 	_boton_cerrar.offset_top = -62.0
 	_boton_cerrar.offset_right = -20.0
 	_boton_cerrar.offset_bottom = -14.0
 	_boton_cerrar.add_theme_font_size_override("font_size", 15)
-	_boton_cerrar.pressed.connect(_alternar_armario)
+	_boton_cerrar.pressed.connect(cerrar)
 	panel.add_child(_boton_cerrar)
 
 

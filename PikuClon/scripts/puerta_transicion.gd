@@ -210,7 +210,7 @@ func _desbloquear() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if not requerir_tecla or not _jugador_dentro or not _puede_activar or GameState.dialogo_abierto:
 		return
-	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_E:
+	if event.is_action_pressed("interactuar"):
 		get_viewport().set_input_as_handled()
 		_activar()
 

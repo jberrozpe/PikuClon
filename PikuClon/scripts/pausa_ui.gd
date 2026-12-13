@@ -20,26 +20,36 @@ func _ready() -> void:
 	_construir_botones()
 	_construir_volumen()
 	_construir_controles()
+	_configurar_navegacion_foco()
+	var pie := panel.get_node_or_null("Pie")
+	if pie is Label:
+		(pie as Label).text = "↑ ↓ / D-Pad elegir   ·   Enter / A aceptar   ·   Esc / B continuar\nPersonajes diseñados por Elia"
+
+
+func esta_abierto() -> bool:
+	return abierto
 
 
 func _unhandled_input(evento: InputEvent) -> void:
 	if GameState.es_pantalla_menu():
 		return
-	if not (evento is InputEventKey and evento.pressed and not evento.echo):
-		return
-	if evento.keycode != KEY_ESCAPE:
-		return
 	if abierto:
-		cerrar()
-	elif not get_tree().paused:
-		abrir()
-	else:
+		if evento.is_action_pressed("pausa") or evento.is_action_pressed("ui_cancel"):
+			cerrar()
+			get_viewport().set_input_as_handled()
+		return
+	if not evento.is_action_pressed("pausa"):
+		return
+	if get_tree().paused or MapaUI.esta_abierto() or ArmarioUI.esta_abierto():
 		# Hay otro menú abierto (mapa, armario, viaje): que lo cierre él.
 		return
+	abrir()
 	get_viewport().set_input_as_handled()
 
 
 var _sliders_volumen: Dictionary = {}
+var _sliders_orden: Array[HSlider] = []
+
 
 func abrir() -> void:
 	if abierto:
@@ -48,10 +58,12 @@ func abrir() -> void:
 	contenedor.visible = true
 	get_tree().paused = true
 	_sincronizar_sliders_volumen()
-	_foco_primer_boton()
+	call_deferred("_foco_primer_boton")
 
 
 func cerrar() -> void:
+	if not abierto:
+		return
 	abierto = false
 	contenedor.visible = false
 	get_tree().paused = false
@@ -135,7 +147,36 @@ func _construir_volumen() -> void:
 			if MusicaManager != null:
 				MusicaManager.establecer_volumen(bus, val)
 		)
+		slider.focus_entered.connect(func() -> void:
+			etiqueta.add_theme_color_override("font_color", TemaUI.NARANJA)
+			pct.add_theme_color_override("font_color", TemaUI.NARANJA)
+		)
+		slider.focus_exited.connect(func() -> void:
+			etiqueta.add_theme_color_override("font_color", TemaUI.TINTA)
+			pct.add_theme_color_override("font_color", Color("6b5f54"))
+		)
 		_sliders_volumen[bus] = {"slider": slider, "pct": pct}
+		_sliders_orden.append(slider)
+
+
+func _configurar_navegacion_foco() -> void:
+	var controles_foco: Array[Control] = []
+	for hijo in lista.get_children():
+		if hijo is Button:
+			controles_foco.append(hijo)
+	for slider in _sliders_orden:
+		controles_foco.append(slider)
+	if controles_foco.is_empty():
+		return
+	var total := controles_foco.size()
+	for i in range(total):
+		var actual := controles_foco[i]
+		var anterior := controles_foco[(i - 1 + total) % total]
+		var siguiente := controles_foco[(i + 1) % total]
+		actual.focus_neighbor_top = actual.get_path_to(anterior)
+		actual.focus_neighbor_bottom = actual.get_path_to(siguiente)
+		if actual is Button and not _sliders_orden.is_empty():
+			actual.focus_neighbor_right = actual.get_path_to(_sliders_orden[0])
 
 
 func _sincronizar_sliders_volumen() -> void:
@@ -162,18 +203,18 @@ func _construir_controles() -> void:
 	controles.add_child(rejilla)
 
 	var filas := [
-		["A / D / ◀ ▶", "Moverse"],
-		["W / ▲", "Saltar (doble)"],
-		["ESPACIO", "Patada"],
-		["S / ▼", "Bolita / rodar"],
-		["E", "Hablar / usar"],
-		["Q", "Grito"],
-		["F", "Magia de hielo"],
-		["T", "Talismán"],
-		["L", "Sacar / guardar luz"],
-		["M", "Mapa"],
-		["C", "Armario"],
-		["ESC", "Pausa"],
+		["A/D · Stick", "Moverse"],
+		["W · A", "Saltar (doble)"],
+		["Espacio · X", "Patada"],
+		["S · B", "Bolita / rodar"],
+		["E · Y", "Hablar / usar"],
+		["Q · LB", "Grito"],
+		["F · RB", "Magia de hielo"],
+		["T · LT", "Talismán"],
+		["L · RT/▲", "Sacar / guardar luz"],
+		["M · Back", "Mapa"],
+		["C/Tab · R3", "Armario"],
+		["Esc · Start", "Pausa"],
 	]
 	for fila in filas:
 		var tecla := Label.new()
@@ -181,7 +222,7 @@ func _construir_controles() -> void:
 		tecla.add_theme_font_size_override("font_size", 12)
 		tecla.add_theme_color_override("font_color", TemaUI.TINTA)
 		tecla.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-		tecla.custom_minimum_size = Vector2(76, 0)
+		tecla.custom_minimum_size = Vector2(92, 0)
 		rejilla.add_child(tecla)
 
 		var accion := Label.new()

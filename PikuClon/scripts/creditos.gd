@@ -52,10 +52,9 @@ func _process(delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventKey and event.pressed and not event.echo:
-		if event.keycode == KEY_ESCAPE:
-			_volver_al_inicio()
-			get_viewport().set_input_as_handled()
+	if event.is_action_pressed("ui_cancel") or event.is_action_pressed("pausa"):
+		_volver_al_inicio()
+		get_viewport().set_input_as_handled()
 
 
 func _volver_al_inicio() -> void:
@@ -250,7 +249,7 @@ func _construir_ui() -> void:
 		rejilla.add_child(valor)
 
 	_boton_volver = Button.new()
-	_boton_volver.text = "Volver al inicio  [Esc / Enter]"
+	_boton_volver.text = "Volver al inicio  [Esc / B / A]"
 	_boton_volver.custom_minimum_size = Vector2(310, 48)
 	_boton_volver.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	_boton_volver.focus_mode = Control.FOCUS_ALL

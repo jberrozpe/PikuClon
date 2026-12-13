@@ -124,13 +124,16 @@ func _process(delta: float) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if _viajando:
 		return
-	if event is InputEventKey and event.pressed and not event.echo:
-		if event.keycode == KEY_E and _jugador_cerca:
-			_alternar_menu()
-			get_viewport().set_input_as_handled()
-		elif event.keycode == KEY_ESCAPE and contenedor_menu.visible:
+	if contenedor_menu.visible:
+		if event.is_action_pressed("interactuar") or event.is_action_pressed("ui_cancel") or event.is_action_pressed("pausa"):
 			_cerrar_menu()
 			get_viewport().set_input_as_handled()
+		return
+	if event.is_action_pressed("interactuar") and _jugador_cerca:
+		if get_tree().paused or GameState.dialogo_abierto or PausaUI.esta_abierto() or MapaUI.esta_abierto() or ArmarioUI.esta_abierto():
+			return
+		_alternar_menu()
+		get_viewport().set_input_as_handled()
 
 
 func _alternar_menu() -> void:
@@ -142,7 +145,7 @@ func _alternar_menu() -> void:
 		contenedor_menu.visible = true
 		indicador.visible = false
 		get_tree().paused = true
-		_foco_primer_boton()
+		call_deferred("_foco_primer_boton")
 
 
 func _cerrar_menu() -> void:
@@ -206,7 +209,7 @@ func _construir_destinos() -> void:
 		indice += 1
 
 	var btn_cerrar := Button.new()
-	btn_cerrar.text = "Cerrar  [E / Esc]"
+	btn_cerrar.text = "Cerrar  [E / B / Esc]"
 	btn_cerrar.custom_minimum_size = Vector2(560, 42)
 	btn_cerrar.focus_mode = Control.FOCUS_ALL
 	btn_cerrar.add_theme_stylebox_override("normal", TemaUI.caja(TemaUI.CREMA_HONDA, Color("c3b9a3"), 12, 2, 12, 8))
@@ -217,6 +220,18 @@ func _construir_destinos() -> void:
 	btn_cerrar.add_theme_color_override("font_pressed_color", TemaUI.TINTA)
 	btn_cerrar.pressed.connect(_cerrar_menu)
 	lista_destinos.add_child(btn_cerrar)
+
+	var enfocables: Array[Button] = []
+	for hijo in lista_destinos.get_children():
+		if hijo is Button and not (hijo as Button).disabled:
+			enfocables.append(hijo as Button)
+	var total := enfocables.size()
+	for i in range(total):
+		var actual := enfocables[i]
+		var prev := enfocables[(i - 1 + total) % total]
+		var sig := enfocables[(i + 1) % total]
+		actual.focus_neighbor_top = actual.get_path_to(prev)
+		actual.focus_neighbor_bottom = actual.get_path_to(sig)
 
 
 func _viajar(ruta: String, punto: String) -> void:

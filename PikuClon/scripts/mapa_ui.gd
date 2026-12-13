@@ -31,40 +31,57 @@ func _process(delta: float) -> void:
 	marcador_jugador.scale = Vector2.ONE * (1.0 + sin(_pulso) * 0.12)
 
 
+func esta_abierto() -> bool:
+	return contenedor.visible
+
+
+func cerrar() -> void:
+	if not contenedor.visible:
+		return
+	contenedor.visible = false
+	get_tree().paused = false
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if GameState.es_pantalla_menu():
 		return
-	if not (event is InputEventKey and event.pressed and not event.echo):
+	if contenedor.visible:
+		if event.is_action_pressed("abrir_mapa") or event.is_action_pressed("ui_cancel") or event.is_action_pressed("pausa"):
+			cerrar()
+			get_viewport().set_input_as_handled()
 		return
-	if event.keycode == KEY_M:
-		if not contenedor.visible and get_tree().paused:
+	if event.is_action_pressed("abrir_mapa"):
+		if get_tree().paused or GameState.dialogo_abierto or PausaUI.esta_abierto() or ArmarioUI.esta_abierto():
 			return
-		_alternar_mapa()
+		_abrir_mapa()
 		get_viewport().set_input_as_handled()
-	elif event.keycode == KEY_ESCAPE and contenedor.visible:
-		_alternar_mapa()
-		get_viewport().set_input_as_handled()
+
+
+func _abrir_mapa() -> void:
+	contenedor.visible = true
+	get_tree().paused = true
+	_actualizar_mapa()
+	_boton_cerrar.call_deferred("grab_focus")
 
 
 func _alternar_mapa() -> void:
-	contenedor.visible = not contenedor.visible
-	get_tree().paused = contenedor.visible
 	if contenedor.visible:
-		_actualizar_mapa()
-		_boton_cerrar.grab_focus()
+		cerrar()
+	else:
+		_abrir_mapa()
 
 
 func _crear_boton_cerrar() -> void:
 	_boton_cerrar = Button.new()
-	_boton_cerrar.text = "Cerrar  [M / Esc]"
+	_boton_cerrar.text = "Cerrar  [M / B / Esc]"
 	_boton_cerrar.focus_mode = Control.FOCUS_ALL
 	_boton_cerrar.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
-	_boton_cerrar.offset_left = -196.0
+	_boton_cerrar.offset_left = -216.0
 	_boton_cerrar.offset_top = -58.0
 	_boton_cerrar.offset_right = -18.0
 	_boton_cerrar.offset_bottom = -12.0
 	_boton_cerrar.add_theme_font_size_override("font_size", 15)
-	_boton_cerrar.pressed.connect(_alternar_mapa)
+	_boton_cerrar.pressed.connect(cerrar)
 	panel.add_child(_boton_cerrar)
 
 

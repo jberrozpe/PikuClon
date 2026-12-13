@@ -556,7 +556,7 @@ func _construir_ui() -> void:
 
 	# Pie de pantalla con controles y dedicatoria.
 	var pie := Label.new()
-	pie.text = "↑ ↓ o ratón para elegir  ·  Enter para aceptar  ·  Creado por Jesús Berrozpe para Elia y Álvar"
+	pie.text = "↑ ↓ / D-Pad elegir  ·  Enter / A aceptar  ·  Creado por Jesús Berrozpe para Elia y Álvar"
 	pie.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
 	pie.offset_top = -38.0
 	pie.offset_bottom = -10.0
@@ -566,6 +566,16 @@ func _construir_ui() -> void:
 	pie.add_theme_color_override("font_outline_color", COLOR_TINTA)
 	pie.add_theme_constant_override("outline_size", 5)
 	raiz.add_child(pie)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if _botones.is_empty():
+		return
+	if get_viewport().gui_get_focus_owner() == null and (
+		event.is_action_pressed("ui_up") or event.is_action_pressed("ui_down")
+	):
+		_botones[0].grab_focus()
+		get_viewport().set_input_as_handled()
 
 
 func _animar_estrellas() -> void:
