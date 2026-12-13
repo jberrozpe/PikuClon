@@ -63,6 +63,8 @@ func _process(_delta: float) -> void:
 
 
 func reproducir_tema(nombre_tema: String) -> void:
+	if DisplayServer.get_name() == "headless":
+		return
 	if nombre_tema == _tema_actual and _reproductor.playing:
 		return
 	if not TEMAS.has(nombre_tema):

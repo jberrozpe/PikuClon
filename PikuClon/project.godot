@@ -16,7 +16,7 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 
 config/name="Piku Chispazo"
 run/main_scene="res://escenas/pantalla_inicio.tscn"
-config/features=PackedStringArray("4.7", "Forward Plus")
+config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
 [autoload]
@@ -41,6 +41,19 @@ window/stretch/aspect="expand"
 theme/custom_font="res://recursos/fuentes/Baloo2.ttf"
 theme/default_font_size=16
 
+[layer_names]
+
+2d_physics/layer_1="Mundo"
+2d_physics/layer_2="Jugador"
+2d_physics/layer_3="Enemigos"
+2d_physics/layer_4="Interactivos"
+2d_physics/layer_5="Peligros"
+2d_physics/layer_6="Ataques"
+2d_physics/layer_7="Coleccionables"
+2d_physics/layer_8="Triggers"
+
 [rendering]
 
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
 textures/vram_compression/import_etc2_astc=true
