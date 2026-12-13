@@ -65,7 +65,7 @@ func _unhandled_input(event: InputEvent) -> void:
 func _avanzar_dialogo() -> void:
 	if not bocadillo.visible:
 		var tiene_tetera := GameState.oveja_en_redil
-		var reloj_listo := GameState.has_meta("reloj_inglaterra_listo")
+		var reloj_listo := GameState.reloj_inglaterra_listo
 
 		if GameState.ingles_completado:
 			_frases_actuales = ["¡Cheerio! El Bombín y los Guantes Blancos le sientan como a un auténtico lord."]

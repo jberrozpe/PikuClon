@@ -253,4 +253,10 @@ func _activar() -> void:
 	await tw.finished
 	if not is_inside_tree():
 		return
-	GameState.ir_a_escena(escena_destino, punto_aparicion_destino)
+	if not GameState.ir_a_escena(escena_destino, punto_aparicion_destino):
+		# Cambio rechazado (destino inválido o transición en curso): la puerta vuelve a ser usable.
+		scale = Vector2.ONE
+		_activando = false
+		_puede_activar = true
+		if _jugador_dentro and requerir_tecla and not _bloqueado:
+			indicador.visible = true

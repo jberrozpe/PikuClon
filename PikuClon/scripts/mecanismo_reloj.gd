@@ -14,7 +14,7 @@ var _aviso_restante: float = 0.0
 
 
 func _ready() -> void:
-	_en_hora = GameState.ingles_completado or GameState.has_meta("reloj_inglaterra_listo")
+	_en_hora = GameState.ingles_completado or GameState.reloj_inglaterra_listo
 	_actualizar_manecillas()
 	if _aviso != null:
 		_aviso.visible = false
@@ -34,7 +34,7 @@ func recibir_patada(_tipo: String = "normal") -> void:
 		return
 
 	_en_hora = true
-	GameState.set_meta("reloj_inglaterra_listo", true)
+	GameState.marcar_reloj_inglaterra()
 	_actualizar_manecillas()
 	if _sonido != null and _sonido.stream != null:
 		_sonido.play()

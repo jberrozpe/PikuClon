@@ -222,13 +222,20 @@ func _construir_destinos() -> void:
 func _viajar(ruta: String, punto: String) -> void:
 	if _viajando:
 		return
+	if not ResourceLoader.exists(ruta):
+		push_warning("GloboViaje: la escena de destino no existe: %s" % ruta)
+		return
 	_viajando = true
 	_cerrar_menu()
 	indicador.visible = false
 	get_tree().paused = false
 
 	var jugador := get_tree().current_scene.find_child("Jugador", true, false)
+	var pos_globo := global_position
+	var pos_jugador := Vector2.ZERO
+	var escala_visual := visual.scale
 	if jugador is CharacterBody2D:
+		pos_jugador = jugador.global_position
 		jugador.set_physics_process(false)
 		jugador.velocity = Vector2.ZERO
 
@@ -254,7 +261,19 @@ func _viajar(ruta: String, punto: String) -> void:
 	despegue.tween_property(visual, "scale", Vector2(1.12, 1.12), 1.7)
 	await despegue.finished
 
-	GameState.ir_a_escena(ruta, punto)
+	if GameState.ir_a_escena(ruta, punto):
+		return
+	# El cambio de escena se rechazó (otra transición en curso o destino inválido):
+	# se baja el globo y se devuelve el control para no dejar al jugador flotando (softlock).
+	global_position = pos_globo
+	visual.rotation = 0.0
+	visual.scale = escala_visual
+	if jugador is CharacterBody2D:
+		jugador.global_position = pos_jugador
+		jugador.velocity = Vector2.ZERO
+		jugador.set_physics_process(true)
+	_viajando = false
+	indicador.visible = _jugador_cerca
 
 
 func _on_body_entered(body: Node2D) -> void:

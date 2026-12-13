@@ -37,6 +37,7 @@ var enanito_completado: bool = false
 var pieza_inglaterra_recogida: bool = false
 var hablo_con_ingles: bool = false
 var oveja_en_redil: bool = false
+var reloj_inglaterra_listo: bool = false
 var ingles_completado: bool = false
 var corgis_rescatados: int = 0
 var mision_reina_completada: bool = false
@@ -102,17 +103,49 @@ var vestuario_equipado: Dictionary = {
 
 
 const RUTA_GUARDADO := "user://partida.cfg"
+const RUTA_GUARDADO_TMP := "user://partida.cfg.tmp"
+## Versión del formato de user://partida.cfg (sección [meta] version).
+## v1: sección [progreso] con una clave por variable + __escena/__pos_*.
+## v2: igual, pero sin claves duplicadas (escena_guardada/hay_pos_guardada) y con [meta].
+const FORMATO_GUARDADO: int = 2
+
+const ESCENA_INICIAL := "res://escenas/pueblo.tscn"
 
 const ESCENAS_MENU := [
 	"res://escenas/pantalla_inicio.tscn",
 	"res://escenas/creditos.tscn",
 ]
 
-## Variables que no se guardan (estado momentáneo de la sesión).
+## Escenas que nunca se usan como punto de continuación (cinemáticas finales):
+## si se guardara fiesta_final, "Continuar" volvería siempre a los fuegos artificiales.
+const ESCENAS_NO_REANUDABLES := [
+	"res://escenas/fiesta_final.tscn",
+]
+
+## Variables que no se guardan como "progreso" genérico (estado momentáneo de la sesión
+## o que se guardan con clave propia: escena/posición/vestuario).
 const NO_GUARDAR := [
 	"dialogo_abierto", "punto_aparicion", "zona_actual", "vestuario_equipado",
-	"vestuario_desbloqueado",
+	"vestuario_desbloqueado", "escena_guardada", "pos_guardada", "hay_pos_guardada",
 ]
+
+## Límite superior de los contadores al cargar (evita valores imposibles de partidas editadas/corruptas).
+const MAXIMOS := {
+	"vidas": 5,
+	"piezas_brillantes": TOTAL_PIEZAS,
+	"corgis_rescatados": 3,
+	"ingredientes_panadero": 3,
+	"tablones_rotos": TABLONES_MISION,
+	"dianas_golpeadas": DIANAS_MISION,
+	"rocas_rotas": ROCAS_MISION,
+	"yetis_congelados": YETIS_MISION,
+	"sellos_recogidos": 3,
+	"deseos_recogidos": 3,
+}
+
+## Margen (px) por debajo/lados de los límites de cámara a partir del cual se considera
+## que el jugador cayó al vacío y se le rescata.
+const MARGEN_VACIO: float = 900.0
 
 
 var escena_guardada: String = ""
@@ -120,18 +153,30 @@ var pos_guardada: Vector2 = Vector2.ZERO
 var hay_pos_guardada: bool = false
 var _en_transicion: bool = false
 var _iniciando: bool = true
+var _restaurando: bool = false  # true mientras "Continuar" recoloca al jugador
+var _cambiando_escena: bool = false  # guarda anti-reentrada de ir_a_escena/ir_a_menu
+var _t_cambio_ms: int = 0
+var _guardado_valido: bool = false
 var _temporizador: Timer
+var _valores_iniciales: Dictionary = {}
+var _tipos_guardables: Dictionary = {}
+var _id_escena_vigilada: int = 0
+var _frames_limpieza: int = 0
+var _t_vigilancia: float = 0.0
+var _pos_segura: Vector2 = Vector2.ZERO
+var _pos_segura_valida: bool = false
+var _rescates: Array = []
 
 
 func _ready() -> void:
+	# Sigue vigilando escena/jugador aunque el árbol esté en pausa (menús, globo).
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	_capturar_valores_iniciales()
 	AtmosferaBioma.asegurar(get_tree())
+	cargar_partida()
 	if DESBLOQUEAR_TODO:
 		cueva_abierta = true
-	cargar_partida()
-	if mision_ali_completada and not talisman_obtenido:
-		talisman_obtenido = true
-	if lampara_obtenida and not "lampara" in vestuario_desbloqueado["lampara"]:
-		vestuario_desbloqueado["lampara"].append("lampara")
+	_normalizar_estado()
 	mision_actualizada.connect(guardar_partida)
 
 	_temporizador = Timer.new()
@@ -143,15 +188,18 @@ func _ready() -> void:
 	while get_tree().current_scene == null:
 		await get_tree().process_frame
 	var escena_inicial := get_tree().current_scene
-	if escena_inicial != null and escena_inicial.scene_file_path == "res://escenas/pueblo.tscn" \
+	if escena_inicial != null and escena_inicial.scene_file_path == ESCENA_INICIAL \
 			and not escena_guardada.is_empty() and escena_guardada != escena_inicial.scene_file_path \
 			and not (escena_guardada in ESCENAS_MENU) \
+			and not (escena_guardada in ESCENAS_NO_REANUDABLES) \
 			and ResourceLoader.exists(escena_guardada):
+		_restaurando = hay_pos_guardada
 		get_tree().call_deferred("change_scene_to_file", escena_guardada)
 		await get_tree().process_frame
 		await get_tree().process_frame
 	if not es_pantalla_menu():
 		await _aplicar_pos_guardada()
+	_restaurando = false
 	await get_tree().create_timer(0.2).timeout
 	_iniciando = false
 
@@ -164,33 +212,75 @@ func es_pantalla_menu() -> bool:
 
 
 func hay_partida_guardada() -> bool:
-	if not FileAccess.file_exists(RUTA_GUARDADO):
+	if not FileAccess.file_exists(RUTA_GUARDADO) and not FileAccess.file_exists(RUTA_GUARDADO_TMP):
+		return false
+	# Un archivo corrupto/ilegible no ofrece "Continuar".
+	if not _guardado_valido:
 		return false
 	return escena_guardada.is_empty() or not (escena_guardada in ESCENAS_MENU)
 
 
-func ir_a_menu(ruta_menu: String) -> void:
+## Devuelve true si se puede iniciar un cambio de escena ahora. La guarda se libera
+## sola cuando la escena nueva está activa (ver _al_entrar_escena) o tras 3 s por seguridad.
+func _puede_cambiar_escena() -> bool:
+	if _cambiando_escena and Time.get_ticks_msec() - _t_cambio_ms < 3000:
+		return false
+	return true
+
+
+func _marcar_cambio_escena() -> void:
+	_cambiando_escena = true
+	_t_cambio_ms = Time.get_ticks_msec()
+
+
+func ir_a_menu(ruta_menu: String) -> bool:
+	if not _puede_cambiar_escena():
+		return false
+	if not ResourceLoader.exists(ruta_menu):
+		push_warning("GameState.ir_a_menu: la escena no existe: %s" % ruta_menu)
+		return false
+	_marcar_cambio_escena()
 	get_tree().paused = false
 	dialogo_abierto = false
+	punto_aparicion = ""
 	get_tree().call_deferred("change_scene_to_file", ruta_menu)
+	return true
 
 
 func continuar_partida() -> void:
+	if not _puede_cambiar_escena():
+		return
+	_marcar_cambio_escena()
 	get_tree().paused = false
 	dialogo_abierto = false
-	var destino := escena_guardada if (not escena_guardada.is_empty() and not (escena_guardada in ESCENAS_MENU) and ResourceLoader.exists(escena_guardada)) else "res://escenas/pueblo.tscn"
+	punto_aparicion = ""
+	var destino := ESCENA_INICIAL
+	if not escena_guardada.is_empty() and not (escena_guardada in ESCENAS_MENU) \
+			and not (escena_guardada in ESCENAS_NO_REANUDABLES) and ResourceLoader.exists(escena_guardada):
+		destino = escena_guardada
+	else:
+		# Escena guardada inválida: se entra por el pueblo y se descarta la posición antigua.
+		escena_guardada = ""
+		hay_pos_guardada = false
+	# Mientras se recoloca al jugador no se puede guardar: el _ready del jugador emite
+	# mision_actualizada y machacaría pos_guardada con la posición de aparición.
+	_restaurando = hay_pos_guardada
 	get_tree().call_deferred("change_scene_to_file", destino)
 	await get_tree().process_frame
 	await get_tree().process_frame
 	await _aplicar_pos_guardada()
+	_restaurando = false
 
 
 func nueva_partida() -> void:
+	if not _puede_cambiar_escena():
+		return
 	get_tree().paused = false
-	dialogo_abierto = false
 	borrar_guardado()
-	reiniciar_estado()
-	ir_a_escena("res://escenas/pueblo.tscn", "")
+	reiniciar_estado(false)
+	vestuario_cambiado.emit()
+	vidas_cambiadas.emit()
+	ir_a_escena(ESCENA_INICIAL, "")
 
 
 func _aplicar_pos_guardada() -> void:
@@ -203,9 +293,37 @@ func _aplicar_pos_guardada() -> void:
 			continue
 		var jugador := escena.get_node_or_null("Jugador")
 		if jugador is Node2D:
-			(jugador as Node2D).global_position = pos_guardada + Vector2(0, -2)
-			hay_pos_guardada = false
-			return
+			if _posicion_valida(jugador as Node2D, pos_guardada):
+				(jugador as Node2D).global_position = pos_guardada + Vector2(0, -2)
+				if jugador is CharacterBody2D:
+					(jugador as CharacterBody2D).velocity = Vector2.ZERO
+			else:
+				push_warning("GameState: posición guardada fuera de límites; se usa el punto de aparición.")
+			break
+	# La posición se consume siempre (aplicada, inválida o escena que no llegó): nunca queda sucia.
+	hay_pos_guardada = false
+
+
+## Rect de límites de cámara del jugador (exports camara_limite_*). Rect2() vacío si no los tiene.
+func _limites_nivel(jugador: Node) -> Rect2:
+	var izq: Variant = jugador.get("camara_limite_izquierdo")
+	var sup: Variant = jugador.get("camara_limite_superior")
+	var der: Variant = jugador.get("camara_limite_derecho")
+	var inf: Variant = jugador.get("camara_limite_inferior")
+	if typeof(izq) != TYPE_INT or typeof(sup) != TYPE_INT \
+			or typeof(der) != TYPE_INT or typeof(inf) != TYPE_INT:
+		return Rect2()
+	return Rect2(float(izq), float(sup), float(der - izq), float(inf - sup))
+
+
+## true si pos es finita y está dentro de los límites del nivel (con margen).
+func _posicion_valida(jugador: Node, pos: Vector2) -> bool:
+	if not (is_finite(pos.x) and is_finite(pos.y)):
+		return false
+	var limites := _limites_nivel(jugador)
+	if limites.size == Vector2.ZERO:
+		return true
+	return limites.grow(128.0).has_point(pos)
 
 
 func _autoguardar() -> void:
@@ -225,63 +343,207 @@ func _notification(que: int) -> void:
 
 
 func guardar_partida() -> void:
-	if _iniciando:
+	if _iniciando or _restaurando:
 		return
 	if not _en_transicion:
 		if es_pantalla_menu():
 			return
 		var escena := get_tree().current_scene
 		if escena != null and not escena.scene_file_path.is_empty():
-			if escena.scene_file_path in ESCENAS_MENU:
+			var ruta := escena.scene_file_path
+			if ruta in ESCENAS_MENU:
 				return
-			escena_guardada = escena.scene_file_path
-			var jugador := escena.get_node_or_null("Jugador")
-			if jugador != null:
-				pos_guardada = (jugador as Node2D).global_position
-				hay_pos_guardada = true
+			if ruta in ESCENAS_NO_REANUDABLES:
+				# Cinemática final: "Continuar" debe llevar al pueblo, no repetirla.
+				escena_guardada = ESCENA_INICIAL
+				pos_guardada = Vector2.ZERO
+				hay_pos_guardada = false
+			else:
+				escena_guardada = ruta
+				var jugador := escena.get_node_or_null("Jugador")
+				if jugador is Node2D and _posicion_valida(jugador, (jugador as Node2D).global_position):
+					pos_guardada = (jugador as Node2D).global_position
+					hay_pos_guardada = true
+				else:
+					# Sin jugador o fuera de límites (p. ej. en el globo): no se guarda posición.
+					hay_pos_guardada = false
+
+	if escena_guardada in ESCENAS_NO_REANUDABLES:
+		escena_guardada = ESCENA_INICIAL
+		pos_guardada = Vector2.ZERO
+		hay_pos_guardada = false
 
 	var cfg := ConfigFile.new()
-	for dato in get_property_list():
-		if dato["usage"] & PROPERTY_USAGE_SCRIPT_VARIABLE == 0:
-			continue
-		if dato["name"] in NO_GUARDAR or str(dato["name"]).begins_with("_"):
-			continue
-		if dato["type"] in [TYPE_BOOL, TYPE_INT, TYPE_STRING]:
-			cfg.set_value("progreso", dato["name"], get(dato["name"]))
+	cfg.set_value("meta", "version", FORMATO_GUARDADO)
+	for nombre in _tipos_guardables:
+		cfg.set_value("progreso", nombre, get(nombre))
 	cfg.set_value("progreso", "__escena", escena_guardada)
 	cfg.set_value("progreso", "__pos_x", pos_guardada.x)
 	cfg.set_value("progreso", "__pos_y", pos_guardada.y)
 	cfg.set_value("progreso", "__hay_pos", hay_pos_guardada)
 	cfg.set_value("vestuario", "desbloqueado", vestuario_desbloqueado.duplicate(true))
 	cfg.set_value("vestuario", "equipado", vestuario_equipado.duplicate(true))
-	cfg.save(RUTA_GUARDADO)
+
+	# Se escribe primero a un temporal para no dejar un archivo a medias si el juego se cierra a mitad.
+	if cfg.save(RUTA_GUARDADO_TMP) != OK:
+		push_warning("GameState: no se pudo escribir %s" % RUTA_GUARDADO_TMP)
+		return
+	if FileAccess.file_exists(RUTA_GUARDADO):
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(RUTA_GUARDADO))
+	if DirAccess.rename_absolute(ProjectSettings.globalize_path(RUTA_GUARDADO_TMP),
+			ProjectSettings.globalize_path(RUTA_GUARDADO)) != OK:
+		if cfg.save(RUTA_GUARDADO) != OK:
+			push_warning("GameState: no se pudo escribir %s" % RUTA_GUARDADO)
+			return
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(RUTA_GUARDADO_TMP))
+	_guardado_valido = true
 	partida_guardada.emit()
 
 
+## Carga user://partida.cfg de forma defensiva: partidas corruptas, incompletas o antiguas
+## nunca dejan tipos inválidos; lo que falta o no es válido queda en su valor inicial.
 func cargar_partida() -> bool:
+	var ruta := RUTA_GUARDADO
+	if not FileAccess.file_exists(ruta):
+		if not FileAccess.file_exists(RUTA_GUARDADO_TMP):
+			return false
+		ruta = RUTA_GUARDADO_TMP  # el cierre ocurrió entre borrar y renombrar
 	var cfg := ConfigFile.new()
-	if cfg.load(RUTA_GUARDADO) != OK:
+	if cfg.load(ruta) != OK or not cfg.has_section("progreso"):
+		push_warning("GameState: partida ilegible o corrupta; se ignora y se empieza de cero.")
+		_guardado_valido = false
 		return false
+
+	reiniciar_estado(false)
 	for clave in cfg.get_section_keys("progreso"):
-		if clave in NO_GUARDAR or clave.begins_with("_"):
-			continue
-		set(clave, cfg.get_value("progreso", clave))
-	escena_guardada = cfg.get_value("progreso", "__escena", "")
-	pos_guardada = Vector2(cfg.get_value("progreso", "__pos_x", 0.0),
-			cfg.get_value("progreso", "__pos_y", 0.0))
-	hay_pos_guardada = cfg.get_value("progreso", "__hay_pos", false)
-	if cfg.has_section("vestuario"):
-		var desb = cfg.get_value("vestuario", "desbloqueado", {})
-		if desb is Dictionary:
-			for cat in vestuario_desbloqueado.keys():
-				if desb.has(cat) and desb[cat] is Array:
-					vestuario_desbloqueado[cat] = desb[cat].duplicate()
-		var equip = cfg.get_value("vestuario", "equipado", {})
-		if equip is Dictionary:
-			for cat in vestuario_equipado.keys():
-				if equip.has(cat):
-					vestuario_equipado[cat] = str(equip[cat])
+		_aplicar_valor_guardado(str(clave), cfg.get_value("progreso", clave, null))
+	_cargar_escena_y_posicion(cfg)
+	_cargar_vestuario(cfg)
+	_normalizar_estado()
+	_guardado_valido = true
 	return true
+
+
+## Asigna una variable de progreso solo si existe, es guardable y el tipo es coherente.
+func _aplicar_valor_guardado(clave: String, valor: Variant) -> void:
+	if not _tipos_guardables.has(clave):
+		return  # clave desconocida (versión antigua/futura) o reservada (__*)
+	var tipo: int = _tipos_guardables[clave]
+	var tipo_valor := typeof(valor)
+	var limpio: Variant = null
+	var valido := false
+	match tipo:
+		TYPE_BOOL:
+			if tipo_valor == TYPE_BOOL:
+				limpio = valor
+				valido = true
+			elif tipo_valor == TYPE_INT and (int(valor) == 0 or int(valor) == 1):
+				limpio = int(valor) == 1
+				valido = true
+		TYPE_INT:
+			if tipo_valor == TYPE_INT:
+				limpio = int(valor)
+				valido = true
+			elif tipo_valor == TYPE_FLOAT and is_finite(float(valor)):
+				limpio = int(float(valor))
+				valido = true
+			if valido:
+				limpio = clampi(int(limpio), 0, int(MAXIMOS.get(clave, 1000000)))
+		TYPE_STRING:
+			if tipo_valor == TYPE_STRING or tipo_valor == TYPE_STRING_NAME:
+				limpio = String(valor)
+				valido = true
+	if valido:
+		set(clave, limpio)
+
+
+func _cargar_escena_y_posicion(cfg: ConfigFile) -> void:
+	var escena_raw: Variant = cfg.get_value("progreso", "__escena",
+			cfg.get_value("progreso", "escena_guardada", ""))  # "escena_guardada": formato v1
+	escena_guardada = ""
+	if typeof(escena_raw) == TYPE_STRING:
+		var ruta: String = escena_raw
+		if not ruta.is_empty() and not (ruta in ESCENAS_MENU) \
+				and not (ruta in ESCENAS_NO_REANUDABLES) and ResourceLoader.exists(ruta):
+			escena_guardada = ruta
+	var px: Variant = cfg.get_value("progreso", "__pos_x", 0.0)
+	var py: Variant = cfg.get_value("progreso", "__pos_y", 0.0)
+	var hay: Variant = cfg.get_value("progreso", "__hay_pos", false)
+	var nums_ok := (typeof(px) == TYPE_FLOAT or typeof(px) == TYPE_INT) \
+			and (typeof(py) == TYPE_FLOAT or typeof(py) == TYPE_INT)
+	if nums_ok and is_finite(float(px)) and is_finite(float(py)):
+		pos_guardada = Vector2(float(px), float(py))
+	else:
+		pos_guardada = Vector2.ZERO
+		nums_ok = false
+	hay_pos_guardada = nums_ok and typeof(hay) == TYPE_BOOL and bool(hay) and not escena_guardada.is_empty()
+
+
+func _cargar_vestuario(cfg: ConfigFile) -> void:
+	if not cfg.has_section("vestuario"):
+		return
+	var desb: Variant = cfg.get_value("vestuario", "desbloqueado", {})
+	if desb is Dictionary:
+		for cat in vestuario_desbloqueado.keys():
+			var lista: Variant = (desb as Dictionary).get(cat, null)
+			if lista is Array:
+				var limpia: Array = []
+				for item in lista:
+					if (typeof(item) == TYPE_STRING or typeof(item) == TYPE_STRING_NAME) \
+							and not String(item).is_empty() and not limpia.has(String(item)):
+						limpia.append(String(item))
+				vestuario_desbloqueado[cat] = limpia
+	var equip: Variant = cfg.get_value("vestuario", "equipado", {})
+	if equip is Dictionary:
+		for cat in vestuario_equipado.keys():
+			var id_item: Variant = (equip as Dictionary).get(cat, "")
+			if typeof(id_item) == TYPE_STRING or typeof(id_item) == TYPE_STRING_NAME:
+				# Solo se equipa lo que de verdad está desbloqueado.
+				if String(id_item).is_empty() or esta_desbloqueado(cat, String(id_item)):
+					vestuario_equipado[cat] = String(id_item)
+
+
+## Corrige incoherencias de partidas antiguas/incompletas (nunca quita progreso).
+func _normalizar_estado() -> void:
+	if vidas < 1:
+		vidas = 3
+	vidas = mini(vidas, 5)
+	if leccion_doble_salto_completada:
+		doble_salto_aprendido = true
+	if leccion_patada_completada:
+		patada_voladora_aprendida = true
+	if leccion_grito_completada:
+		grito_aprendido = true
+	if leccion_hielo_completada:
+		hielo_aprendido = true
+	if mision_ali_completada:
+		talisman_obtenido = true
+	if boss_derrotado:
+		juego_completado = true
+	if genio_completado:
+		lampara_obtenida = true
+	if lampara_obtenida and not "lampara" in vestuario_desbloqueado["lampara"]:
+		vestuario_desbloqueado["lampara"].append("lampara")
+	if DESBLOQUEAR_TODO:
+		cueva_abierta = true
+
+
+## Guarda los valores por defecto de todas las variables de estado (los inicializadores del
+## script) para que reiniciar_estado() restablezca el 100% sin listas manuales que se desfasen.
+func _capturar_valores_iniciales() -> void:
+	for dato in get_property_list():
+		if (int(dato["usage"]) & PROPERTY_USAGE_SCRIPT_VARIABLE) == 0:
+			continue
+		var nombre: String = dato["name"]
+		if nombre.begins_with("_"):
+			continue
+		var tipo: int = dato["type"]
+		if tipo == TYPE_DICTIONARY:
+			_valores_iniciales[nombre] = (get(nombre) as Dictionary).duplicate(true)
+		elif tipo in [TYPE_BOOL, TYPE_INT, TYPE_STRING, TYPE_VECTOR2]:
+			_valores_iniciales[nombre] = get(nombre)
+			if tipo != TYPE_VECTOR2 and not (nombre in NO_GUARDAR):
+				_tipos_guardables[nombre] = tipo
 
 
 func recoger_sello() -> void:
@@ -302,7 +564,7 @@ func completar_sellos() -> void:
 
 
 func perder_vida() -> void:
-	vidas -= 1
+	vidas = maxi(vidas - 1, 0)
 	vidas_cambiadas.emit()
 
 
@@ -336,24 +598,113 @@ func borrar_guardado() -> void:
 	escena_guardada = ""
 	pos_guardada = Vector2.ZERO
 	hay_pos_guardada = false
-	if FileAccess.file_exists(RUTA_GUARDADO):
-		DirAccess.remove_absolute(ProjectSettings.globalize_path(RUTA_GUARDADO))
+	_guardado_valido = false
+	for ruta in [RUTA_GUARDADO, RUTA_GUARDADO_TMP]:
+		if FileAccess.file_exists(ruta):
+			DirAccess.remove_absolute(ProjectSettings.globalize_path(ruta))
 	var gestor := GestorMisiones.obtener(get_tree())
 	if gestor != null:
 		gestor.reiniciar_misiones()
 
 
-func ir_a_escena(ruta_escena: String, id_punto_aparicion: String = "") -> void:
+## Cambia de escena de forma segura. Devuelve true si se inició el cambio.
+## - Ignora llamadas reentrantes/duplicadas (doble disparo de puerta o globo).
+## - Comprueba que la escena de destino existe antes de cambiar.
+## - punto_aparicion se limpia solo tras cargar la escena (ver _al_entrar_escena).
+func ir_a_escena(ruta_escena: String, id_punto_aparicion: String = "") -> bool:
 	if ruta_escena in ESCENAS_MENU:
-		ir_a_menu(ruta_escena)
-		return
+		return ir_a_menu(ruta_escena)
+	if not _puede_cambiar_escena():
+		return false
+	if ruta_escena.is_empty() or not ResourceLoader.exists(ruta_escena):
+		push_warning("GameState.ir_a_escena: la escena no existe: '%s'" % ruta_escena)
+		return false
+	_marcar_cambio_escena()
+	get_tree().paused = false
+	dialogo_abierto = false
 	punto_aparicion = id_punto_aparicion
 	_en_transicion = true
-	escena_guardada = ruta_escena
+	escena_guardada = ESCENA_INICIAL if ruta_escena in ESCENAS_NO_REANUDABLES else ruta_escena
+	pos_guardada = Vector2.ZERO
 	hay_pos_guardada = false
 	guardar_partida()
 	_en_transicion = false
 	get_tree().call_deferred("change_scene_to_file", ruta_escena)
+	return true
+
+
+## Se ejecuta una vez por cada escena nueva (cambio de escena o reload_current_scene).
+func _al_entrar_escena() -> void:
+	_cambiando_escena = false
+	# Un diálogo/cinemática de la escena anterior no debe bloquear al jugador en la nueva
+	# (p. ej. morir hablando con un NPC y recargar).
+	dialogo_abierto = false
+	_pos_segura_valida = false
+	_rescates.clear()
+	# El jugador consume punto_aparicion en su _ready; unos frames después se descarta
+	# por si la escena no tenía jugador o el marcador no existía (nunca queda sucio).
+	_frames_limpieza = 3
+
+
+func _process(delta: float) -> void:
+	var escena := get_tree().current_scene
+	if escena == null:
+		return
+	var id_escena := escena.get_instance_id()
+	if id_escena != _id_escena_vigilada:
+		_id_escena_vigilada = id_escena
+		_al_entrar_escena()
+	if _frames_limpieza > 0:
+		_frames_limpieza -= 1
+		if _frames_limpieza == 0:
+			punto_aparicion = ""
+	_vigilar_jugador(delta)
+
+
+## Red de seguridad anti-softlock: si el jugador cae muy por debajo del nivel (o sale lejos
+## por los lados) se le devuelve al último suelo seguro; si no hay, se recarga la escena.
+func _vigilar_jugador(delta: float) -> void:
+	_t_vigilancia += delta
+	if _t_vigilancia < 0.25:
+		return
+	_t_vigilancia = 0.0
+	if get_tree().paused or _cambiando_escena or _restaurando or es_pantalla_menu():
+		return
+	var nodo := get_tree().get_first_node_in_group("jugador")
+	if not (nodo is CharacterBody2D):
+		return
+	var jugador := nodo as CharacterBody2D
+	if not jugador.is_physics_processing():
+		return  # lo controla una animación (globo, cinemática)
+	var pos := jugador.global_position
+	var roto := not (is_finite(pos.x) and is_finite(pos.y))
+	if not roto:
+		var limites := _limites_nivel(jugador)
+		if limites.size != Vector2.ZERO:
+			roto = pos.y > limites.end.y + MARGEN_VACIO \
+					or pos.x < limites.position.x - MARGEN_VACIO \
+					or pos.x > limites.end.x + MARGEN_VACIO
+	if not roto:
+		if jugador.is_on_floor() and _posicion_valida(jugador, pos):
+			_pos_segura = pos
+			_pos_segura_valida = true
+		return
+	_rescatar_jugador(jugador)
+
+
+func _rescatar_jugador(jugador: CharacterBody2D) -> void:
+	var ahora := Time.get_ticks_msec()
+	_rescates = _rescates.filter(func(t: int) -> bool: return ahora - t < 10000)
+	_rescates.append(ahora)
+	if _pos_segura_valida and _rescates.size() <= 2:
+		push_warning("GameState: jugador fuera de límites; devuelto al último suelo seguro.")
+		jugador.global_position = _pos_segura + Vector2(0, -4)
+		jugador.velocity = Vector2.ZERO
+	else:
+		push_warning("GameState: jugador fuera de límites sin suelo seguro; se recarga la escena.")
+		_rescates.clear()
+		punto_aparicion = ""
+		get_tree().reload_current_scene()
 
 
 func registrar_charla_npc() -> void:
@@ -445,6 +796,18 @@ func obtener_equipado(categoria: String) -> String:
 func sumar_pieza_brillante() -> void:
 	if piezas_brillantes < TOTAL_PIEZAS:
 		piezas_brillantes += 1
+		mision_actualizada.emit()
+
+
+## Las recompensas extra (Alemania/Londres) suman piezas, pero nunca por encima del total
+## (evita "16/4" en el HUD y en el mapa).
+func _sumar_piezas(cantidad: int) -> void:
+	piezas_brillantes = mini(piezas_brillantes + cantidad, TOTAL_PIEZAS)
+
+
+func marcar_reloj_inglaterra() -> void:
+	if not reloj_inglaterra_listo:
+		reloj_inglaterra_listo = true
 		mision_actualizada.emit()
 
 
@@ -561,7 +924,7 @@ func registrar_corgi_rescatado() -> void:
 func completar_mision_reina() -> void:
 	if not mision_reina_completada:
 		mision_reina_completada = true
-		piezas_brillantes += 2
+		_sumar_piezas(2)
 		desbloquear_prenda("sombrero", "corona_real")
 		mision_actualizada.emit()
 
@@ -575,7 +938,7 @@ func recoger_patata_dorada() -> void:
 func completar_mision_cocinero() -> void:
 	if not mision_cocinero_completada:
 		mision_cocinero_completada = true
-		piezas_brillantes += 2
+		_sumar_piezas(2)
 		desbloquear_prenda("gafas", "monoculo")
 		mision_actualizada.emit()
 
@@ -583,7 +946,7 @@ func completar_mision_cocinero() -> void:
 func registrar_risa_guardia() -> void:
 	if not guardia_reido:
 		guardia_reido = true
-		piezas_brillantes += 3
+		_sumar_piezas(3)
 		mision_actualizada.emit()
 
 
@@ -596,7 +959,7 @@ func recoger_ingrediente_panadero() -> void:
 func completar_mision_panadero() -> void:
 	if not mision_panadero_completada:
 		mision_panadero_completada = true
-		piezas_brillantes += 2
+		_sumar_piezas(2)
 		desbloquear_prenda("sombrero", "sombrero_tiroles")
 		mision_actualizada.emit()
 
@@ -604,7 +967,7 @@ func completar_mision_panadero() -> void:
 func registrar_relojero_despertado() -> void:
 	if not relojero_despertado:
 		relojero_despertado = true
-		piezas_brillantes += 3
+		_sumar_piezas(3)
 		mision_actualizada.emit()
 
 
@@ -757,76 +1120,21 @@ func derrotar_boss() -> void:
 		mision_actualizada.emit()
 
 
-func reiniciar_estado() -> void:
-	piezas_brillantes = 0
-	hablo_con_alcalde = false
-	carta_tejados_recogida = false
-	vecino1_completado = false
-	vecino2_completado = false
-	hablo_con_npc = false
-	estrella_recogida = false
-	mision_completada = false
-	hablo_con_quesito = false
-	rayo_en_caja = false
-	mision_quesito_completada = false
-	pieza_austria_recogida = false
-	hablo_con_vaca = false
-	flor_vaca_recogida = false
-	vaca_completada = false
-	pieza_selva_recogida = false
-	hablo_con_enanito = false
-	bellota_recogida = false
-	enanito_completado = false
-	pieza_inglaterra_recogida = false
-	hablo_con_ingles = false
-	oveja_en_redil = false
-	ingles_completado = false
-	corgis_rescatados = 0
-	mision_reina_completada = false
-	patata_dorada_recogida = false
-	mision_cocinero_completada = false
-	guardia_reido = false
-	ingredientes_panadero = 0
-	mision_panadero_completada = false
-	relojero_despertado = false
-	pieza_japon_recogida = false
-	hablo_con_mono = false
-	onigiri_recogido = false
-	mono_completado = false
-	hablo_con_maestro = false
-	tablones_rotos = 0
-	leccion_doble_salto_completada = false
-	doble_salto_aprendido = false
-	dianas_golpeadas = 0
-	leccion_patada_completada = false
-	patada_voladora_aprendida = false
-	hablo_con_lama = false
-	rocas_rotas = 0
-	leccion_grito_completada = false
-	grito_aprendido = false
-	yetis_congelados = 0
-	leccion_hielo_completada = false
-	hielo_aprendido = false
-	cueva_abierta = false
-	hablo_con_ali = false
-	tesoro_recogido = false
-	mision_ali_completada = false
-	talisman_obtenido = false
-	deseos_recogidos = 0
-	sellos_recogidos = 0
-	sellos_completados = false
-	vidas = 3
-	genio_completado = false
-	lampara_obtenida = false
-	objeto_mano_sacado = true
-	boss_derrotado = false
-	juego_completado = false
-	dialogo_abierto = false
-	for cat in vestuario_desbloqueado.keys():
-		vestuario_desbloqueado[cat] = []
-	for cat in vestuario_equipado.keys():
-		vestuario_equipado[cat] = ""
+## Restablece el 100% del estado en memoria (progreso, contadores, banderas, vestuario,
+## escena/posición guardadas, punto de aparición...) a los valores iniciales del script.
+## No toca el archivo en disco: para eso está borrar_guardado().
+func reiniciar_estado(emitir: bool = true) -> void:
+	for nombre in _valores_iniciales:
+		var inicial: Variant = _valores_iniciales[nombre]
+		if inicial is Dictionary:
+			var actual: Dictionary = get(nombre)
+			actual.clear()
+			actual.merge((inicial as Dictionary).duplicate(true))
+		else:
+			set(nombre, inicial)
 	if DESBLOQUEAR_TODO:
 		cueva_abierta = true
-	vestuario_cambiado.emit()
-	mision_actualizada.emit()
+	if emitir:
+		vestuario_cambiado.emit()
+		vidas_cambiadas.emit()
+		mision_actualizada.emit()

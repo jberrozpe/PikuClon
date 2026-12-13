@@ -132,9 +132,7 @@ func _foco_primer_boton() -> void:
 
 func _nueva_partida() -> void:
 	cerrar()
-	GameState.borrar_guardado()
-	GameState.reiniciar_estado()
-	GameState.ir_a_escena("res://escenas/pueblo.tscn")
+	GameState.nueva_partida()
 
 
 func _reiniciar_escena() -> void:

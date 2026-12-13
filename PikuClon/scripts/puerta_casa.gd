@@ -47,7 +47,11 @@ func _entrar() -> void:
 	await tw.finished
 	if not is_inside_tree():
 		return
-	GameState.ir_a_escena(escena_destino, punto_aparicion_destino)
+	if not GameState.ir_a_escena(escena_destino, punto_aparicion_destino):
+		# Cambio rechazado (destino inválido o transición en curso): la puerta vuelve a ser usable.
+		_hoja.scale.x = 1.0
+		_activando = false
+		_indicador.visible = _jugador_dentro
 
 
 func _on_body_entered(body: Node2D) -> void:
