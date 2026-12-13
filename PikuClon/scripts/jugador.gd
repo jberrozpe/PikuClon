@@ -331,7 +331,7 @@ func _aplicar_punto_aparicion() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_R:
+	if OS.is_debug_build() and event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_R:
 		get_tree().reload_current_scene()
 
 
@@ -728,7 +728,7 @@ func _configurar_controles() -> void:
 	_asegurar_accion("mover_izquierda", [KEY_A, KEY_LEFT])
 	_asegurar_accion("mover_derecha", [KEY_D, KEY_RIGHT])
 	_asegurar_accion("saltar", [KEY_W, KEY_UP])
-	_asegurar_accion("patada", [KEY_E, KEY_SPACE])
+	_asegurar_accion("patada", [KEY_SPACE])
 	_asegurar_accion("agacharse", [KEY_S, KEY_DOWN])
 	_asegurar_accion("grito", [KEY_Q])
 	_asegurar_accion("hielo", [KEY_F])

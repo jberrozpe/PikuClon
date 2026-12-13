@@ -338,6 +338,9 @@ func borrar_guardado() -> void:
 	hay_pos_guardada = false
 	if FileAccess.file_exists(RUTA_GUARDADO):
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(RUTA_GUARDADO))
+	var gestor := GestorMisiones.obtener(get_tree())
+	if gestor != null:
+		gestor.reiniciar_misiones()
 
 
 func ir_a_escena(ruta_escena: String, id_punto_aparicion: String = "") -> void:

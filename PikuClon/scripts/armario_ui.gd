@@ -87,6 +87,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode == KEY_C or event.keycode == KEY_TAB:
+			if not contenedor.visible and get_tree().paused:
+				return
 			_alternar_armario()
 			get_viewport().set_input_as_handled()
 		elif event.keycode == KEY_ESCAPE and contenedor.visible:

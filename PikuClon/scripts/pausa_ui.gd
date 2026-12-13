@@ -94,9 +94,10 @@ func _construir_controles() -> void:
 	controles.add_child(rejilla)
 
 	var filas := [
-		["A / D", "Moverse"],
-		["ESPACIO", "Saltar (doble)"],
-		["S", "Agacharse"],
+		["A / D / ◀ ▶", "Moverse"],
+		["W / ▲", "Saltar (doble)"],
+		["ESPACIO", "Patada"],
+		["S / ▼", "Bolita / rodar"],
 		["E", "Hablar / usar"],
 		["Q", "Grito"],
 		["F", "Magia de hielo"],

@@ -74,10 +74,13 @@ func _on_cuerpo_entered(body: Node2D) -> void:
 		var jugador := body as CharacterBody2D
 		if bool(jugador.get("escudo_activo")):
 			return
-		var empuje := signf(jugador.global_position.x - global_position.x)
-		if empuje == 0.0:
-			empuje = direccion
-		jugador.velocity = Vector2(empuje * 340.0, -300.0)
+		if jugador.has_method("recibir_dano"):
+			jugador.recibir_dano(global_position)
+		else:
+			var empuje := signf(jugador.global_position.x - global_position.x)
+			if empuje == 0.0:
+				empuje = direccion
+			jugador.velocity = Vector2(empuje * 340.0, -300.0)
 
 
 func _recibir_dano() -> void:

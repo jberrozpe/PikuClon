@@ -37,6 +37,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	if not (event is InputEventKey and event.pressed and not event.echo):
 		return
 	if event.keycode == KEY_M:
+		if not contenedor.visible and get_tree().paused:
+			return
 		_alternar_mapa()
 		get_viewport().set_input_as_handled()
 	elif event.keycode == KEY_ESCAPE and contenedor.visible:
@@ -87,9 +89,15 @@ func _decorar_zonas() -> void:
 func _actualizar_mapa() -> void:
 	etiqueta_zona.text = "Ubicación actual: " + GameState.zona_actual
 
-	var estado_estrella := "Completada" if GameState.mision_completada else ("Estrella recogida" if GameState.estrella_recogida else "Pendiente")
-	var estado_rayo := "Completada" if GameState.mision_quesito_completada else ("Rayo en caja" if GameState.rayo_en_caja else "Pendiente")
-	etiqueta_misiones.text = "Misión Estrella: %s  |  Misión Rayo: %s" % [estado_estrella, estado_rayo]
+	var partes: Array[String] = []
+	partes.append("Piezas: %d/%d" % [GameState.piezas_brillantes, GameState.TOTAL_PIEZAS])
+	partes.append("Sellos: %d/3" % GameState.sellos_recogidos)
+	partes.append("Deseos: %d/3" % GameState.deseos_recogidos)
+	if GameState.boss_derrotado:
+		partes.append("Jefe Final: ¡Derrotado!")
+	elif GameState.talisman_obtenido:
+		partes.append("Talismán listo (España)")
+	etiqueta_misiones.text = "  |  ".join(partes)
 
 	var nodo_zona := zonas_contenedor.get_node_or_null(GameState.zona_actual)
 	if nodo_zona is Node2D:

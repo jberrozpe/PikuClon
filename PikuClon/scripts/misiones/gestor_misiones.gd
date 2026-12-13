@@ -175,6 +175,19 @@ func cargar_misiones() -> void:
 		}
 
 
+func reiniciar_misiones() -> void:
+	_progreso.clear()
+	for mision_id in _misiones.keys():
+		var mision: MisionData = _misiones[mision_id]
+		_progreso[mision_id] = {
+			"estado": EstadoMision.NO_INICIADA,
+			"objetivos": {},
+		}
+		_asegurar_objetivos_en_progreso(mision)
+	if FileAccess.file_exists(RUTA_GUARDADO):
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(RUTA_GUARDADO))
+
+
 func _asegurar_objetivos_en_progreso(mision: MisionData) -> void:
 	var mapa_obj: Dictionary = _progreso[mision.id]["objetivos"]
 	for obj in mision.objetivos:

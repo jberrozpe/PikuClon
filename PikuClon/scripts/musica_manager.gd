@@ -29,7 +29,6 @@ const MAPA_ESCENAS := {
 	"res://escenas/cueva_ali.tscn": "cuevas",
 	"res://escenas/interior_volcan.tscn": "cuevas",
 	"res://escenas/nivel_japon.tscn": "japon",
-	"res://escenas/nivel_espana.tscn": "espana_boss",
 	"res://escenas/nivel_espana_boss.tscn": "espana_boss",
 	"res://escenas/fiesta_final.tscn": "fiesta_final",
 }
@@ -88,7 +87,14 @@ func reproducir_tema(nombre_tema: String) -> void:
 
 func detener_musica() -> void:
 	_reproductor.stop()
+	_reproductor.stream = null
 	_tema_actual = ""
+
+
+func _exit_tree() -> void:
+	if _reproductor != null:
+		_reproductor.stop()
+		_reproductor.stream = null
 
 
 func _on_musica_finished() -> void:

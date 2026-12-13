@@ -7,6 +7,10 @@ const ACCIONES := {
 	"saltar": "saltar",
 	"patada": "patada",
 	"bola": "agacharse",
+	"grito": "grito",
+	"hielo": "hielo",
+	"talisman": "talisman",
+	"luz": "alternar_luz",
 }
 const TECLAS := {
 	"hablar": KEY_E,
@@ -29,6 +33,13 @@ func _ready() -> void:
 	if not _activo:
 		return
 	_crear_pad()
+	GameState.mision_actualizada.connect(_actualizar_pad)
+	GameState.vestuario_cambiado.connect(_actualizar_pad)
+
+
+func _actualizar_pad() -> void:
+	if _pad != null:
+		_pad.queue_redraw()
 
 
 func _process(_delta: float) -> void:
@@ -57,6 +68,10 @@ func _crear_pad() -> void:
 	_registrar("armario", "C", Vector2(98, 142), 24, "", "armario")
 	_registrar("mapa", "M", Vector2(150, 142), 24, "", "mapa")
 	_registrar("menu", "☰", Vector2(202, 142), 24, "", "menu")
+	_registrar("grito", "GRITO", Vector2(tam.x - 190, tam.y - 205), 32, ACCIONES["grito"], "")
+	_registrar("hielo", "HIELO", Vector2(tam.x - 85, tam.y - 220), 32, ACCIONES["hielo"], "")
+	_registrar("talisman", "ESCUDO", Vector2(tam.x - 270, tam.y - 130), 32, ACCIONES["talisman"], "")
+	_registrar("luz", "LUZ", Vector2(254, 142), 24, ACCIONES["luz"], "")
 
 	_pad = Control.new()
 	_pad.name = "Pad"
@@ -88,9 +103,24 @@ func _input(event: InputEvent) -> void:
 		_tocar(event.index, event.position)
 
 
+func _boton_disponible(nombre: String) -> bool:
+	match nombre:
+		"grito":
+			return GameState.grito_aprendido
+		"hielo":
+			return GameState.hielo_aprendido
+		"talisman":
+			return GameState.talisman_obtenido
+		"luz":
+			return not GameState.obtener_equipado("lampara").is_empty()
+		_:
+			return true
+
+
 func _tocar(indice: int, pos: Vector2) -> void:
-	print("TOCAR ", indice, " en ", pos, " botones ", _botones.size())
 	for b in _botones:
+		if not _boton_disponible(b["nombre"]):
+			continue
 		if pos.distance_to(b["centro"]) <= b["radio"]:
 			_dedos[indice] = b["nombre"]
 			if b["accion"] != "":
@@ -118,6 +148,8 @@ func _soltar(indice: int) -> void:
 func _dibujar() -> void:
 	var fuente := ThemeDB.fallback_font
 	for b in _botones:
+		if not _boton_disponible(b["nombre"]):
+			continue
 		var centro: Vector2 = b["centro"]
 		var radio: float = b["radio"]
 		var pulsado: bool = b["pulsado"]

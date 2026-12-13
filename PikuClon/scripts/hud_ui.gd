@@ -11,6 +11,7 @@ var _etiqueta_leccion: Label
 
 
 var aviso_guardado: Label
+var _tween_aviso: Tween
 
 
 func _ready() -> void:
@@ -108,10 +109,14 @@ func _crear_aviso_guardado() -> void:
 func _avisar_guardado() -> void:
 	if aviso_guardado == null:
 		return
+	if _tween_aviso != null and _tween_aviso.is_running():
+		_tween_aviso.kill()
+	aviso_guardado.text = "PARTIDA GUARDADA"
+	aviso_guardado.add_theme_color_override("font_color", Color.WHITE)
 	aviso_guardado.modulate.a = 1.0
-	var tween := create_tween()
-	tween.tween_interval(0.6)
-	tween.tween_property(aviso_guardado, "modulate:a", 0.0, 0.6)
+	_tween_aviso = create_tween()
+	_tween_aviso.tween_interval(0.6)
+	_tween_aviso.tween_property(aviso_guardado, "modulate:a", 0.0, 0.6)
 
 
 func _actualizar_hud() -> void:
@@ -204,13 +209,15 @@ func _on_mision_modular_completada(mision: MisionData) -> void:
 func _mostrar_aviso_mision(texto: String, color: Color) -> void:
 	if aviso_guardado == null:
 		return
+	if _tween_aviso != null and _tween_aviso.is_running():
+		_tween_aviso.kill()
 	aviso_guardado.text = texto
 	aviso_guardado.add_theme_color_override("font_color", color)
 	aviso_guardado.modulate.a = 1.0
-	var tw := create_tween()
-	tw.tween_interval(1.4)
-	tw.tween_property(aviso_guardado, "modulate:a", 0.0, 0.5)
-	tw.tween_callback(func() -> void:
+	_tween_aviso = create_tween()
+	_tween_aviso.tween_interval(1.4)
+	_tween_aviso.tween_property(aviso_guardado, "modulate:a", 0.0, 0.5)
+	_tween_aviso.tween_callback(func() -> void:
 		if is_instance_valid(aviso_guardado):
 			aviso_guardado.text = "PARTIDA GUARDADA"
 			aviso_guardado.add_theme_color_override("font_color", Color.WHITE)
