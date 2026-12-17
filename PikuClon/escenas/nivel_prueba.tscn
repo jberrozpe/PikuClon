@@ -259,6 +259,7 @@ position_smoothing_enabled = false
 
 [node name="Interruptor" parent="." unique_id=150018123 instance=ExtResource("2_interruptor")]
 position = Vector2(780, 568)
+solo_objetos_fisicos = true
 
 [node name="Puerta" parent="." unique_id=811753798 instance=ExtResource("3_puerta")]
 position = Vector2(980, 568)

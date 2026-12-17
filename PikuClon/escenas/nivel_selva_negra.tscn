@@ -316,19 +316,24 @@ tile_set = ExtResource("2_tileset")
 [node name="Plataformas" type="Node2D" parent="."]
 
 [node name="PlatPozo1" parent="Plataformas" instance=ExtResource("27_plat_madera")]
-position = Vector2(4600, 1480)
+position = Vector2(4598, 1480)
+scale = Vector2(0.7, 1)
 
 [node name="PlatPozo2" parent="Plataformas" instance=ExtResource("27_plat_madera")]
-position = Vector2(4680, 1360)
+position = Vector2(4682, 1360)
+scale = Vector2(0.7, 1)
 
 [node name="PlatPozo3" parent="Plataformas" instance=ExtResource("27_plat_madera")]
-position = Vector2(4600, 1240)
+position = Vector2(4598, 1240)
+scale = Vector2(0.7, 1)
 
 [node name="PlatPozo4" parent="Plataformas" instance=ExtResource("27_plat_madera")]
-position = Vector2(4680, 1120)
+position = Vector2(4682, 1120)
+scale = Vector2(0.7, 1)
 
 [node name="PlatPozo5" parent="Plataformas" instance=ExtResource("27_plat_madera")]
-position = Vector2(4600, 1000)
+position = Vector2(4598, 1000)
+scale = Vector2(0.7, 1)
 
 [node name="PlatTorre1" parent="Plataformas" instance=ExtResource("27_plat_madera")]
 position = Vector2(3260, 648)
