@@ -1,0 +1,4 @@
+alta FINAL (22.01534, 531.994) true true
+baja FINAL (22.00074, 531.994) true true
+escalera ESCALERA (22.00203, 531.994) alcance 1163.45397949219 sin apoyo 0 penetracion 2.055908203125
+escalera rodar ESCALERA (22.01784, 531.9948) alcance 1519.42260742188 sin apoyo 0 penetracion 1.865478515625

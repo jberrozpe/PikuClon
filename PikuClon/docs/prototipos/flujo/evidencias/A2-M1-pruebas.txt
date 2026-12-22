@@ -1,0 +1,36 @@
+A2 aire guarda=true huesos=13 superficies=5 vidas=3
+35 px=(320.0, 360.0) xy=(320.0, 360.0) v=(0.0, -290.0) yaw=37.2 escala=(1.039, 0.957) salto=2 roll=false kick= anim=0.0 QFTL=[false, false, false, false] antorcha=false rival=[false, false] vidas=3 inv=0.0 emocion=0.0 vista=0
+57 px=(320.0, 261.0) xy=(320.0, 261.0) v=(0.0, -230.0) yaw=37.2 escala=(1.04, 0.954) salto=3 roll=false kick= anim=0.0 QFTL=[false, false, false, false] antorcha=false rival=[false, false] vidas=3 inv=0.0 emocion=0.0 vista=0
+79 px=(446.0, 243.0) xy=(446.0, 243.0) v=(728.0, -5.0) yaw=37.2 escala=(0.966, 1.024) salto=3 roll=false kick=voladora anim=0.21 QFTL=[false, false, false, false] antorcha=false rival=[false, false] vidas=3 inv=0.0 emocion=0.0 vista=0
+86 px=(528.0, 250.0) xy=(528.0, 250.0) v=(687.0, 135.0) yaw=37.2 escala=(0.989, 1.007) salto=3 roll=false kick=voladora anim=0.09 QFTL=[false, false, false, false] antorcha=false rival=[false, false] vidas=3 inv=0.0 emocion=0.0 vista=0
+109 px=(598.0, 428.0) xy=(764.0, 428.0) v=(553.0, 767.0) yaw=37.2 escala=(1.0, 1.0) salto=3 roll=false kick= anim=0.0 QFTL=[false, false, false, false] antorcha=false rival=[false, false] vidas=3 inv=0.0 emocion=0.0 vista=0
+Error máximo proyectado (px) 0.0001220703125
+A2 luces guarda=true huesos=13 superficies=5 vidas=3
+22 px=(320.0, 532.0) xy=(320.0, 532.0) v=(0.0, 0.0) yaw=37.2 escala=(1.001, 0.999) salto=0 roll=false kick= anim=0.0 QFTL=[false, false, false, true] antorcha=false rival=[false, false] vidas=3 inv=0.0 emocion=0.0 vista=0
+78 px=(320.0, 532.0) xy=(320.0, 532.0) v=(0.0, 0.0) yaw=37.2 escala=(1.0, 1.0) salto=0 roll=false kick= anim=0.0 QFTL=[false, false, false, true] antorcha=false rival=[false, false] vidas=3 inv=0.0 emocion=0.0 vista=0
+100 px=(320.0, 532.0) xy=(320.0, 532.0) v=(0.0, 0.0) yaw=37.2 escala=(1.0, 1.0) salto=0 roll=false kick= anim=0.0 QFTL=[false, false, false, false] antorcha=true rival=[false, false] vidas=3 inv=0.0 emocion=0.0 vista=0
+116 px=(320.0, 532.0) xy=(320.0, 532.0) v=(0.0, 0.0) yaw=37.2 escala=(1.0, 1.0) salto=0 roll=false kick= anim=0.0 QFTL=[false, false, false, false] antorcha=true rival=[false, false] vidas=3 inv=0.0 emocion=0.0 vista=0
+130 px=(320.0, 532.0) xy=(320.0, 532.0) v=(0.0, 0.0) yaw=37.2 escala=(1.0, 1.0) salto=0 roll=false kick= anim=0.0 QFTL=[false, false, false, false] antorcha=false rival=[false, false] vidas=3 inv=0.0 emocion=0.0 vista=0
+189 px=(320.0, 532.0) xy=(320.0, 532.0) v=(0.0, 0.0) yaw=37.2 escala=(1.0, 1.0) salto=0 roll=false kick= anim=0.0 QFTL=[false, false, false, false] antorcha=true rival=[false, false] vidas=3 inv=0.0 emocion=0.0 vista=0
+Error máximo proyectado (px) 0.0000682393802
+A2 magia guarda=true huesos=13 superficies=5 vidas=3
+H0 RECOGIDA
+89 px=(553.0, 530.0) xy=(637.0, 532.0) v=(0.0, 0.0) yaw=37.2 escala=(1.038, 0.957) salto=0 roll=false kick= anim=0.0 QFTL=[true, false, false, false] antorcha=false rival=[true, false] vidas=3 inv=0.0 emocion=0.0 vista=0
+98 px=(552.0, 532.0) xy=(637.0, 532.0) v=(0.0, 0.0) yaw=37.2 escala=(0.999, 1.001) salto=0 roll=false kick= anim=0.0 QFTL=[true, false, false, false] antorcha=false rival=[true, false] vidas=3 inv=0.0 emocion=0.0 vista=0
+143 px=(559.0, 532.0) xy=(637.0, 532.0) v=(0.0, 0.0) yaw=37.2 escala=(1.0, 1.0) salto=0 roll=false kick= anim=0.0 QFTL=[true, true, false, false] antorcha=false rival=[false, true] vidas=3 inv=0.0 emocion=0.0 vista=0
+153 px=(559.0, 532.0) xy=(637.0, 532.0) v=(0.0, 0.0) yaw=37.2 escala=(1.0, 1.0) salto=0 roll=false kick= anim=0.0 QFTL=[true, true, false, false] antorcha=false rival=[false, true] vidas=3 inv=0.0 emocion=0.0 vista=0
+181 px=(559.0, 532.0) xy=(637.0, 532.0) v=(0.0, 0.0) yaw=37.2 escala=(1.0, 1.0) salto=0 roll=false kick= anim=0.0 QFTL=[true, true, false, false] antorcha=false rival=[false, true] vidas=3 inv=0.0 emocion=0.0 vista=0
+Error máximo proyectado (px) 0.0001364787604
+A2 tal guarda=true huesos=13 superficies=5 vidas=3
+H0 RECOGIDA
+101 px=(565.0, 532.0) xy=(750.0, 532.0) v=(290.0, 0.0) yaw=37.2 escala=(0.997, 1.004) salto=0 roll=false kick= anim=0.0 QFTL=[false, false, true, false] antorcha=false rival=[false, false] vidas=3 inv=0.0 emocion=0.0 vista=0
+114 px=(553.0, 532.0) xy=(795.0, 532.0) v=(32.0, 0.0) yaw=37.2 escala=(1.0, 0.999) salto=0 roll=false kick= anim=0.0 QFTL=[false, false, true, false] antorcha=false rival=[true, false] vidas=3 inv=0.0 emocion=0.0 vista=0
+118 px=(554.0, 532.0) xy=(802.0, 532.0) v=(158.0, 0.0) yaw=37.2 escala=(1.0, 1.0) salto=0 roll=false kick= anim=0.0 QFTL=[false, false, true, false] antorcha=false rival=[true, false] vidas=3 inv=0.0 emocion=0.0 vista=0
+129 px=(553.0, 532.0) xy=(808.0, 532.0) v=(0.0, 0.0) yaw=37.2 escala=(1.0, 1.0) salto=0 roll=false kick= anim=0.0 QFTL=[false, false, true, false] antorcha=false rival=[true, false] vidas=3 inv=0.0 emocion=0.0 vista=0
+Error máximo proyectado (px) 0.00012582719501
+A2 choque guarda=true huesos=13 superficies=5 vidas=3
+H0 RECOGIDA
+IMPACTO normal 109
+113 px=(555.0, 531.0) xy=(779.0, 532.0) v=(40.0, 0.0) yaw=37.2 escala=(1.118, 0.908) salto=0 roll=false kick=normal anim=0.15 QFTL=[false, false, false, false] antorcha=false rival=[true, false] vidas=3 inv=0.0 emocion=0.0 vista=0
+119 px=(549.0, 532.0) xy=(780.0, 532.0) v=(0.0, 0.0) yaw=37.2 escala=(0.989, 1.008) salto=0 roll=false kick= anim=0.05 QFTL=[false, false, false, false] antorcha=false rival=[true, false] vidas=3 inv=0.0 emocion=0.0 vista=0
+Error máximo proyectado (px) 0.0001364787604

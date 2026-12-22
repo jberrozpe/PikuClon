@@ -1,0 +1,63 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://escenas/prototipos/a1/valla_demo.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://recursos/prototipos/a1/VallaPradera.glb" id="2_valla"]
+[ext_resource type="Shader" path="res://recursos/prototipos/h3_m1/esmalte.gdshader" id="3_esmalte"]
+[ext_resource type="Shader" path="res://recursos/prototipos/h3_m1/contacto.gdshader" id="4_contacto"]
+
+[sub_resource type="Environment" id="Cielo"]
+background_mode = 1
+background_color = Color(0.83137, 0.92941, 0.98039, 1)
+ambient_light_source = 1
+
+[sub_resource type="ShaderMaterial" id="Hierba"]
+shader = ExtResource("3_esmalte")
+shader_parameter/color_base = Vector3(0.51373, 0.78039, 0.47451)
+shader_parameter/brillo = 0.04
+
+[sub_resource type="BoxMesh" id="Suelo"]
+material = SubResource("Hierba")
+size = Vector3(24, 1.5, 15)
+
+[sub_resource type="ShaderMaterial" id="Sombra"]
+shader = ExtResource("4_contacto")
+
+[sub_resource type="PlaneMesh" id="Contacto"]
+material = SubResource("Sombra")
+size = Vector2(0.7, 0.7)
+
+[node name="VallaDemoA1" type="Node3D"]
+script = ExtResource("1_script")
+
+[node name="Camara" type="Camera3D" parent="."]
+rotation_degrees = Vector3(-10, 0, 0)
+position = Vector3(0, 3.431, 12.587)
+projection = 1
+size = 6.48
+environment = SubResource("Cielo")
+current = true
+
+[node name="Sol" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-38, -41, 0)
+
+[node name="Suelo" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.75, 2.1)
+mesh = SubResource("Suelo")
+
+[node name="ContactoIzquierdo" type="MeshInstance3D" parent="."]
+position = Vector3(-1.9, 0.0065, -1.2)
+mesh = SubResource("Contacto")
+
+[node name="ContactoCentral" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.0065, -1.2)
+mesh = SubResource("Contacto")
+
+[node name="ContactoDerecho" type="MeshInstance3D" parent="."]
+position = Vector3(1.9, 0.0065, -1.2)
+mesh = SubResource("Contacto")
+
+[node name="Modelos" type="Node3D" parent="."]
+scale = Vector3(0.01, 0.01, 0.01)
+
+[node name="Valla" parent="Modelos" instance=ExtResource("2_valla")]
+position = Vector3(0, 0, -120)

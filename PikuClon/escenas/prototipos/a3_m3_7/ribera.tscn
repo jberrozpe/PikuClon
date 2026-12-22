@@ -1,0 +1,78 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://escenas/prototipos/base_h0.tscn" id="1_base"]
+[ext_resource type="Script" path="res://scripts/prototipos/a3_m3_7/valle.gd" id="2_visual"]
+
+[ext_resource type="Script" path="res://scripts/prototipos/a3_m2/region.gd" id="3"]
+[ext_resource type="Script" path="res://scripts/prototipos/a2/objetivo.gd" id="4"]
+
+[sub_resource type="Environment" id="Cielo"]
+background_mode = 1
+background_color = Color(0.83137, 0.92941, 0.98039, 1)
+ambient_light_source = 1
+
+[node name="Ribera" instance=ExtResource("1_base")]
+
+script = ExtResource("3")
+
+[node name="Jugador" parent="."]
+position = Vector2(345, 532)
+camara_limite_superior = -200
+camara_limite_inferior = 1020
+camara_limite_derecho = 2230
+
+
+[node name="Enemigo" parent="."]
+script = ExtResource("4")
+position = Vector2(-340, 552)
+velocidad = 80.0
+
+[node name="Objeto" parent="."]
+position = Vector2(-500, 535)
+
+[node name="Modo" type="Label" parent="Interfaz"]
+offset_left = 896.0
+offset_top = 14.0
+theme_override_colors/font_color = Color(0.17, 0.18, 0.26, 1)
+theme_override_font_sizes/font_size = 22
+
+[node name="Pradera" type="Node3D" parent="."]
+script = ExtResource("2_visual")
+
+[node name="Camara" type="Camera3D" parent="Pradera"]
+projection = 1
+size = 6.48
+environment = SubResource("Cielo")
+current = true
+
+[node name="Sol" type="DirectionalLight3D" parent="Pradera"]
+rotation_degrees = Vector3(-38, -41, 0)
+
+[node name="Modelos" type="Node3D" parent="Pradera"]
+scale = Vector3(0.01, 0.01, 0.01)
+
+
+[node name="Medicion" parent="."]
+script = null
+
+
+
+[node name="Camera2D" parent="Jugador"]
+zoom = Vector2(0.625, 0.625)
+limit_right = 2230
+limit_top = -200
+
+[node name="ParedDerecha" parent="."]
+position = Vector2(2250, 250)
+
+
+
+
+
+
+
+
+
+
+
+

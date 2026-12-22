@@ -1,6 +1,6 @@
 # Reglas de estilo ¡Piku Chispazo! (v3 · Cel-Shading Ilustrado)
 
-> Versión 3.0 · documento normativo unificado. Toda pieza de arte nueva o rediseñada debe cumplirlo.
+> Versión 3.0 · documento normativo unificado. Toda pieza de arte 2D/SVG nueva o rediseñada debe cumplirlo. Para modelos y representación 2.5D, aplicar también [ESTILO_25D.md](ESTILO_25D.md) en su ámbito.
 > Se valida automáticamente con `python tools/validar_estilo.py`.
 
 Objetivo estético: **estética limpia estilo Pikuniku, pero con detalle expresivo y volumen claro en las formas creado a partir de trazos homogéneos y capas planas de color (cel-shading en 2–3 tonos)**.

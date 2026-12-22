@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://escenas/prototipos/base_h0.tscn" id="1_base"]
+[ext_resource type="Script" path="res://scripts/prototipos/visual_h3_m1.gd" id="2_visual"]
+
+[sub_resource type="Environment" id="Cielo"]
+background_mode = 1
+background_color = Color(0.83137, 0.92941, 0.98039, 1)
+ambient_light_source = 1
+
+[node name="VarianteH3M1" instance=ExtResource("1_base")]
+
+[node name="Pradera" type="Node3D" parent="."]
+script = ExtResource("2_visual")
+
+[node name="Camara" type="Camera3D" parent="Pradera"]
+projection = 1
+size = 6.48
+environment = SubResource("Cielo")
+current = true
+
+[node name="Sol" type="DirectionalLight3D" parent="Pradera"]
+rotation_degrees = Vector3(-38, -41, 0)
+
+[node name="Modelos" type="Node3D" parent="Pradera"]
+scale = Vector3(0.01, 0.01, 0.01)

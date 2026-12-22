@@ -18,13 +18,15 @@ var _tween_aviso: Tween
 
 
 func _ready() -> void:
+	if GameState.es_prueba_h0():
+		hide()
+		process_mode = Node.PROCESS_MODE_DISABLED
+		return
 	TemaUI.aplicar(contenedor)
 	TemaUI.vistir_panel(caja_piezas, TemaUI.AMARILLO)
 	TemaUI.vistir_panel(caja_atajos, TemaUI.ROSA)
 	etiqueta_atajos.add_theme_font_size_override("font_size", 13)
-	etiqueta_atajos.add_theme_color_override("font_color", Color.WHITE)
-	etiqueta_atajos.add_theme_color_override("font_outline_color", TemaUI.TINTA)
-	etiqueta_atajos.add_theme_constant_override("outline_size", 4)
+	etiqueta_atajos.add_theme_color_override("font_color", TemaUI.TINTA)
 	etiqueta_piezas.add_theme_color_override("font_color", TemaUI.TINTA)
 	etiqueta_piezas.add_theme_font_size_override("font_size", 16)
 	_crear_caja_leccion()

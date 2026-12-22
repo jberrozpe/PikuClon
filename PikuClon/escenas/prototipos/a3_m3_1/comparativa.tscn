@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://escenas/prototipos/a3_m2/garganta.tscn" id="1"]
+[ext_resource type="Script" path="res://scripts/prototipos/a3_m3_1/comparativa.gd" id="2"]
+
+[node name="Comparativa" instance=ExtResource("1")]
+script = ExtResource("2")
+
+[node name="Jugador" parent="."]
+position = Vector2(835, 369)

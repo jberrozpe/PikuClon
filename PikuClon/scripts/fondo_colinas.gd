@@ -110,25 +110,29 @@ func _sol() -> void:
 	var sol_pos := Vector2(sol_x, 145.0)
 	var tono_halo := Color("ffe699") if estilo == "pueblo" else Color("e0f1ff")
 	var halo_ext := Polygon2D.new()
-	halo_ext.polygon = _circulo(108.0, 36)
+	halo_ext.antialiased = true
+	halo_ext.polygon = _circulo(108.0, 72)
 	halo_ext.color = Color(tono_halo.r, tono_halo.g, tono_halo.b, 0.35)
 	halo_ext.position = sol_pos
 	_destino_sol.add_child(halo_ext)
 
 	var halo_med := Polygon2D.new()
-	halo_med.polygon = _circulo(76.0, 32)
+	halo_med.antialiased = true
+	halo_med.polygon = _circulo(76.0, 64)
 	halo_med.color = Color(tono_halo.r, tono_halo.g, tono_halo.b, 0.55)
 	halo_med.position = sol_pos
 	_destino_sol.add_child(halo_med)
 
 	var disco := Polygon2D.new()
-	disco.polygon = _circulo(52.0, 32)
+	disco.antialiased = true
+	disco.polygon = _circulo(52.0, 56)
 	disco.color = Color("fff6d0") if estilo == "pueblo" else Color("ffffff")
 	disco.position = sol_pos
 	_destino_sol.add_child(disco)
 
 	var brillo := Polygon2D.new()
-	brillo.polygon = _circulo(32.0, 24)
+	brillo.antialiased = true
+	brillo.polygon = _circulo(32.0, 48)
 	brillo.color = Color(1.0, 1.0, 1.0, 0.6)
 	brillo.position = sol_pos + Vector2(-8.0, -8.0)
 	_destino_sol.add_child(brillo)
@@ -150,11 +154,13 @@ func _colinas(factor: float, base_y: float, alto_colina: float, color: Color,
 	cuerpo.append(Vector2(ancho_capa + 1400.0, alto + 600.0))
 	cuerpo.append(Vector2(-1200.0, alto + 600.0))
 	var colina := Polygon2D.new()
+	colina.antialiased = true
 	colina.polygon = cuerpo
 	colina.color = color
 	paralaje.add_child(colina)
 
 	var cresta := Polygon2D.new()
+	cresta.antialiased = true
 	var cima := PackedVector2Array()
 	for i in range(puntos.size()):
 		cima.append(puntos[i])
@@ -168,6 +174,7 @@ func _colinas(factor: float, base_y: float, alto_colina: float, color: Color,
 		for i in range(0, puntos.size(), 3):
 			if i + 1 < puntos.size():
 				var nieve := Polygon2D.new()
+				nieve.antialiased = true
 				var p := puntos[i]
 				nieve.polygon = PackedVector2Array([
 					p + Vector2(-26, 4), p + Vector2(0, -14), p + Vector2(26, 4),
@@ -178,33 +185,18 @@ func _colinas(factor: float, base_y: float, alto_colina: float, color: Color,
 
 
 func _nubes() -> void:
+	# Nubes lejanas sin cara, separadas de las plataformas y del disco solar.
+	var sol_x := clampf(ancho * 0.22, 680.0, 1180.0)
 	for i in range(4):
-		var cx := _rng.randf_range(0.0, ancho * 0.3)
-		var cy := _rng.randf_range(70.0, 210.0)
-		var r := _rng.randf_range(26.0, 40.0)
-		var nube := Node2D.new()
+		var nube := Sprite2D.new()
+		nube.texture = preload("res://recursos/sprites/nube.svg")
+		var x := 80.0 + i * 320.0 + _rng.randf_range(-48.0, 48.0)
+		if absf(x - sol_x) < 160.0:
+			x = sol_x + (-160.0 if x < sol_x else 160.0)
+		nube.position = Vector2(x, _rng.randf_range(70.0, 185.0))
+		nube.scale = Vector2.ONE * _rng.randf_range(0.85, 1.35)
+		nube.modulate.a = 0.72
 		_destino_sol.add_child(nube)
-		for k in range(3):
-			var bola := Polygon2D.new()
-			var radio := r * (1.0 if k == 1 else 0.72)
-			bola.polygon = _circulo(radio, 20)
-			bola.position = Vector2(cx + (k - 1) * r * 0.85, cy + (0 if k == 1 else r * 0.25))
-			bola.color = Color(1, 1, 1, 0.9)
-			nube.add_child(bola)
-		var base := Polygon2D.new()
-		base.polygon = PackedVector2Array([
-			Vector2(cx - r * 1.5, cy + r * 0.55), Vector2(cx + r * 1.5, cy + r * 0.55),
-			Vector2(cx + r * 1.5, cy + r * 0.3), Vector2(cx - r * 1.5, cy + r * 0.3),
-		])
-		base.color = Color(1, 1, 1, 0.9)
-		nube.add_child(base)
-		var sombra_nube := Polygon2D.new()
-		sombra_nube.polygon = PackedVector2Array([
-			Vector2(cx - r * 1.45, cy + r * 0.55), Vector2(cx + r * 1.45, cy + r * 0.55),
-			Vector2(cx + r * 1.45, cy + r * 0.42), Vector2(cx - r * 1.45, cy + r * 0.42),
-		])
-		sombra_nube.color = Color("d8ebf7")
-		nube.add_child(sombra_nube)
 
 
 func _circulo(radio: float, lados: int) -> PackedVector2Array:

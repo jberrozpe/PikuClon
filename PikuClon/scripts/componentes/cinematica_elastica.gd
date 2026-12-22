@@ -41,14 +41,39 @@ func configurar(
 	_pierna_izq = pierna_izq_ref
 	_pierna_der = pierna_der_ref
 	_perfil = perfil_ref
+	for pierna in [_pierna_izq, _pierna_der]:
+		if pierna != null:
+			pierna.antialiased = true
 
 	if _torso != null:
 		_torso_base_y = _torso.position.y
 		_escala_actual = _torso.scale
 	if _ojos != null:
 		_ojos_base_pos = _ojos.position
+		_ilustrar_ojos()
 
 	_crear_rayos_pie()
+
+
+func _ilustrar_ojos() -> void:
+	# Pupilas y reflejos comparten la mirada y el parpadeo del nodo Ojos.
+	var ovalo := PackedVector2Array()
+	for i in range(24):
+		ovalo.append(Vector2.from_angle(TAU * i / 24.0) * Vector2(3.2, 4.4))
+	for nombre in ["OjoIzq", "OjoDer"]:
+		var ojo := _ojos.get_node_or_null(nombre) as Polygon2D
+		if ojo == null or ojo.has_node("Reflejo"):
+			continue
+		ojo.antialiased = true
+		ojo.polygon = ovalo
+		ojo.color = Color("2B2D42")
+		var reflejo := Polygon2D.new()
+		reflejo.antialiased = true
+		reflejo.name = "Reflejo"
+		reflejo.polygon = ovalo
+		reflejo.scale = Vector2(0.32, 0.24)
+		reflejo.position = Vector2(-0.9, -1.65)
+		ojo.add_child(reflejo)
 
 
 func _crear_rayos_pie() -> void:

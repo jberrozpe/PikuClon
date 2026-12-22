@@ -506,13 +506,13 @@ script = ExtResource("99_luces")
 [node name="LuzOasis1" type="PointLight2D" parent="AmbienteArabia"]
 position = Vector2(900, 380)
 color = Color(1, 0.88, 0.56, 1)
-energy = 0.75
+energy = 0.11
 texture_scale = 2.6
 
 [node name="LuzPiramide" type="PointLight2D" parent="AmbienteArabia"]
 position = Vector2(3600, 360)
 color = Color(1, 0.88, 0.56, 1)
-energy = 0.75
+energy = 0.11
 texture_scale = 2.6
 
 [node name="Suelo" type="StaticBody2D" parent="."]

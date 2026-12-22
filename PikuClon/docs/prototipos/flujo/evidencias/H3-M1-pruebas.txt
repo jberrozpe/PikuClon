@@ -1,0 +1,39 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 Core Profile Context 26.1.1.251211 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon(TM) Graphics
+
+8 x=180.0 y=532.0 vx=0.0 suelo=true giro=37.2 patada=0.0 bola=false error px=0.0000682393802
+47 x=339.1 y=531.9 vx=290.0 suelo=true giro=37.2 patada=0.0 bola=false error px=0.00012582719501
+63 x=416.4 y=531.9 vx=290.0 suelo=true giro=37.2 patada=0.0 bola=false error px=0.00012582719501
+82 x=508.3 y=531.9 vx=290.0 suelo=true giro=37.2 patada=0.0 bola=false error px=0.00012582719501
+85 x=521.2 y=531.9 vx=226.66667175293 suelo=true giro=9.5 patada=0.0 bola=false error px=0.00012582719501
+87 x=527.1 y=531.9 vx=163.33332824707 suelo=true giro=-8.0 patada=0.0 bola=false error px=0.00012582719501
+89 x=531.0 y=531.9 vx=99.9999923706055 suelo=true giro=-18.9 patada=0.0 bola=false error px=0.00012582719501
+93 x=532.4 y=531.9 vx=-26.6666736602783 suelo=true giro=-30.0 patada=0.0 bola=false error px=0.00012582719501
+105 x=490.5 y=531.9 vx=-290.0 suelo=true giro=-36.8 patada=0.0 bola=false error px=0.00012582719501
+121 x=414.6 y=531.9 vx=-233.33332824707 suelo=true giro=-37.2 patada=0.0 bola=false error px=0.00012582719501
+129 x=399.3 y=504.9 vx=-51.666675567627 suelo=false giro=-37.2 patada=0.0 bola=false error px=0.00012582719501
+141 x=396.0 y=470.8 vx=0.0 suelo=false giro=-37.2 patada=0.0 bola=false error px=0.00012582719501
+163 x=396.0 y=532.0 vx=0.0 suelo=true giro=-37.2 patada=0.0 bola=false error px=0.00012582719501
+182 x=396.0 y=513.6 vx=0.0 suelo=false giro=-37.2 patada=0.0 bola=false error px=0.00012582719501
+207 x=396.0 y=396.8 vx=0.0 suelo=false giro=-37.2 patada=0.0 bola=false error px=0.00012582719501
+220 x=396.0 y=412.4 vx=0.0 suelo=false giro=-37.2 patada=0.0 bola=false error px=0.00012582719501
+236 x=396.0 y=531.8 vx=0.0 suelo=false giro=-37.2 patada=0.0 bola=false error px=0.00012582719501
+242 x=397.5 y=531.9 vx=63.3333320617676 suelo=true giro=-9.5 patada=0.13 bola=false error px=0.00012582719501
+271 x=547.9 y=531.9 vx=440.0 suelo=true giro=37.2 patada=0.0 bola=true error px=0.00012582719501
+291 x=696.1 y=531.9 vx=448.166473388672 suelo=true giro=37.2 patada=0.0 bola=true error px=0.00012582719501
+313 x=811.3 y=531.9 vx=63.3333396911621 suelo=true giro=37.2 patada=0.0 bola=false error px=0.0001364787604
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 Core Profile Context 26.1.1.251211 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon(TM) Graphics
+
+10 x=206.832611083984 borde=-0.00002479553223 capas=(0.000025, 0.000025, 0.000025, 0.000025)
+350 x=1850.22912597656 borde=1285.6340637207 capas=(-192.8451, -385.6902, -707.0987, -1002.795)
+430 x=2236.89428710938 borde=1672.29883575439 capas=(-250.8448, -501.6897, -919.7643, -1304.393)
+H0 RECOGIDA
+1550 x=7562.25341796875 borde=6647.99978637695 capas=(-997.2002, -1994.4, -3656.4, -5185.44)
+1600 x=7320.57861328125 borde=6647.99978637695 capas=(-997.2002, -1994.4, -3656.4, -5185.44)
+1650 x=7078.90380859375 borde=6491.51022338867 capas=(-973.7266, -1947.453, -3570.331, -5063.378)
+2650 x=2245.58544921875 borde=1658.1796875 capas=(-248.7269, -497.4539, -911.9988, -1293.38)
+2730 x=1858.88928222656 borde=1271.48516082764 capas=(-190.7227, -381.4454, -699.3168, -991.7584)
+3070 x=215.55061340332 borde=-0.00002479553223 capas=(0.000025, 0.000025, 0.000025, 0.000025)
+H0 ENTREGA
+H0 SALIDA

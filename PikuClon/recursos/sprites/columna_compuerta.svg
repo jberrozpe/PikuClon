@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="428" viewBox="0 0 36 428">
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <rect x="3" y="1" width="30" height="425" rx="3" fill="#728FB0" stroke="#394E6C" stroke-width="2"/>
+    <path d="M24 3H32V425H24Z" fill="#59718F"/>
+    <path d="M7 6V420" fill="none" stroke="#99B9D7" stroke-width="3"/>
+    <path d="M14 9V420M21 9V420" fill="none" stroke="#506782" stroke-width="2"/>
+    <g transform="translate(0 0)">
+      <rect x="1" y="1" width="34" height="18" rx="3" fill="#526C8E" stroke="#314361" stroke-width="2"/>
+      <path d="M4 15H32" fill="none" stroke="#405673" stroke-width="4"/>
+      <path d="M5 4H30" fill="none" stroke="#7696B6" stroke-width="2"/>
+      <path d="M8 9H9M27 9H28" fill="none" stroke="#FFCF61" stroke-width="4"/>
+    </g>
+    <g transform="translate(0 102)">
+      <rect x="1" y="1" width="34" height="18" rx="3" fill="#526C8E" stroke="#314361" stroke-width="2"/>
+      <path d="M4 15H32" fill="none" stroke="#405673" stroke-width="4"/>
+      <path d="M5 4H30" fill="none" stroke="#7696B6" stroke-width="2"/>
+      <path d="M8 9H9M27 9H28" fill="none" stroke="#FFCF61" stroke-width="4"/>
+    </g>
+    <g transform="translate(0 204)">
+      <rect x="1" y="1" width="34" height="18" rx="3" fill="#526C8E" stroke="#314361" stroke-width="2"/>
+      <path d="M4 15H32" fill="none" stroke="#405673" stroke-width="4"/>
+      <path d="M5 4H30" fill="none" stroke="#7696B6" stroke-width="2"/>
+      <path d="M8 9H9M27 9H28" fill="none" stroke="#FFCF61" stroke-width="4"/>
+    </g>
+    <g transform="translate(0 306)">
+      <rect x="1" y="1" width="34" height="18" rx="3" fill="#526C8E" stroke="#314361" stroke-width="2"/>
+      <path d="M4 15H32" fill="none" stroke="#405673" stroke-width="4"/>
+      <path d="M5 4H30" fill="none" stroke="#7696B6" stroke-width="2"/>
+      <path d="M8 9H9M27 9H28" fill="none" stroke="#FFCF61" stroke-width="4"/>
+    </g>
+    <g transform="translate(0 408)">
+      <rect x="1" y="1" width="34" height="18" rx="3" fill="#526C8E" stroke="#314361" stroke-width="2"/>
+      <path d="M4 15H32" fill="none" stroke="#405673" stroke-width="4"/>
+      <path d="M5 4H30" fill="none" stroke="#7696B6" stroke-width="2"/>
+      <path d="M8 9H9M27 9H28" fill="none" stroke="#FFCF61" stroke-width="4"/>
+    </g>
+  </g>
+</svg>

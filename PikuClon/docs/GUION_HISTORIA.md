@@ -147,3 +147,15 @@ Toda la arquitectura modular de las Fases 1–4 (`DirectorCinematica` + `Tween.t
    - Usar `GestorMisiones` + `MisionData` para que el Pastor de Austria envíe un paquete de "rumores enfrascados" al Mono Termal de Japón, este te dé salsa secreta para Ali en Arabia, y Ali desbloquee un accesorio exclusivo en el Armario.
 5. **Nuevo Bioma con `TileMapLayer`: *"La Fábrica de Cajas de Don Cuadrado"***:
    - Un nivel intermedio inédito creado con `ConstructorNivelModular` (entre Arabia y España) lleno de trampillas, cintas/plataformas unidireccionales, sensores de peso y guardias robot antes del enfrentamiento final.
+
+## 5. Potencial jugable del sistema de día y noche
+
+La demostración 2.5D de A2-M1 incorpora iluminación diurna y nocturna, antorcha y lámpara mágica con luz local sobre Piku y el entorno. El usuario considera que este sistema tiene mucho potencial jugable y quiere aprovecharlo en el futuro diseño de misiones.
+
+- **Exploración nocturna:** caminos y zonas que requieran iluminarse para descubrir el recorrido, anticipar obstáculos y orientarse.
+- **Secretos bajo la luna:** lugares, pistas u objetos que solo aparezcan o se revelen bajo la luz lunar.
+- **Personajes y enemigos nocturnos:** habitantes y criaturas con comportamientos, rutinas o encuentros propios de la noche.
+- **Misiones de infiltración:** encender la antorcha ofrece visibilidad, pero puede delatar a Piku ante enemigos o vigilantes. Apagarla permite ocultarse y obliga a desplazarse con menos información visual.
+- **Puzles de iluminación:** desafíos que requieran la lámpara mágica para revelar elementos, encontrar pistas o activar mecanismos mediante la luz.
+
+Estas cinco posibilidades son líneas de diseño para futuras misiones. A2-M1 demuestra la presentación e iluminación; las reglas de activación, horarios, detección, secretos y puzles deberán concretarse y aprobarse en los hitos de diseño e implementación correspondientes. Referencia: [informe A2-M1](prototipos/flujo/informes/A2-M1.md) y [pradera nocturna](prototipos/flujo/evidencias/A2-M1-noche.png).

@@ -1,0 +1,294 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/prototipos/base_h0.gd" id="base"]
+[ext_resource type="Script" path="res://scripts/prototipos/medicion_h0.gd" id="medicion"]
+[ext_resource type="Script" path="res://scripts/jugador.gd" id="1_jugador"]
+[ext_resource type="AudioStream" path="res://recursos/sonidos/salto.wav" id="3_salto"]
+[ext_resource type="AudioStream" path="res://recursos/sonidos/patada.wav" id="4_patada"]
+[ext_resource type="Texture2D" path="res://recursos/sprites/jugador_cuerpo.svg" id="5_jugador_sprite"]
+[ext_resource type="Script" path="res://scripts/enemigo.gd" id="enemigo"]
+[ext_resource type="Texture2D" path="res://recursos/sprites/escarabajo.svg" id="bicho"]
+[ext_resource type="PackedScene" path="res://escenas/objeto_mision.tscn" id="objeto"]
+[ext_resource type="Script" path="res://scripts/prototipos/objeto_h0.gd" id="objeto_local"]
+[ext_resource type="Texture2D" path="res://recursos/sprites/npc.svg" id="vecino"]
+[ext_resource type="Texture2D" path="res://recursos/sprites/puerta.svg" id="puerta"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_jugador"]
+radius = 22.0
+height = 76.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_patada"]
+size = Vector2(56, 64)
+
+[sub_resource type="RectangleShape2D" id="bicho"]
+size = Vector2(48, 36)
+
+[sub_resource type="RectangleShape2D" id="salida"]
+size = Vector2(64, 120)
+
+[sub_resource type="RectangleShape2D" id="Suelo"]
+size = Vector2(7800, 80)
+
+[sub_resource type="RectangleShape2D" id="ParedIzquierda"]
+size = Vector2(40, 648)
+
+[sub_resource type="RectangleShape2D" id="ParedDerecha"]
+size = Vector2(40, 648)
+
+[sub_resource type="RectangleShape2D" id="Elevada"]
+size = Vector2(500, 24)
+
+[sub_resource type="RectangleShape2D" id="Salto"]
+size = Vector2(100, 60)
+
+[sub_resource type="RectangleShape2D" id="LimiteEnemigo1"]
+size = Vector2(100, 60)
+
+[sub_resource type="RectangleShape2D" id="LimiteEnemigo2"]
+size = Vector2(100, 60)
+
+
+[node name="BaseH0" type="Node2D"]
+script = ExtResource("base")
+
+[node name="Cielo" type="Polygon2D" parent="."]
+z_index = -10
+color = Color(0.831373, 0.929412, 0.980392, 1)
+polygon = PackedVector2Array(-100, -100, 7900, -100, 7900, 750, -100, 750)
+
+[node name="Suelo" type="StaticBody2D" parent="."]
+position = Vector2(3900, 610)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Suelo"]
+shape = SubResource("Suelo")
+
+[node name="Visual" type="Polygon2D" parent="Suelo"]
+color = Color(0.45098, 0.721569, 0.478431, 1)
+polygon = PackedVector2Array(-3900.0, -40.0, 3900.0, -40.0, 3900.0, 40.0, -3900.0, 40.0)
+
+[node name="ParedIzquierda" type="StaticBody2D" parent="."]
+position = Vector2(-20, 324)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ParedIzquierda"]
+shape = SubResource("ParedIzquierda")
+
+[node name="Visual" type="Polygon2D" parent="ParedIzquierda"]
+color = Color(0.45098, 0.721569, 0.478431, 1)
+polygon = PackedVector2Array(-20.0, -324.0, 20.0, -324.0, 20.0, 324.0, -20.0, 324.0)
+
+[node name="ParedDerecha" type="StaticBody2D" parent="."]
+position = Vector2(7820, 324)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ParedDerecha"]
+shape = SubResource("ParedDerecha")
+
+[node name="Visual" type="Polygon2D" parent="ParedDerecha"]
+color = Color(0.45098, 0.721569, 0.478431, 1)
+polygon = PackedVector2Array(-20.0, -324.0, 20.0, -324.0, 20.0, 324.0, -20.0, 324.0)
+
+[node name="Elevada" type="StaticBody2D" parent="."]
+position = Vector2(1250, 477)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Elevada"]
+shape = SubResource("Elevada")
+one_way_collision = true
+
+[node name="Visual" type="Polygon2D" parent="Elevada"]
+color = Color(0.45098, 0.721569, 0.478431, 1)
+polygon = PackedVector2Array(-250.0, -12.0, 250.0, -12.0, 250.0, 12.0, -250.0, 12.0)
+
+[node name="Salto" type="StaticBody2D" parent="."]
+position = Vector2(2250, 540)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Salto"]
+shape = SubResource("Salto")
+
+[node name="Visual" type="Polygon2D" parent="Salto"]
+color = Color(0.45098, 0.721569, 0.478431, 1)
+polygon = PackedVector2Array(-50.0, -30.0, 50.0, -30.0, 50.0, 30.0, -50.0, 30.0)
+
+[node name="LimiteEnemigo1" type="StaticBody2D" parent="."]
+position = Vector2(3500, 540)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LimiteEnemigo1"]
+shape = SubResource("LimiteEnemigo1")
+
+[node name="Visual" type="Polygon2D" parent="LimiteEnemigo1"]
+color = Color(0.45098, 0.721569, 0.478431, 1)
+polygon = PackedVector2Array(-50.0, -30.0, 50.0, -30.0, 50.0, 30.0, -50.0, 30.0)
+
+[node name="LimiteEnemigo2" type="StaticBody2D" parent="."]
+position = Vector2(4900, 540)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LimiteEnemigo2"]
+shape = SubResource("LimiteEnemigo2")
+
+[node name="Visual" type="Polygon2D" parent="LimiteEnemigo2"]
+color = Color(0.45098, 0.721569, 0.478431, 1)
+polygon = PackedVector2Array(-50.0, -30.0, 50.0, -30.0, 50.0, 30.0, -50.0, 30.0)
+
+[node name="Vecino" type="Sprite2D" parent="."]
+position = Vector2(180, 520.4)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("vecino")
+
+[node name="Salida" type="Area2D" parent="."]
+position = Vector2(50, 510)
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Salida"]
+shape = SubResource("salida")
+
+[node name="Visual" type="Sprite2D" parent="Salida"]
+position = Vector2(0, -10)
+texture = ExtResource("puerta")
+
+[node name="Enemigo" type="CharacterBody2D" parent="."]
+position = Vector2(4200, 552)
+script = ExtResource("enemigo")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemigo"]
+shape = SubResource("bicho")
+
+[node name="Visual" type="Node2D" parent="Enemigo"]
+
+[node name="Sprite" type="Sprite2D" parent="Enemigo/Visual"]
+texture = ExtResource("bicho")
+
+[node name="Objeto" parent="." instance=ExtResource("objeto")]
+position = Vector2(7600, 535)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("objeto_local")
+
+[node name="Inicio" type="Label" parent="."]
+offset_left = 100.0
+offset_top = 405.0
+theme_override_colors/font_color = Color(0.17, 0.18, 0.26, 1)
+theme_override_font_sizes/font_size = 24
+text = "Vecino · E para entregar"
+
+[node name="CartelSalida" type="Label" parent="."]
+offset_left = 20.0
+offset_top = 390.0
+theme_override_colors/font_color = Color(0.17, 0.18, 0.26, 1)
+theme_override_font_sizes/font_size = 24
+text = "Salida"
+
+[node name="CartelElevada" type="Label" parent="."]
+offset_left = 1000.0
+offset_top = 395.0
+theme_override_colors/font_color = Color(0.17, 0.18, 0.26, 1)
+theme_override_font_sizes/font_size = 24
+text = "Ruta elevada opcional"
+
+[node name="CartelSalto" type="Label" parent="."]
+offset_left = 2100.0
+offset_top = 450.0
+theme_override_colors/font_color = Color(0.17, 0.18, 0.26, 1)
+theme_override_font_sizes/font_size = 24
+text = "Salta"
+
+[node name="CartelBicho" type="Label" parent="."]
+offset_left = 3980.0
+offset_top = 410.0
+theme_override_colors/font_color = Color(0.17, 0.18, 0.26, 1)
+theme_override_font_sizes/font_size = 24
+text = "Enemigo · evita el contacto"
+
+[node name="CartelEstrella" type="Label" parent="."]
+offset_left = 7430.0
+offset_top = 440.0
+theme_override_colors/font_color = Color(0.17, 0.18, 0.26, 1)
+theme_override_font_sizes/font_size = 24
+text = "Estrella · regresa al vecino"
+[node name="Jugador" type="CharacterBody2D" parent="."]
+position = Vector2(180, 532)
+script = ExtResource("1_jugador")
+camara_limite_superior = 0
+camara_limite_derecho = 7800
+nombre_zona = "H0"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Jugador"]
+shape = SubResource("CapsuleShape2D_jugador")
+
+[node name="CuerpoVisual" type="Node2D" parent="Jugador"]
+
+[node name="PiernaIzq" type="Line2D" parent="Jugador/CuerpoVisual"]
+position = Vector2(-10, 12)
+points = PackedVector2Array(0, 0, -2, 13, 0, 26)
+width = 6.0
+default_color = Color(0.113725, 0.113725, 0.113725, 1)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="PiernaDer" type="Line2D" parent="Jugador/CuerpoVisual"]
+position = Vector2(10, 12)
+points = PackedVector2Array(0, 0, 2, 13, 0, 26)
+width = 6.0
+default_color = Color(0.113725, 0.113725, 0.113725, 1)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="Torso" type="Sprite2D" parent="Jugador/CuerpoVisual"]
+position = Vector2(0, -6)
+texture = ExtResource("5_jugador_sprite")
+
+[node name="Ojos" type="Node2D" parent="Jugador/CuerpoVisual"]
+position = Vector2(4, -12)
+
+[node name="OjoIzq" type="Polygon2D" parent="Jugador/CuerpoVisual/Ojos"]
+position = Vector2(-7, 0)
+color = Color(0.113725, 0.113725, 0.113725, 1)
+polygon = PackedVector2Array(-3, -3, 3, -3, 3, 3, -3, 3)
+
+[node name="OjoDer" type="Polygon2D" parent="Jugador/CuerpoVisual/Ojos"]
+position = Vector2(7, 0)
+color = Color(0.113725, 0.113725, 0.113725, 1)
+polygon = PackedVector2Array(-3, -3, 3, -3, 3, 3, -3, 3)
+
+[node name="ZonaPatada" type="Area2D" parent="Jugador"]
+position = Vector2(34, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Jugador/ZonaPatada"]
+shape = SubResource("RectangleShape2D_patada")
+
+[node name="EfectoPatada" type="Polygon2D" parent="Jugador/ZonaPatada"]
+color = Color(1, 0.85, 0.3, 0.85)
+polygon = PackedVector2Array(-6, -12, 16, -6, 6, 0, 18, 10, -4, 12)
+
+[node name="SonidoSalto" type="AudioStreamPlayer" parent="Jugador"]
+stream = ExtResource("3_salto")
+
+[node name="SonidoPatada" type="AudioStreamPlayer" parent="Jugador"]
+stream = ExtResource("4_patada")
+
+[node name="Camera2D" type="Camera2D" parent="Jugador"]
+limit_left = 0
+limit_top = 0
+limit_right = 7800
+limit_bottom = 648
+position_smoothing_enabled = false
+
+
+[node name="Interfaz" type="CanvasLayer" parent="."]
+
+[node name="Estado" type="Label" parent="Interfaz"]
+offset_left = 20.0
+offset_top = 12.0
+theme_override_colors/font_color = Color(0.17, 0.18, 0.26, 1)
+theme_override_font_sizes/font_size = 26
+
+[node name="Controles" type="Label" parent="Interfaz"]
+offset_left = 20.0
+offset_top = 50.0
+theme_override_colors/font_color = Color(0.17, 0.18, 0.26, 1)
+theme_override_font_sizes/font_size = 20
+text = "A/D o flechas · W/↑ saltar · S/↓ rodar · Espacio patada · E entrega · R reinicio"
+
+[node name="Medicion" type="Node" parent="."]
+process_physics_priority = -10
+script = ExtResource("medicion")

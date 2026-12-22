@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La garganta · Terreno A3-M3.2</title>
+<style>
+*{box-sizing:border-box}body{background:#101820;color:#f8f2e3;font:15px/1.45 system-ui;margin:0}main{max-width:1760px;margin:auto;padding:16px 3vw}header,nav,footer,.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header,footer,.row{justify-content:space-between}h1{font-size:clamp(20px,2.1vw,32px);letter-spacing:-.04em;margin:0}small{color:#f5bf67;font-weight:700;letter-spacing:.13em}nav{margin:12px 0}button,select{cursor:pointer;border:1px solid #495869;border-radius:22px;background:#1a2936;color:inherit;padding:8px 14px;font:600 14px system-ui}button:hover,select:hover{border-color:#ffcd77}button[aria-pressed=true]{background:#ffd085;color:#202534;border-color:transparent}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}figure{margin:0}figcaption{display:flex;justify-content:space-between;align-items:center;padding:6px 1px;font-weight:650}a{color:#afcdd9;font-size:13px;font-weight:400}.pane{position:relative;overflow:hidden;border-radius:10px;aspect-ratio:16/9;background:#23313e;cursor:zoom-in}.pane img{width:100%;height:100%;object-fit:cover;display:block;position:absolute;inset:0}.single{max-width:min(100%,calc((100vh - 219px)*1.7778));margin:auto}.single .pane{cursor:zoom-out}.hint,footer{color:#b4c6cf;font-size:13px}.hint{margin:8px 0}footer{margin-top:16px;border-top:1px solid #36434e;padding:12px 0}#split{position:relative}#bar{position:absolute;height:100%;width:3px;background:white;left:50%;box-shadow:0 0 4px #222}#bar:after{content:"↔";position:absolute;top:50%;left:-20px;width:42px;border-radius:50%;background:white;color:#101820;text-align:center;line-height:42px;font-size:22px}#slide{position:absolute;inset:0;cursor:ew-resize;opacity:0;width:100%;height:100%;margin:0}.side{position:absolute;inset:0;overflow:hidden}.layer{position:absolute;inset:0}.top{margin-left:auto}#pair{margin-bottom:10px}#pair[hidden]{display:none}#board.grid{max-width:min(100%,calc((100vh - 226px)*1.7778));margin:auto}@media(max-width:850px){.grid{grid-template-columns:1fr}#board.grid,.single{max-width:none}.top{margin:0}}
+</style>
+<main><header><div><small>PIKU CHISPAZO　 /　 A3-M3.2</small><h1>La garganta del Colmenar</h1></div><nav id="modes"></nav></header>
+<nav id="zones"><span class="hint">Encuadre</span></nav>
+<div id="pair" class="row" hidden><label>Izquierda <select id="left"></select></label><span class="hint">Arrastra la división para alternar las dos tomas</span><label>Derecha <select id="right"></select></label></div>
+<section id="board"></section>
+<footer><span>0 referencia · 1–3 capturas · 4 mosaico · 5 deslizador · ← → cambiar</span><a href="A3-M3-2.md">Ver informe técnico</a></footer>
+<p class="hint">El concepto A es una ilustración. Las tres capturas son de Godot 4.7.2 a 2560 × 1440. Las opciones 1 y 2 muestran el mismo paso del recorrido. La 3 muestra el tramo de la gruta tras avanzar hacia la derecha. Los detalles de la ilustración se centran por separado para mostrar el motivo equivalente.</p>
+</main>
+<script>
+const ids=['A3-M2-A','A3-M2-R2-escalones','A3-M3-2-escalones','A3-M3-2-noche'];
+const names=['A · Arte conceptual','1 · Terreno R2','2 · Terrazas de día','3 · Terrazas de noche','Mosaico','Deslizador'];
+const zones=[['Vista general',1,50,50,50,50],['Puente',2.45,54,46,49,49],['Árbol y casa',2.8,18,42,18,43],['Escalones y rocas',2.75,34,71,32,72],['Hierba y flores',3.3,25,61,23,58]];
+const el=x=>document.getElementById(x),url=i=>'../evidencias/'+ids[i]+'.png';
+let mode=4,zoom=0;
+function buttons(target,labels,fn){labels.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s;b.onclick=()=>fn(i);el(target).append(b)})}
+buttons('modes',names,i=>{mode=i;render()});buttons('zones',zones.map(z=>z[0]),i=>{zoom=i;render()});
+for(const k of ['left','right']){names.slice(1,4).forEach((s,i)=>el(k).add(new Option(s,i+1)));el(k).onchange=render}
+el('left').value=1;el('right').value=2;
+function image(i){const z=zones[zoom],k=z[1],x=z[i===0?4:2],y=z[i===0?5:3];const dx=Math.max(100-100*k,Math.min(0,50-k*x)),dy=Math.max(100-100*k,Math.min(0,50-k*y));return '<img draggable="false" alt="'+names[i]+'" src="'+url(i)+'" style="transform-origin:0 0;transform:translate('+dx+'%,'+dy+'%) scale('+k+')">'}
+function render(){
+ for(const [k,v] of [['modes',mode],['zones',zoom]])el(k).querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===v))
+ const board=el('board');board.className=mode===4?'grid':'single';el('pair').hidden=mode!==5;
+ if(mode===5){
+ board.innerHTML='<div id="split" class="pane">'+image(+el('right').value)+'<div class="side" id="clip">'+image(+el('left').value)+'</div><div id="bar"></div><input id="slide" aria-label="División" type="range" min="0" max="100" value="50"></div>';
+ const update=()=>{const v=el('slide').value;el('bar').style.left=v+'%';el('clip').style.clipPath='inset(0 '+(100-v)+'% 0 0)'};el('slide').oninput=update;update();return}
+ board.innerHTML=(mode===4?[0,1,2,3]:[mode]).map(i=>'<figure><figcaption>'+names[i]+'<a href="'+url(i)+'" target="_blank">Original ↗</a></figcaption><div class="pane" data-id="'+i+'">'+image(i)+'</div></figure>').join('');
+ board.querySelectorAll('.pane').forEach(p=>p.onclick=()=>{mode=mode===4?+p.dataset.id:4;render()})
+}
+onkeydown=e=>{if(e.target.matches('select,input'))return;if(/^[0-5]$/.test(e.key))mode=+e.key;else if(e.key==='ArrowRight')mode=(mode+1)%4;else if(e.key==='ArrowLeft')mode=(mode+3)%4;else return;render()};render()
+</script></html>

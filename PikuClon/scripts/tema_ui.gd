@@ -113,9 +113,9 @@ static func _crear_tema() -> Theme:
 
 static func _estilo_panel(acento: Color) -> StyleBoxFlat:
 	var estilo := _caja(CREMA, acento, 20, 5)
-	estilo.shadow_color = Color(0.05, 0.05, 0.1, 0.45)
-	estilo.shadow_size = 18
-	estilo.shadow_offset = Vector2(0, 10)
+	estilo.shadow_color = Color(0.12, 0.13, 0.22, 0.22)
+	estilo.shadow_size = 6
+	estilo.shadow_offset = Vector2(0, 3)
 	return estilo
 
 

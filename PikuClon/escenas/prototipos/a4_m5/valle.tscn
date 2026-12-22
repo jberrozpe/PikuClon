@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://escenas/prototipos/a4_m4/valle.tscn" id="1_base"]
+[ext_resource type="Script" path="res://scripts/prototipos/a4_m5/region.gd" id="2_region"]
+[ext_resource type="Script" path="res://scripts/prototipos/a4_m5/jugador.gd" id="3_jugador"]
+[ext_resource type="Script" path="res://scripts/prototipos/a4_m5/paisaje.gd" id="4_paisaje"]
+
+[node name="Ribera" instance=ExtResource("1_base")]
+script = ExtResource("2_region")
+
+[node name="Jugador" parent="."]
+script = ExtResource("3_jugador")
+
+[node name="Pradera" parent="."]
+script = ExtResource("4_paisaje")

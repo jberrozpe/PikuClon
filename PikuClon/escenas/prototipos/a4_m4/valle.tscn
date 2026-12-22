@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://escenas/prototipos/a4_m3/valle.tscn" id="1_base"]
+[ext_resource type="Script" path="res://scripts/prototipos/a4_m4/region.gd" id="2_region"]
+[ext_resource type="Script" path="res://scripts/prototipos/a4_m4/jugador.gd" id="3_jugador"]
+
+[node name="Ribera" instance=ExtResource("1_base")]
+process_physics_priority = 1
+script = ExtResource("2_region")
+
+[node name="Jugador" parent="."]
+script = ExtResource("3_jugador")

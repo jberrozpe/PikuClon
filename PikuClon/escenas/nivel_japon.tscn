@@ -252,19 +252,19 @@ script = ExtResource("35_luces")
 [node name="LuzTorii" type="PointLight2D" parent="AmbienteJapon"]
 position = Vector2(210, 440)
 color = Color(1, 0.82, 0.6, 1)
-energy = 0.75
+energy = 0.13
 texture_scale = 2.0
 
 [node name="LuzDojo" type="PointLight2D" parent="AmbienteJapon"]
 position = Vector2(1800, 420)
 color = Color(1, 0.86, 0.56, 1)
-energy = 0.8
+energy = 0.13
 texture_scale = 2.2
 
 [node name="LuzTermas" type="PointLight2D" parent="AmbienteJapon"]
 position = Vector2(3900, 440)
 color = Color(1, 0.82, 0.52, 1)
-energy = 0.8
+energy = 0.13
 texture_scale = 2.2
 
 [node name="Suelo" type="StaticBody2D" parent="."]

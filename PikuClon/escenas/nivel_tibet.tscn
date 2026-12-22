@@ -259,13 +259,13 @@ script = ExtResource("35_luces")
 [node name="LuzTemplo" type="PointLight2D" parent="AmbienteTibet"]
 position = Vector2(3200, 380)
 color = Color(1, 0.88, 0.58, 1)
-energy = 0.85
+energy = 0.12
 texture_scale = 2.4
 
 [node name="LuzPagoda" type="PointLight2D" parent="AmbienteTibet"]
 position = Vector2(3950, 340)
 color = Color(1, 0.88, 0.58, 1)
-energy = 0.8
+energy = 0.12
 texture_scale = 2.0
 
 [node name="Suelo" type="StaticBody2D" parent="."]

@@ -235,19 +235,19 @@ script = ExtResource("89_luces")
 [node name="LuzCasaRoja" type="PointLight2D" parent="AmbientePueblo"]
 position = Vector2(460, 460)
 color = Color(1, 0.88, 0.56, 1)
-energy = 0.75
+energy = 0.08
 texture_scale = 2.0
 
 [node name="LuzCasaAzul" type="PointLight2D" parent="AmbientePueblo"]
 position = Vector2(960, 460)
 color = Color(1, 0.88, 0.56, 1)
-energy = 0.75
+energy = 0.08
 texture_scale = 2.0
 
 [node name="LuzCasaAmarilla" type="PointLight2D" parent="AmbientePueblo"]
 position = Vector2(1580, 460)
 color = Color(1, 0.88, 0.56, 1)
-energy = 0.75
+energy = 0.08
 texture_scale = 2.0
 
 [node name="Suelo" type="StaticBody2D" parent="."]

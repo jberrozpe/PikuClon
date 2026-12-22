@@ -168,10 +168,48 @@ var _pos_segura_valida: bool = false
 var _rescates: Array = []
 
 
+# F6 inicia los autoloads antes de que exista current_scene.
+# Detectar el arranque directo de los prototipos antes de abrir cualquier guardado.
+func es_prueba_h0() -> bool:
+	for argumento in OS.get_cmdline_args():
+		var ruta := argumento.replace("\\", "/")
+		if (ruta.ends_with("escenas/prototipos/base_h0.tscn")
+				or ruta.ends_with("escenas/prototipos/variante_h1.tscn")
+				or ruta.ends_with("escenas/prototipos/variante_h2.tscn")
+				or ruta.ends_with("escenas/prototipos/variante_h3.tscn")
+				or ruta.ends_with("escenas/prototipos/variante_h3_m1.tscn")
+				or ruta.ends_with("escenas/prototipos/a1/valla_demo.tscn")
+				or ruta.ends_with("escenas/prototipos/a2/piku_demo.tscn")
+				or ruta.ends_with("escenas/prototipos/a3/pradera_a3.tscn")
+				or ruta.ends_with("escenas/prototipos/a3_m1/valle.tscn")
+				or ruta.ends_with("escenas/prototipos/a3_m2/garganta.tscn")
+				or ruta.ends_with("escenas/prototipos/a3_m3_1/comparativa.tscn")
+				or ruta.ends_with("escenas/prototipos/a3_m3_2/ribera.tscn")
+				or ruta.ends_with("escenas/prototipos/a3_m3_3/ribera.tscn")
+				or ruta.ends_with("escenas/prototipos/a3_m3_4/ribera.tscn")
+				or ruta.ends_with("escenas/prototipos/a3_m3_5/ribera.tscn")
+				or ruta.ends_with("escenas/prototipos/a3_m3_6/ribera.tscn")
+				or ruta.ends_with("escenas/prototipos/a3_m3_7/ribera.tscn")
+				or ruta.ends_with("escenas/prototipos/a3_m4_1/colmenar.tscn")
+				or ruta.ends_with("escenas/prototipos/a3_m4_2/cumbres.tscn")
+				or ruta.ends_with("escenas/prototipos/a3_m4_3/volcan.tscn")
+				or ruta.ends_with("escenas/prototipos/a3_m4_4/colmenar.tscn")
+				or ruta.ends_with("escenas/prototipos/a3_m4_revision/valle.tscn")
+				or ruta.ends_with("escenas/prototipos/a4_m1/valle.tscn")
+				or ruta.ends_with("escenas/prototipos/a4_m2/valle.tscn")
+				or ruta.ends_with("escenas/prototipos/a4_m3/valle.tscn")
+				or ruta.ends_with("escenas/prototipos/a4_m4/valle.tscn")
+				or ruta.ends_with("escenas/prototipos/a4_m5/valle.tscn")):
+			return true
+	return false
+
+
 func _ready() -> void:
 	# Sigue vigilando escena/jugador aunque el árbol esté en pausa (menús, globo).
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_capturar_valores_iniciales()
+	if es_prueba_h0():
+		return
 	AtmosferaBioma.asegurar(get_tree())
 	cargar_partida()
 	if DESBLOQUEAR_TODO:
@@ -205,6 +243,8 @@ func _ready() -> void:
 
 
 func es_pantalla_menu() -> bool:
+	if es_prueba_h0():
+		return true
 	var arbol := get_tree()
 	if arbol == null or arbol.current_scene == null:
 		return false
@@ -343,6 +383,8 @@ func _notification(que: int) -> void:
 
 
 func guardar_partida() -> void:
+	if es_prueba_h0():
+		return
 	if _iniciando or _restaurando:
 		return
 	if not _en_transicion:
@@ -403,6 +445,8 @@ func guardar_partida() -> void:
 ## Carga user://partida.cfg de forma defensiva: partidas corruptas, incompletas o antiguas
 ## nunca dejan tipos inválidos; lo que falta o no es válido queda en su valor inicial.
 func cargar_partida() -> bool:
+	if es_prueba_h0():
+		return false
 	var ruta := RUTA_GUARDADO
 	if not FileAccess.file_exists(ruta):
 		if not FileAccess.file_exists(RUTA_GUARDADO_TMP):
@@ -647,6 +691,8 @@ func _al_entrar_escena() -> void:
 
 
 func _process(delta: float) -> void:
+	if es_prueba_h0():
+		return
 	var escena := get_tree().current_scene
 	if escena == null:
 		return

@@ -135,15 +135,17 @@ func _construir_fondo_y_luces() -> void:
 	luna.z_index = -16
 	add_child(luna)
 
-	var luna_halo := _crear_luz(Color("fff0b3"), 0.85, 2.4)
+	var luna_halo := _crear_luz(Color("fff0b3"), 0.32, 2.4)
 	luna.add_child(luna_halo)
 
 	var luna_disco := Polygon2D.new()
+	luna_disco.antialiased = true
 	luna_disco.polygon = _poligono_circulo(40.0, 28)
 	luna_disco.color = Color("ffe680")
 	luna.add_child(luna_disco)
 
 	var luna_borde := Line2D.new()
+	luna_borde.antialiased = true
 	luna_borde.width = 4.0
 	luna_borde.default_color = COLOR_TINTA
 	luna_borde.closed = true
@@ -168,9 +170,9 @@ func _construir_fondo_y_luces() -> void:
 	add_child(suelo)
 
 	# Siluetas de casitas del pueblo con ventanas encendidas y luz cálida.
-	_crear_casita_iluminada(Vector2(890.0, 498.0), Color("e63946"), 1.0)
-	_crear_casita_iluminada(Vector2(1015.0, 508.0), Color("ff9f1c"), 0.82)
-	_crear_casita_iluminada(Vector2(85.0, 514.0), Color("3e8de3"), 0.78)
+	_crear_casita_iluminada(Vector2(890.0, 498.0), preload("res://recursos/sprites/casa_roja.svg"), 1.0)
+	_crear_casita_iluminada(Vector2(1015.0, 508.0), preload("res://recursos/sprites/casa_amarilla.svg"), 0.82)
+	_crear_casita_iluminada(Vector2(85.0, 514.0), preload("res://recursos/sprites/casa_azul.svg"), 0.78)
 
 	# Focos festivos que barren el cielo desde las esquinas inferiores.
 	_crear_foco(Vector2(90.0, ALTO + 10.0), Color(0.25, 0.82, 0.96, 0.14), Color("45d9cb"), -0.38, 0.26, 0.0)
@@ -180,11 +182,11 @@ func _construir_fondo_y_luces() -> void:
 	_crear_guirnalda()
 
 	# Luz protagonista detrás de Piku y del título central.
-	var luz_titulo := _crear_luz(Color("ffe8a3"), 0.95, 3.6)
+	var luz_titulo := _crear_luz(Color("ffe8a3"), 0.48, 3.6)
 	luz_titulo.position = Vector2(ANCHO * 0.5, 165.0)
 	add_child(luz_titulo)
 
-	var luz_piku := _crear_luz(Color("ffcf7d"), 1.15, 2.2)
+	var luz_piku := _crear_luz(Color("ffcf7d"), 0.48, 2.2)
 	luz_piku.position = _piku_base_pos + Vector2(0.0, -24.0)
 	add_child(luz_piku)
 
@@ -223,11 +225,12 @@ func _crear_luz(color: Color, energia: float, escala: float) -> PointLight2D:
 
 func _crear_colina(centro: Vector2, rx: float, ry: float, color: Color, z: int) -> void:
 	var pts := PackedVector2Array()
-	var pasos := 28
+	var pasos := 72
 	for i in range(pasos + 1):
 		var ang := PI + (PI * i / float(pasos))
 		pts.append(Vector2(cos(ang) * rx, sin(ang) * ry))
 	var colina := Polygon2D.new()
+	colina.antialiased = true
 	colina.polygon = pts
 	colina.color = color
 	colina.position = centro
@@ -235,35 +238,21 @@ func _crear_colina(centro: Vector2, rx: float, ry: float, color: Color, z: int) 
 	add_child(colina)
 
 
-func _crear_casita_iluminada(pos_base: Vector2, color_tejado: Color, escala: float) -> void:
+func _crear_casita_iluminada(pos_base: Vector2, fachada: Texture2D, escala: float) -> void:
 	var casa := Node2D.new()
 	casa.position = pos_base
 	casa.scale = Vector2.ONE * escala
 	casa.z_index = -6
 	add_child(casa)
 
-	var cuerpo := Polygon2D.new()
-	cuerpo.polygon = PackedVector2Array([
-		Vector2(-38, 0), Vector2(38, 0), Vector2(38, -56), Vector2(-38, -56)
-	])
-	cuerpo.color = Color("fff3d6")
-	casa.add_child(cuerpo)
+	# El origen de la casa coincide con el suelo de la colina.
+	var dibujo := Sprite2D.new()
+	dibujo.texture = fachada
+	dibujo.scale = Vector2.ONE * (96.0 / fachada.get_height())
+	dibujo.position.y = -fachada.get_height() * dibujo.scale.y * 0.5
+	casa.add_child(dibujo)
 
-	var tejado := Polygon2D.new()
-	tejado.polygon = PackedVector2Array([
-		Vector2(-48, -54), Vector2(48, -54), Vector2(0, -96)
-	])
-	tejado.color = color_tejado
-	casa.add_child(tejado)
-
-	var ventana := Polygon2D.new()
-	ventana.polygon = PackedVector2Array([
-		Vector2(-14, -18), Vector2(14, -18), Vector2(14, -40), Vector2(-14, -40)
-	])
-	ventana.color = Color("ffd13f")
-	casa.add_child(ventana)
-
-	var luz_ventana := _crear_luz(Color("ffcf5c"), 1.05, 1.35)
+	var luz_ventana := _crear_luz(Color("ffcf5c"), 0.22, 1.1)
 	luz_ventana.position = Vector2(0.0, -29.0)
 	casa.add_child(luz_ventana)
 
@@ -283,7 +272,7 @@ func _crear_foco(origen: Vector2, color_haz: Color, color_luz: Color,
 	haz.color = color_haz
 	foco.add_child(haz)
 
-	var luz_haz := _crear_luz(color_luz, 0.9, 2.8)
+	var luz_haz := _crear_luz(color_luz, 0.28, 2.8)
 	luz_haz.position = Vector2(0.0, -340.0)
 	foco.add_child(luz_haz)
 
@@ -322,6 +311,7 @@ func _crear_guirnalda() -> void:
 		add_child(bombilla)
 
 		var disco := Polygon2D.new()
+		disco.antialiased = true
 		disco.polygon = _poligono_circulo(9.0, 12)
 		disco.color = color_b
 		bombilla.add_child(disco)
@@ -375,11 +365,13 @@ func _construir_piku() -> void:
 		var a := TAU * float(i) / 28.0
 		silueta.append(Vector2(cos(a) * 38.0, sin(a) * 44.0 - 18.0))
 	var cuerpo := Polygon2D.new()
+	cuerpo.antialiased = true
 	cuerpo.polygon = silueta
 	cuerpo.color = Color("e63946")
 	_piku_cuerpo.add_child(cuerpo)
 
 	var contorno := Line2D.new()
+	contorno.antialiased = true
 	contorno.width = 5.0
 	contorno.default_color = COLOR_TINTA
 	contorno.closed = true
@@ -389,6 +381,7 @@ func _construir_piku() -> void:
 	# Ojos grandes expresivos.
 	for x_ojo in [-13.0, 13.0]:
 		var ojo := Polygon2D.new()
+		ojo.antialiased = true
 		ojo.polygon = _poligono_circulo(10.0, 14)
 		ojo.color = Color.WHITE
 		ojo.position = Vector2(x_ojo, -28.0)
@@ -408,6 +401,7 @@ func _construir_piku() -> void:
 
 	# Sonrisa simpática.
 	var sonrisa := Line2D.new()
+	sonrisa.antialiased = true
 	sonrisa.width = 4.0
 	sonrisa.default_color = COLOR_TINTA
 	sonrisa.begin_cap_mode = Line2D.LINE_CAP_ROUND

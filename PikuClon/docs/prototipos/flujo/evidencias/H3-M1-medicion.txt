@@ -1,0 +1,14 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 Core Profile Context 26.1.1.251211 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon(TM) Graphics
+
+H0 INICIO repeticion=false ventana=(1152, 648) viewport=(1152.0, 648.0) FPS limite=60 VSync=0 render=gl_compatibility
+H0 RECOGIDA
+H0 ENTREGA
+H0 SALIDA
+H0 VALIDACION: salida=true salto=true elevada=true enemigo=true x=75.9515838623047 saltos=["1000", "2200", "3450", "4850", "4950", "enemigo", "3550", "2300"]
+H0 MEDICION: segundos=60.010733 n=3603 FPS=60.0392599770444 ms medio=16.6557682486817 p50=16.665 p95=17.08 max=17.948 memoria_estatica_pico_MiB=53.489577293396 memoria_video_MiB=27.3482103347778
+H0 INICIO repeticion=true ventana=(1152, 648) viewport=(1152.0, 648.0) FPS limite=60 VSync=0 render=gl_compatibility
+H0 RECOGIDA
+H0 ENTREGA
+H0 SALIDA
+H0 REPETICION OK: 51.578485 s; salto=true elevada=true enemigo=true
