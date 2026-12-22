@@ -1,0 +1,27 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 Core Profile Context 26.1.1.251211 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon(TM) Graphics
+
+FIRST_DRAW_US 4903223
+META {"borderless":true,"content_scale_size":"(1152, 648)","debug":true,"device":"AMD Radeon(TM) Graphics","display":"Windows","engine":{"build":"official","hash":"ed1daf0bf001b61586d9930840f2f1394092c079","hex":263938,"major":4,"minor":7,"patch":2,"status":"stable","string":"4.7.2-stable (official)","timestamp":0},"first_draw_us":4903223,"focused":true,"max_fps":0,"msaa_3d":2,"physics_ticks":60,"pid":16228,"refresh":60.0,"renderer":"gl_compatibility","scale":1.0,"scaling_3d":1.0,"scene":"res://escenas/prototipos/a4_m5/valle.tscn","screen":"(2560, 1440)","texture":"(5689.0, 3201.0)","viewport":"[P: (0.0, 0.0), S: (1152.0, 648.0)]","vsync":0,"window":"(2560, 1440)","window_mode":4}
+{"cab":306.0,"camera":"(921.6, 532.0)","event":"first_draw","flight":0.0,"floor":true,"focused":true,"fps_limit":0,"frozen":0.0,"guard":false,"lamp":false,"lift":0.0,"light_energy":0.0,"night":0.0,"opened":false,"position":"(345.0, 531.9993)","room":-1,"size":"(2560, 1440)","static_bytes":104861750.0,"static_peak_bytes":106074002.0,"texture":"(5689.0, 3201.0)","torch":false,"us":4916371,"vsync":0}
+{"cab":306.0,"camera":"(921.6, 532.0)","event":"01_obrador_ribera:start","flight":0.0,"floor":true,"focused":true,"fps_limit":0,"frozen":0.0,"guard":false,"lamp":false,"lift":0.0,"light_energy":0.0,"night":0.0,"opened":false,"position":"(345.0, 531.9993)","room":-1,"size":"(2560, 1440)","static_bytes":104877922.0,"static_peak_bytes":106074002.0,"texture":"(5689.0, 3201.0)","torch":false,"us":9934173,"vsync":0}
+{"cab":306.0,"camera":"(1242.788, 615.9083)","event":"01_obrador_ribera:end","flight":0.0,"floor":true,"focused":true,"fps_limit":0,"frozen":0.0,"guard":false,"lamp":false,"lift":0.0,"light_energy":0.0,"night":0.0,"opened":false,"position":"(1139.881, 726.912)","room":-1,"size":"(2560, 1440)","static_bytes":105034518.0,"static_peak_bytes":106074002.0,"texture":"(5689.0, 3201.0)","torch":false,"us":12965765,"vsync":0}
+{"cab":306.0,"camera":"(921.6, 366.84)","event":"01b_puente:start","flight":0.0,"floor":true,"focused":true,"fps_limit":0,"frozen":0.0,"guard":false,"lamp":false,"lift":0.0,"light_energy":0.0,"night":0.0,"opened":false,"position":"(815.0, 376.2619)","room":-1,"size":"(2560, 1440)","static_bytes":105042150.0,"static_peak_bytes":106074002.0,"texture":"(5689.0, 3201.0)","torch":false,"us":14478879,"vsync":0}
+{"cab":306.0,"camera":"(1756.612, 344.8835)","event":"01b_puente:end","flight":0.0,"floor":true,"focused":true,"fps_limit":0,"frozen":0.0,"guard":false,"lamp":false,"lift":0.0,"light_energy":0.0,"night":0.0,"opened":false,"position":"(1651.294, 250.2284)","room":-1,"size":"(2560, 1440)","static_bytes":105092406.0,"static_peak_bytes":106074002.0,"texture":"(5689.0, 3201.0)","torch":false,"us":17514250,"vsync":0}
+{"cab":306.0,"camera":"(6070.0, 265.0)","event":"02_lago_noria:start","flight":0.0,"floor":true,"focused":true,"fps_limit":0,"frozen":0.0,"guard":false,"lamp":false,"lift":0.0,"light_energy":0.0,"night":0.0,"opened":false,"position":"(6070.0, 267.918)","room":-1,"size":"(2560, 1440)","static_bytes":105134798.0,"static_peak_bytes":106074002.0,"texture":"(5689.0, 3201.0)","torch":false,"us":19037697,"vsync":0}
+{"cab":306.0,"camera":"(6070.0, 265.0)","event":"02_lago_noria:end","flight":0.0,"floor":true,"focused":true,"fps_limit":0,"frozen":0.0,"guard":false,"lamp":false,"lift":0.0,"light_energy":0.0,"night":0.0,"opened":false,"position":"(6070.0, 267.918)","room":-1,"size":"(2560, 1440)","static_bytes":105182510.0,"static_peak_bytes":106074002.0,"texture":"(5689.0, 3201.0)","torch":false,"us":24060548,"vsync":0}
+{"cab":306.0,"camera":"(11178.4, -875.0)","event":"07_observatorio:start","flight":0.0,"floor":true,"focused":true,"fps_limit":0,"frozen":0.0,"guard":false,"lamp":false,"lift":0.0,"light_energy":0.0,"night":0.0,"opened":false,"position":"(11780.0, -867.0547)","room":-1,"size":"(2560, 1440)","static_bytes":105218170.0,"static_peak_bytes":106074002.0,"texture":"(5689.0, 3201.0)","torch":false,"us":25569338,"vsync":0}
+{"cab":306.0,"camera":"(11178.4, -875.0)","event":"07_observatorio:end","flight":0.0,"floor":true,"focused":true,"fps_limit":0,"frozen":0.0,"guard":false,"lamp":false,"lift":0.0,"light_energy":0.0,"night":0.0,"opened":false,"position":"(11780.0, -867.0547)","room":-1,"size":"(2560, 1440)","static_bytes":105274626.0,"static_peak_bytes":106074002.0,"texture":"(5689.0, 3201.0)","torch":false,"us":30578481,"vsync":0}
+CAPTURE_START 30586076
+IMAGE_SIZE (2560, 1440)
+ERROR: 1 RID allocations of type 'N5GLES313LightInstanceE' were leaked at exit.
+ERROR: 1 RID allocations of type 'N5GLES35LightE' were leaked at exit.
+ERROR: 1 RID allocations of type 'N17RendererSceneCull8InstanceE' were leaked at exit.
+WARNING: 1 RID of type "CanvasItem" was leaked.
+   at: _free_rids (servers/rendering/renderer_canvas_cull.cpp:2733)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: 6 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 1 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

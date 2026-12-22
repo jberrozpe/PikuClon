@@ -1,0 +1,6 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 Core Profile Context 26.1.1.251211 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon(TM) Graphics
+
+ARGS ["--script", "C:\\Users\\jesus\\Documents\\Proyectos IA\\PikuClon\\PikuClon\\docs\\prototipos\\flujo\\evidencias\\A5-M1\\smoke.gd", "--scene", "res://escenas/prototipos/a4_m5/valle.tscn"] roots [GameState:<Node#30534534660>, MapaUI:<CanvasLayer#32161924626>, ArmarioUI:<CanvasLayer#34879833682>, HudUI:<CanvasLayer#39057360484>, MusicaManager:<Node#40114324998>, Pantalla:<Node#40466646643>, PausaUI:<CanvasLayer#42412803707>, ControlesTactiles:<CanvasLayer#43872421493>, Ribera:<Node2D#136600094344>] scene Ribera:<Node2D#136600094344>
+LOADED Ribera:<Node2D#136600094344> 4957
+DRAW 6138 (2560, 1440) (5689.0, 3201.0) 2
